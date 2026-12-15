@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
-<title>魔丸觉醒 · 你是哪颗丸？</title>
-<meta name="description" content="24幕搞怪抉择，约2分钟测出你是哪颗丸：天生魔丸、傲娇灵珠、齐天大圣、躺平仙人……含古今中外对照、超能力、弱点与今日运势签，还能双人合盘。">
-<meta property="og:title" content="魔丸觉醒 · 你是哪颗丸？">
-<meta property="og:description" content="24幕搞怪抉择，测测你是哪颗丸，生成专属魔丸海报，还能双人合盘看两颗丸撞出什么火花。">
+<title>魔丸觉醒 · 64位名人原型，你是哪一位？</title>
+<meta name="description" content="24幕搞怪抉择，约2分钟从64位古今中外名人原型里测出你是哪一位：哪吒、敖丙、诸葛亮、武则天、哆啦A梦、显眼包……含收藏人物卡、超能力、弱点与今日运势签，还能双人合盘。">
+<meta property="og:title" content="魔丸觉醒 · 64位名人原型，你是哪一位？">
+<meta property="og:description" content="24幕搞怪抉择，测测你是64位名人原型中的哪一位，抽你的专属人物卡，还能双人合盘。">
 <meta property="og:type" content="website">
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
@@ -69,18 +69,33 @@ p.body{font-size:15px;line-height:1.85;color:#374151}
 canvas{display:block;margin:6px auto}
 .duo{background:linear-gradient(90deg,#b91c1c,#7c3aed);box-shadow:0 10px 28px rgba(185,28,28,.4)}
 .again{background:#fff7ed;color:#b91c1c;box-shadow:none;border:2px solid #fed7aa}
+
+.stars{font-size:20px;letter-spacing:4px;color:#fde68a;text-shadow:0 0 14px rgba(253,224,71,.8)}
+.rarity{display:inline-block;margin-top:6px;padding:3px 14px;border-radius:999px;font-size:12px;font-weight:800;letter-spacing:2px;background:rgba(0,0,0,.35);border:1px solid rgba(253,230,138,.7);color:#fde68a}
+.cardno{position:absolute;top:16px;right:18px;font-size:12px;color:#fed7aa;font-weight:700}
+.minibars{margin:16px 2px 4px;text-align:left}
+.minibars .bar-row{margin:5px 0;font-size:12px}
+.minibars .nm{width:52px;color:#ffedd5}
+.minibars .tr{background:rgba(255,255,255,.2)}
+.minibars .fl{background:linear-gradient(90deg,#fbbf24,#fff7ed)}
+.minibars .sc{color:#fde68a;width:30px}
+.pw{display:flex;gap:10px;margin-top:14px;text-align:left}
+.pw div{flex:1;background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.25);border-radius:14px;padding:11px 12px;font-size:12.5px;line-height:1.65;color:#fff7ed}
+.pw b{color:#fde68a;display:block;margin-bottom:3px;font-size:13px}
+.cardsign{margin-top:12px;background:rgba(0,0,0,.32);border:1px dashed rgba(253,230,138,.65);border-radius:14px;padding:12px;font-size:13px;line-height:1.7;color:#fef3c7}
+.cardsign b{font-size:16px;color:#fff}
 </style></head><body>
 <div class="wrap">
 <div id="home">
-  <span class="badge">魔 丸 觉 醒 测 试</span>
-  <h1>你是哪颗<br><span class="glow">丸？</span></h1>
-  <p class="sub">有人天生魔丸，我命由我不由天；有人是傲娇灵珠，嘴上说不要身体很诚实；有人是躺平仙人，能躺着绝不坐着。走完这 24 幕社死与发疯抉择，你的丸自会显形——顺便看看古今中外，你都是谁。</p>
+  <span class="badge">魔 丸 觉 醒 · 人 物 卡 版</span>
+  <h1>64 位名人原型<br>你是哪<span class="glow">一位？</span></h1>
+  <p class="sub">哪吒、敖丙、孙悟空、诸葛亮、武则天、哆啦A梦、显眼包……古今中外 64 位名人原型，SSR 只有 8 位。走完这 24 幕社死与发疯抉择，抽出你的专属人物卡——看看你到底是哪一位。</p>
   <div class="feats">
-    <div class="feat"><b>24 幕</b>搞怪抉择</div>
+    <div class="feat"><b>64 位</b>名人原型</div>
+    <div class="feat"><b>SSR × 8</b>稀有卡等你抽</div>
     <div class="feat"><b>约 2 分钟</b>凭直觉选</div>
-    <div class="feat"><b>今日运势签</b>宜忌都安排</div>
   </div>
-  <button class="btn" onclick="start(1)">开始觉醒 →</button>
+  <button class="btn" onclick="start(1)">开始抽卡 →</button>
   <p class="note" style="color:#d9a06b">没有对错，选最像你发疯时的样子</p>
 </div>
 <div id="quiz" class="hidden">
@@ -93,18 +108,9 @@ canvas{display:block;margin:6px auto}
 <div id="report" class="hidden"></div>
 </div>
 <script>
-// 维度:0发疯 1摆烂 2嘴硬 3热血 4腹黑 5治愈 6沙雕 7靠谱
 const DIMS=["发疯值","摆烂值","嘴硬值","热血值","腹黑值","治愈值","沙雕值","靠谱值"];
-// 丸: [名称, 副题, 称号, 解读, 古|今|外, 超能力, 弱点, 运势签(签文|宜忌), 稀有度%, 渐变[起,中,止], 主色]
-const ROOTS=[
-["天生魔丸","哪吒本丸","我命由我不由天","你骨子里就有一团火，规矩在你这儿都是参考答案。别人说不行，你偏要试试；天要压你，你就把天捅个窟窿。你的发疯不是失控，是生命力太旺盛——平时看着蔫，一到关键时刻，全场就你敢站出来。","哪吒|叛逆显眼包|死侍","逆天改命：越是绝境越能爆种，别人放弃的局你能翻盘。","吃软不吃硬，谁跟你来硬的你就跟谁杠到底；还容易上头，上头就忘带脑子。","上上签 · 风火轮已就位|宜：搞事情、表白、辞职创业　忌：听人劝（今天听不进去）",8,"#450a0a|#991b1b|#f97316","#fbbf24"],
-["躺平仙人","庄周本庄","能躺着绝不坐着","你参透了人生：卷又卷不赢，躺又躺不平，那就躺得优雅一点。你的摆烂不是懒，是节能——把电量留给真正重要的事。神奇的是，你越摆烂，运气越好，别人拼命抢的东西，经常自己掉到你怀里。","庄周|咸鱼本鱼|加菲猫","躺赢体质：以不变应万变，截止日期前一晚效率爆棚。","拖延晚期，flag 立得比谁都快，倒得也比谁都快。","上签 · 梦里啥都有|宜：午睡、摸鱼、点外卖　忌：立 flag（立了就倒）",15,"#1c2a1e|#3f6212|#a3b18a","#bef264"],
-["傲娇灵珠","敖丙本丙","嘴上说不要","你就是传说中的嘴硬心软：嘴上说着「随便、都行、无所谓」，心里早就列好了小清单。生气了说没事，感动了说矫情，喜欢一个人能装作路过八百次。懂你的人都知道，你的反话要反着听。","敖丙|嘴硬心软怪|汤姆猫","反话翻译机：表面冰山，内心岩浆，对在乎的人掏心掏肺。","死要面子活受罪，道歉的话在嘴边能憋三天。","中上签 · 心口不一|宜：说真话、主动发消息　忌：说「随便」然后生闷气",12,"#0c2d48|#1d6f8e|#7dd3fc","#7dd3fc"],
-["齐天大圣","孙悟空本空","大闹天宫预备役","你一身热血，见不平就想拔棍子。朋友被欺负你第一个冲，项目黄了你第一个喊再来。你的字典里没有「算了」两个字，只有「干就完了」。跟你做朋友很安心，因为天塌下来，你会先顶着。","孙悟空|热血少年|蜘蛛侠","七十二变：临场应变拉满，什么场子都能接得住。","冲动是魔鬼，热血上头时容易把小事闹成大闹天宫。","上上签 · 金箍棒在手|宜：出头、运动、挑战新事物　忌：冲动消费",11,"#431407|#c2410c|#facc15","#fde047"],
-["军师本师","诸葛亮本亮","人间清醒本醒","你表面笑嘻嘻，心里小算盘打得噼啪响。别人走一步看一步，你走一步看三步；群里潜水三天，一开口就是绝杀。你的腹黑不是坏，是清醒——吃过的亏都变成了铠甲，轻易没人能算计你。","诸葛亮|人间清醒|福尔摩斯","未卜先知：聊天记录、蛛丝马迹，全逃不过你的眼睛。","想太多，半夜复盘白天说过的话，能复盘到天亮。","上签 · 锦囊在手|宜：谈判、砍价、布局　忌：把简单问题想复杂",9,"#1e1b4b|#4c1d95|#a78bfa","#c4b5fd"],
-["人间小太阳","白娘子本子","治愈系天花板","你自带暖光，朋友 emo 了找你，吵架了找你，连猫都爱往你身上蹭。你不是不会难过，只是习惯先把别人哄好。你的治愈力是天赋，但记得：太阳也要下山休息，你的电量也需要有人给你充。","白素贞|暖心朋友|小王子","满血复活术：三句话让朋友从崩溃到干饭。","太容易心软，拒绝别人的话练习了一百遍还是说不出口。","上上签 · 春暖花开|宜：约朋友、晒太阳、做好事　忌：当老好人接烂摊子",16,"#713f12|#d97706|#fde68a","#fcd34d"],
-["快乐源泉","济公本公","沙雕本雕","你就是行走的快乐制造机：表情包大户、冷笑话批发商、聚会气氛组组长。别人社死想钻地缝，你社死能剪成段子发朋友圈。你的沙雕不是没心没肺，是你把生活过成了喜剧，这本事千金不换。","济公|沙雕网友|海绵宝宝","快乐传染：再冷的场，你三句话就能热起来。","正经不过三秒，严肃场合容易笑场，被领导瞪过不止一次。","上签 · 笑口常开|宜：发朋友圈、讲笑话、组局　忌：开会时憋笑（憋不住）",14,"#500724|#be185d|#fb7185","#fda4af"],
-["定海神针","李靖本靖","靠谱本谱","你是朋友圈里的定海神针：说到做到，事事有交代。旅行攻略你做，账目你算，烂摊子你收。别人发疯的时候你负责兜底，别人摆烂的时候你负责推进。没有你，这个家（和这个群）都得散。","李靖|大管家|美国队长","兜底神技：任何混乱场面到你手里都能理顺。","太操心，什么都往自己身上揽，累了也不说。","上签 · 稳如泰山|宜：签合同、做计划、被委以重任　忌：替所有人操心",15,"#082f2e|#0f766e|#5eead4","#5eead4"]];
+const PEOPLE=[{"key": "0-0", "no": 1, "main": 0, "sub": 0, "name": "哪吒", "title": "天生魔丸 · 我命由我不由天", "rarity": "SSR", "desc": "你骨子里有一团火，规矩在你这儿都是参考答案。别人说不行你偏要试，天要压你，你就把天捅个窟窿。你的发疯不是失控，是生命力太旺盛。", "power": "逆天改命：越是绝境越能爆种，别人放弃的局你能翻盘。", "weak": "吃软不吃硬，谁跟你来硬的你就杠到底；上头时容易忘带脑子。", "sign": "上上签 · 风火轮已就位|宜：搞事情、表白、辞职创业　忌：听人劝（今天听不进去）", "contrast": "古代是哪吒闹海，现代是叛逆显眼包，外国是死侍本侍。", "grad": "#450a0a|#991b1b|#f97316", "color": "#fbbf24"}, {"key": "0-1", "no": 2, "main": 0, "sub": 1, "name": "李白", "title": "诗仙本仙 · 醉里发疯", "rarity": "SR", "desc": "你一半在发疯，一半在躺平：喝高兴了能写出千古名句，没灵感时能睡到日上三竿。你的疯是浪漫主义的疯，摆烂都摆得有诗意。", "power": "灵感爆棚：状态来了才华挡都挡不住，一首诗顶别人一年。", "weak": "作息全靠心情，ddl 在你眼里是浮云，钱包也常是浮云。", "sign": "上签 · 举杯邀明月|宜：喝酒、写诗、说走就走　忌：看账单", "contrast": "古代是李白斗酒诗百篇，现代是深夜发朋友圈的文艺青年，外国是波西米亚流浪诗人。", "grad": "#450a0a|#991b1b|#f97316", "color": "#fbbf24"}, {"key": "0-2", "no": 3, "main": 0, "sub": 2, "name": "孙悟空", "title": "齐天大圣 · 大闹天宫预备役", "rarity": "SSR", "desc": "你一身反骨加一张利嘴，天庭的规矩你都敢掀，嘴上还不饶人。朋友被欺负你第一个冲，冲之前还要先骂对方三句。跟你做朋友很安心，就是费心脏。", "power": "七十二变：临场应变拉满，什么场子都能接得住。", "weak": "冲动是魔鬼，热血上头容易把小事闹成大闹天宫。", "sign": "上上签 · 金箍棒在手|宜：出头、运动、挑战权威　忌：冲动消费", "contrast": "古代是孙悟空大闹天宫，现代是热血少年，外国是蜘蛛侠本侠。", "grad": "#450a0a|#991b1b|#f97316", "color": "#fbbf24"}, {"key": "0-3", "no": 4, "main": 0, "sub": 3, "name": "路飞", "title": "草帽船长 · 发疯式热血", "rarity": "R", "desc": "你的发疯带着热血滤镜：想到什么就冲，冲之前还喊一句「我是要成为海贼王的男人」。朋友在你这儿永远排第一，谁动你的人，你就跟谁拼命。", "power": "橡胶体质：抗压抗揍，越挫越勇，笑容还能传染全队。", "weak": "脑子经常掉线，计划是什么？能吃吗？", "sign": "上签 · 扬帆起航|宜：组队、冒险、吃肉　忌：一个人硬扛", "contrast": "古代是梁山好汉，现代是热血漫男主，外国是路飞本飞。", "grad": "#450a0a|#991b1b|#f97316", "color": "#fbbf24"}, {"key": "0-4", "no": 5, "main": 0, "sub": 4, "name": "曹操", "title": "乱世枭雄 · 疯批军师", "rarity": "SR", "desc": "你发疯都发得有谋略：表面情绪上头，心里算盘打得噼啪响。别人以为你冲动，其实你每一步都留了后手。宁可你负天下人，不可天下人负你——但对自己人，你是真大方。", "power": "乱世用人：看人极准，什么样的人都能被你用在刀刃上。", "weak": "疑心病晚期，半夜醒来先想想谁可能背叛你。", "sign": "中上签 · 挟天子以令诸侯|宜：谈判、招人、布局　忌：梦中杀人（想想就行）", "contrast": "古代是曹操横槊赋诗，现代是创业公司老板，外国是教父本父。", "grad": "#450a0a|#991b1b|#f97316", "color": "#fbbf24"}, {"key": "0-5", "no": 6, "main": 0, "sub": 5, "name": "孙二娘", "title": "母夜叉本叉 · 泼辣热心肠", "rarity": "R", "desc": "你嗓门大、脾气爆，但心比谁都热。朋友有难你第一个拍桌子，骂完人转头就给人煮面。你的发疯是护犊子式的发疯，十字坡的店，卖的是义气。", "power": "护犊子神功：谁欺负你朋友，你能从街头骂到街尾。", "weak": "脾气来得快，话赶话容易误伤友军。", "sign": "上签 · 十字坡开张|宜：组局、撑腰、吃肉喝酒　忌：和人讲道理（你讲不过自己的嗓门）", "contrast": "古代是孙二娘开店，现代是仗义大姐大，外国是西部酒馆老板娘。", "grad": "#450a0a|#991b1b|#f97316", "color": "#fbbf24"}, {"key": "0-6", "no": 7, "main": 0, "sub": 6, "name": "死侍", "title": "嘴炮本炮 · 沙雕发疯", "rarity": "SR", "desc": "你发疯发得像脱口秀：嘴比脑子快，梗比命长。再严肃的场合你都能整出笑点，再惨的局面你都能自嘲成段子。你的沙雕是铠甲，笑着笑着就把难关过了。", "power": "不死之身（精神上）：社死多少次都能满血复活。", "weak": "嘴太碎，正经事容易被你聊成相声专场。", "sign": "上签 · 第四面墙已破|宜：讲笑话、发朋友圈、整活　忌：开会时接话", "contrast": "古代是东方不败的嘴替，现代是沙雕网友，外国是死侍本侍。", "grad": "#450a0a|#991b1b|#f97316", "color": "#fbbf24"}, {"key": "0-7", "no": 8, "main": 0, "sub": 7, "name": "花木兰", "title": "巾帼本帼 · 疯得靠谱", "rarity": "SR", "desc": "你平时看着疯疯癫癫，关键时刻比谁都靠谱。家里有事你顶，团队有难你上，替父从军这种事你真干得出来。你的发疯是担当，靠谱是底色。", "power": "替父从军：再难的担子你都敢接，接了还能扛到底。", "weak": "什么都自己扛，累了也不说，报喜不报忧。", "sign": "上上签 · 木兰辞已背熟|宜：挑大梁、做决定、护家人　忌：逞强不休息", "contrast": "古代是花木兰替父从军，现代是全能大女主，外国是梅莉达公主。", "grad": "#450a0a|#991b1b|#f97316", "color": "#fbbf24"}, {"key": "1-1", "no": 9, "main": 1, "sub": 1, "name": "庄周", "title": "躺平仙人 · 能躺绝不坐", "rarity": "R", "desc": "你参透了人生：卷又卷不赢，那就躺得优雅一点。你的摆烂不是懒，是节能——把电量留给真正重要的事。神奇的是你越摆烂运气越好，别人抢的东西常自己掉你怀里。", "power": "躺赢体质：以不变应万变，截止日期前一晚效率爆棚。", "weak": "拖延晚期，flag 立得快，倒得也快。", "sign": "上签 · 梦里啥都有|宜：午睡、摸鱼、点外卖　忌：立 flag（立了就倒）", "contrast": "古代是庄周梦蝶，现代是咸鱼本鱼，外国是加菲猫本猫。", "grad": "#1c2a1e|#3f6212|#a3b18a", "color": "#bef264"}, {"key": "1-0", "no": 10, "main": 1, "sub": 0, "name": "济公", "title": "活佛本佛 · 疯癫摆烂", "rarity": "R", "desc": "你表面邋里邋遢、疯疯癫癫，其实心里比谁都明白。摆烂是你的伪装，发疯是你的手段，关键时刻一出手就是降龙十八掌。鞋儿破帽儿破，心是热的。", "power": "装疯卖傻：扮猪吃老虎，专治各种不服。", "weak": "太随性，正经场合容易被误会成不靠谱。", "sign": "上签 · 酒肉穿肠过|宜：行侠仗义、吃肉喝酒　忌：装正经（装不像）", "contrast": "古代是济公游西湖，现代是深藏不露的扫地僧，外国是流浪哲学家。", "grad": "#1c2a1e|#3f6212|#a3b18a", "color": "#bef264"}, {"key": "1-2", "no": 11, "main": 1, "sub": 2, "name": "加菲猫", "title": "橘猫本橘 · 嘴硬摆烂", "rarity": "R", "desc": "你的人生信条：能躺着绝不坐着，能吃绝不饿着。嘴上说着减肥，爪子已经伸向千层饼。你的摆烂带着傲娇，谁劝你动一动，你就翻个身继续睡。", "power": "千层饼雷达：对美食的感知力无人能及。", "weak": "周一综合征晚期，运动是不可能运动的。", "sign": "中上签 · 今天也是星期一|宜：吃、睡、晒太阳　忌：称体重", "contrast": "古代是御猫展昭的远房亲戚，现代是躺平橘猫，外国是加菲猫本猫。", "grad": "#1c2a1e|#3f6212|#a3b18a", "color": "#bef264"}, {"key": "1-3", "no": 12, "main": 1, "sub": 3, "name": "猪八戒", "title": "天蓬本蓬 · 摆烂但热血", "rarity": "R", "desc": "你平时喊累喊饿、能躲就躲，可真到了师父被妖怪抓走的时候，你抄起钉耙就上。你的摆烂是真摆烂，热血也是真热血，关键时刻从不掉链子。", "power": "高老庄干饭王：吃饱了战斗力翻倍。", "weak": "耳根子软，美色和美食面前原则容易打折。", "sign": "上签 · 钉耙在手|宜：干饭、护短、睡回笼觉　忌：被美女/美食勾走", "contrast": "古代是猪八戒背媳妇，现代是干饭人本饭，外国是功夫熊猫的表哥。", "grad": "#1c2a1e|#3f6212|#a3b18a", "color": "#bef264"}, {"key": "1-4", "no": 13, "main": 1, "sub": 4, "name": "韦小宝", "title": "小宝本宝 · 摆烂小聪明", "rarity": "R", "desc": "你没什么大志向，就想吃好喝好混得开。但你的小聪明一流：见人说人话，见鬼说鬼话，摆烂摆出了人生智慧。鹿鼎公的爵位，都是混出来的。", "power": "化骨绵掌（嘴上版）：再难缠的人都能被你哄顺。", "weak": "没长性，热度三分钟，承诺容易打折。", "sign": "上签 · 奉旨泡妞（划掉）奉旨摸鱼|宜：社交、砍价、混圈子　忌：立长远计划", "contrast": "古代是韦小宝混朝堂，现代是社交达人，外国是小丑鱼尼莫他爹。", "grad": "#1c2a1e|#3f6212|#a3b18a", "color": "#bef264"}, {"key": "1-5", "no": 14, "main": 1, "sub": 5, "name": "陶渊明", "title": "五柳先生 · 摆烂治愈", "rarity": "R", "desc": "你摆烂摆出了境界：不为五斗米折腰，采菊东篱下，悠然见南山。你的躺平自带治愈光环，朋友 emo 了来你这儿坐坐，心就静了。", "power": "田园结界：自带慢生活气场，焦虑靠近你就消散。", "weak": "太佛系，机会送上门你都懒得伸手。", "sign": "上签 · 桃花源已定位|宜：种花、喝茶、发呆　忌：内卷（卷不动你）", "contrast": "古代是陶渊明归园田居，现代是裸辞种地的年轻人，外国是梭罗在瓦尔登湖。", "grad": "#1c2a1e|#3f6212|#a3b18a", "color": "#bef264"}, {"key": "1-6", "no": 15, "main": 1, "sub": 6, "name": "蜡笔小新", "title": "新之助本助 · 沙雕摆烂", "rarity": "R", "desc": "你的摆烂是天生的：作业不想写，青椒不想吃，午睡比天大。但你的沙雕快乐极具传染力，大人再累，看你扭屁股都能笑出声。你是春日部最快乐的崽。", "power": "动感光波：快乐传染，冷场终结者。", "weak": "正经不过三秒，大人说话你插嘴。", "sign": "上签 · 动感超人已就位|宜：吃小饼干、扭屁股、逗大人笑　忌：吃青椒", "contrast": "古代是哪吒的童年版，现代是沙雕小学生，外国是海绵宝宝的邻居。", "grad": "#1c2a1e|#3f6212|#a3b18a", "color": "#bef264"}, {"key": "1-7", "no": 16, "main": 1, "sub": 7, "name": "沙僧", "title": "悟净本净 · 摆烂靠谱", "rarity": "R", "desc": "你话不多，活不少。挑担子的是你，收拾烂摊子的是你，师父被抓你喊大师兄的也是你。你的摆烂是低调，靠谱是本能，团队没你真不行。", "power": "任劳任怨：最脏最累的活到你手里都能干完。", "weak": "太老实，功劳容易被别人领走。", "sign": "中上签 · 流沙河已过|宜：默默干活、存钱、养生　忌：抢风头（你也抢不过）", "contrast": "古代是沙僧挑担，现代是团队里的老黄牛，外国是霍比特人山姆。", "grad": "#1c2a1e|#3f6212|#a3b18a", "color": "#bef264"}, {"key": "2-2", "no": 17, "main": 2, "sub": 2, "name": "敖丙", "title": "傲娇灵珠 · 嘴上说不要", "rarity": "SSR", "desc": "你就是传说中的嘴硬心软：嘴上说着随便都行，心里早就列好了小清单。生气了说没事，感动了说矫情，喜欢一个人能装作路过八百次。懂你的人都知道，你的反话要反着听。", "power": "反话翻译机：表面冰山，内心岩浆，对在乎的人掏心掏肺。", "weak": "死要面子活受罪，道歉的话在嘴边能憋三天。", "sign": "中上签 · 心口不一|宜：说真话、主动发消息　忌：说「随便」然后生闷气", "contrast": "古代是敖丙闹海，现代是嘴硬心软怪，外国是汤姆猫本猫。", "grad": "#0c2d48|#1d6f8e|#7dd3fc", "color": "#7dd3fc"}, {"key": "2-0", "no": 18, "main": 2, "sub": 0, "name": "张飞", "title": "翼德本德 · 嘴硬发疯", "rarity": "R", "desc": "你嗓门大、脾气直，嘴上不饶人，心里没弯弯绕。长坂坡一声吼，吓退百万兵；朋友有难，你也是第一个吼着冲上去的。你的嘴硬是直肠子，藏不住事。", "power": "当阳桥怒吼：气势压人，先声夺人。", "weak": "话太直，容易得罪人还不自知。", "sign": "上签 · 燕人张翼德在此|宜：直说、喝酒、撑场面　忌：酒后失言", "contrast": "古代是张飞吼断长坂桥，现代是直肠子大哥，外国是绿巨人浩克。", "grad": "#0c2d48|#1d6f8e|#7dd3fc", "color": "#7dd3fc"}, {"key": "2-1", "no": 19, "main": 2, "sub": 1, "name": "咸鱼本鱼", "title": "咸鱼本鱼 · 嘴硬躺平", "rarity": "R", "desc": "你嘴上说着「我要翻身」，身体诚实地躺平。翻身是不可能翻身的，晒晒太阳、翻个面，就是你对生活最大的尊重。但咸鱼也有梦想，你的梦想就是继续当咸鱼。", "power": "节能模式：电量消耗极低，续航无人能及。", "weak": "flag 倒得比谁都快，计划永远在明天。", "sign": "中签 · 咸鱼也要有梦想|宜：躺平、晒太阳、点外卖　忌：立 flag", "contrast": "古代是庄周的鱼，现代是咸鱼本鱼，外国是加菲猫的远亲。", "grad": "#0c2d48|#1d6f8e|#7dd3fc", "color": "#7dd3fc"}, {"key": "2-3", "no": 20, "main": 2, "sub": 3, "name": "鸣人", "title": "太子本子 · 嘴硬热血", "rarity": "SR", "desc": "你嘴上说着「我才不在乎」，其实比谁都在乎。说到做到是你的忍道，别人放弃的时候你还在喊「我不会逃避」。你的嘴硬是倔强，热血是真心。", "power": "嘴遁之术：三句话让对手放下屠刀、痛哭流涕。", "weak": "太容易上头，查克拉（体力）经常透支。", "sign": "上上签 · 火影之路开启|宜：坚持、交朋友、吃拉面　忌：轻言放弃", "contrast": "古代是哪吒的热血版，现代是热血漫男主，外国是鸣人本鸣。", "grad": "#0c2d48|#1d6f8e|#7dd3fc", "color": "#7dd3fc"}, {"key": "2-4", "no": 21, "main": 2, "sub": 4, "name": "申公豹", "title": "豹豹本豹 · 嘴硬腹黑", "rarity": "R", "desc": "你一句「道友，请留步」，能让无数人回头。嘴上说着为你好，心里小算盘打得响。你的嘴硬带着腹黑，表面笑嘻嘻，布局早已完成。", "power": "请留步：说服力拉满，谁听谁上头。", "weak": "名声在外，容易被人防着。", "sign": "中上签 · 道友请留步|宜：谈判、挖人、布局　忌：把人忽悠瘸了", "contrast": "古代是申公豹游说群仙，现代是销售冠军，外国是洛基本基。", "grad": "#0c2d48|#1d6f8e|#7dd3fc", "color": "#7dd3fc"}, {"key": "2-5", "no": 22, "main": 2, "sub": 5, "name": "林黛玉", "title": "颦儿本颦 · 嘴硬心软", "rarity": "SR", "desc": "你心思细腻，嘴上不饶人，心里软得一塌糊涂。一句玩笑你能记三天，一个眼神你能品出八层意思。你的嘴硬是保护色，治愈力藏在诗里。", "power": "葬花吟：共情力天花板，谁的心事都瞒不过你。", "weak": "太敏感，容易把小事想成天大的事。", "sign": "中上签 · 花谢花飞飞满天|宜：写诗、倾诉、被哄　忌：生闷气", "contrast": "古代是林黛玉葬花，现代是敏感细腻的文艺青年，外国是小妇人乔。", "grad": "#0c2d48|#1d6f8e|#7dd3fc", "color": "#7dd3fc"}, {"key": "2-6", "no": 23, "main": 2, "sub": 6, "name": "汤姆猫", "title": "汤姆本姆 · 嘴硬沙雕", "rarity": "R", "desc": "你追杰瑞追了一辈子，嘴上说着势在必得，身体诚实地摔成各种形状。你的嘴硬配上沙雕体质，失败都能失败得很好笑。屡败屡战，说的就是你。", "power": "不死之身（动画版）：摔成饼了还能弹回来。", "weak": "执念太深，一条道走到黑还乐在其中。", "sign": "中签 · 今天也要抓到杰瑞|宜：坚持、整活、被整　忌：和杰瑞讲道理", "contrast": "古代是御猫展昭的搞笑版，现代是沙雕打工人，外国是汤姆猫本猫。", "grad": "#0c2d48|#1d6f8e|#7dd3fc", "color": "#7dd3fc"}, {"key": "2-7", "no": 24, "main": 2, "sub": 7, "name": "李靖", "title": "托塔本塔 · 嘴硬靠谱", "rarity": "R", "desc": "你嘴上严厉，心里操碎了心。规矩是你定的，烂摊子是你收的，孩子（朋友）闯祸你骂得最凶，护得也最紧。你的嘴硬是严父式靠谱。", "power": "托塔镇场：任何混乱场面你一出现就稳了。", "weak": "太严厉，关心的话说出来像训话。", "sign": "上签 · 宝塔镇河妖|宜：定规矩、兜底、被委以重任　忌：把关心说成批评", "contrast": "古代是李靖托塔，现代是大管家，外国是美国队长的严父版。", "grad": "#0c2d48|#1d6f8e|#7dd3fc", "color": "#7dd3fc"}, {"key": "3-3", "no": 25, "main": 3, "sub": 3, "name": "岳飞", "title": "鹏举本举 · 精忠热血", "rarity": "R", "desc": "你一身正气，热血上头能写满江红。认准的事九头牛拉不回，朋友有难你第一个上，国家有难你更上。你的热血是刻在背上的，四个字：精忠报国。", "power": "满江红：气势拉满，怒发冲冠凭栏处。", "weak": "太刚直，不懂变通容易吃暗亏。", "sign": "上上签 · 直捣黄龙|宜：立志、运动、为正义发声　忌：被小人算计", "contrast": "古代是岳飞精忠报国，现代是热血青年，外国是圣女贞德。", "grad": "#431407|#c2410c|#facc15", "color": "#fde047"}, {"key": "3-0", "no": 26, "main": 3, "sub": 0, "name": "鲁智深", "title": "花和尚本尚 · 热血发疯", "rarity": "R", "desc": "你路见不平一声吼，该出手时就出手，倒拔垂杨柳都不带喘的。你的热血带着疯劲，三拳能打死镇关西，一顿酒能交一辈子朋友。", "power": "倒拔垂杨柳：力量与义气双满格。", "weak": "脾气爆，酒后容易惹事。", "sign": "上签 · 拳打镇关西|宜：行侠仗义、喝酒吃肉　忌：酒后动手", "contrast": "古代是鲁智深倒拔垂杨柳，现代是仗义大哥，外国是雷神索尔。", "grad": "#431407|#c2410c|#facc15", "color": "#fde047"}, {"key": "3-1", "no": 27, "main": 3, "sub": 1, "name": "令狐冲", "title": "冲哥本冲 · 热血浪子", "rarity": "SR", "desc": "你热血又洒脱，江湖规矩束缚不了你，酒和自由才是你的命。朋友有难你拔剑，门派有难你也拔剑，拔完剑继续喝酒。你的摆烂是浪子式摆烂。", "power": "独孤九剑：无招胜有招，临场应变天花板。", "weak": "太随性，正事容易被酒耽误。", "sign": "上签 · 笑傲江湖|宜：喝酒、交友、仗剑天涯　忌：被规矩绑住", "contrast": "古代是令狐冲笑傲江湖，现代是自由职业者，外国是杰克船长。", "grad": "#431407|#c2410c|#facc15", "color": "#fde047"}, {"key": "3-2", "no": 28, "main": 3, "sub": 2, "name": "贝吉塔", "title": "王子本子 · 傲娇热血", "rarity": "R", "desc": "你嘴上说着「卡卡罗特，我才不稀罕」，身体诚实地拼命修炼。赛亚人王子的骄傲让你嘴硬，热血让你一次次突破极限。你的傲娇，全宇宙都懂。", "power": "超级赛亚人：被逼到绝境就变身，越挫越强。", "weak": "死要面子，求助的话打死说不出口。", "sign": "上签 · 王子复仇记|宜：修炼、挑战强者　忌：嘴硬不认输", "contrast": "古代是项羽的傲娇版，现代是卷王本王，外国是贝吉塔本塔。", "grad": "#431407|#c2410c|#facc15", "color": "#fde047"}, {"key": "3-4", "no": 29, "main": 3, "sub": 4, "name": "周瑜", "title": "公瑾本瑾 · 热血智将", "rarity": "R", "desc": "你热血里带着谋略，谈笑间樯橹灰飞烟灭。赤壁的火是你放的，气度也是你的——羽扇纶巾，雄姿英发。你的热血是儒将式热血。", "power": "火烧赤壁：以少胜多，谋略拉满。", "weak": "太要强，输给诸葛亮式的对手容易上头。", "sign": "上签 · 东风已至|宜：布局、指挥、秀操作　忌：和军师本师斗气", "contrast": "古代是周瑜火烧赤壁，现代是项目总指挥，外国是钢铁侠的谋略版。", "grad": "#431407|#c2410c|#facc15", "color": "#fde047"}, {"key": "3-5", "no": 30, "main": 3, "sub": 5, "name": "白娘子", "title": "素贞本贞 · 热血治愈", "rarity": "SR", "desc": "你为爱能水漫金山，为朋友能两肋插刀。你的热血带着治愈光环：救人于水火，还顺便把人心暖了。千年修行，修的是情义。", "power": "水漫金山：为在乎的人能掀翻天。", "weak": "太重感情，容易为爱上头。", "sign": "上上签 · 断桥相会|宜：表白、救人、约会　忌：被法海式的人盯上", "contrast": "古代是白娘子水漫金山，现代是暖心大女主，外国是安娜公主。", "grad": "#431407|#c2410c|#facc15", "color": "#fde047"}, {"key": "3-6", "no": 31, "main": 3, "sub": 6, "name": "樱木花道", "title": "天才本才 · 热血沙雕", "rarity": "R", "desc": "你自称天才，沙雕得理直气壮。篮球场上你闹笑话，关键时刻你抢篮板。你的热血带着沙雕滤镜，失败了挠挠头，下一秒又满血复活。", "power": "天才篮板王：弹跳与气势双满格。", "weak": "基础不牢，容易犯低级错误。", "sign": "上签 · 我是天才|宜：运动、表白、抢风头　忌：五犯离场", "contrast": "古代是程咬金的热血版，现代是沙雕体育生，外国是樱木花道本道。", "grad": "#431407|#c2410c|#facc15", "color": "#fde047"}, {"key": "3-7", "no": 32, "main": 3, "sub": 7, "name": "赵云", "title": "子龙本龙 · 热血靠谱", "rarity": "SR", "desc": "你一身是胆，长坂坡七进七出，怀里还抱着个孩子。你的热血稳得像定海神针，靠谱得像保险柜。主公把后背交给你，朋友把命交给你。", "power": "七进七出：万军之中取上将首级如探囊取物。", "weak": "太拼命，什么危险都自己上。", "sign": "上上签 · 常山赵子龙在此|宜：护人、冲锋、被托付　忌：单枪匹马逞强", "contrast": "古代是赵云长坂坡救主，现代是靠谱担当，外国是美国队长本长。", "grad": "#431407|#c2410c|#facc15", "color": "#fde047"}, {"key": "4-4", "no": 33, "main": 4, "sub": 4, "name": "诸葛亮", "title": "孔明本明 · 军师本师", "rarity": "SSR", "desc": "你表面笑嘻嘻，心里小算盘打得噼啪响。别人走一步看一步，你走一步看三步；群里潜水三天，一开口就是绝杀。你的腹黑不是坏，是清醒。", "power": "未卜先知：蛛丝马迹全逃不过你的眼睛，借东风都不在话下。", "weak": "想太多，半夜复盘白天的话能复盘到天亮。", "sign": "上签 · 锦囊在手|宜：谈判、砍价、布局　忌：把简单问题想复杂", "contrast": "古代是诸葛亮草船借箭，现代是人间清醒，外国是福尔摩斯本斯。", "grad": "#1e1b4b|#4c1d95|#a78bfa", "color": "#c4b5fd"}, {"key": "4-0", "no": 34, "main": 4, "sub": 0, "name": "武则天", "title": "曌儿本曌 · 腹黑发疯", "rarity": "SSR", "desc": "你野心写在脸上，手段藏在心里。别人不敢想的位置你敢坐，别人不敢做的事你敢做。你的发疯是帝王式发疯：朕即天下，不服来辩。", "power": "无字碑：功过任人评说，气场镇压全场。", "weak": "太强势，身边人容易瑟瑟发抖。", "sign": "上上签 · 日月当空|宜：上位、做决定、搞事业　忌：心慈手软", "contrast": "古代是武则天登基，现代是女强人本强，外国是叶卡捷琳娜大帝。", "grad": "#1e1b4b|#4c1d95|#a78bfa", "color": "#c4b5fd"}, {"key": "4-1", "no": 35, "main": 4, "sub": 1, "name": "苏轼", "title": "东坡本坡 · 腹黑豁达", "rarity": "SR", "desc": "你被贬到哪儿，就把日子过到哪儿：黄州吃东坡肉，惠州吃荔枝，儋州还能教书。你的腹黑是看透世事后的豁达，摆烂都摆出美食家的境界。", "power": "一蓑烟雨任平生：逆境里也能活出滋味。", "weak": "太豁达，该争取的时候容易算了。", "sign": "上签 · 但愿人长久|宜：吃美食、写词、看开点　忌：和乌台诗案式的人较真", "contrast": "古代是苏轼一蓑烟雨，现代是美食博主，外国是梭罗加厨神。", "grad": "#1e1b4b|#4c1d95|#a78bfa", "color": "#c4b5fd"}, {"key": "4-2", "no": 36, "main": 4, "sub": 2, "name": "王熙凤", "title": "凤姐本姐 · 腹黑嘴硬", "rarity": "R", "desc": "你嘴上不饶人，心里算盘响。贾府那么大的摊子你管得井井有条，笑里藏刀是你的日常，杀伐果断是你的本事。你的嘴硬配腹黑，谁都不敢小瞧。", "power": "协理宁国府：管家能力天花板，账目一清二楚。", "weak": "太强势，容易把人得罪光。", "sign": "中上签 · 凤姐出马一个顶俩|宜：管家、砍价、立威　忌：机关算尽", "contrast": "古代是王熙凤协理宁国府，现代是职场女强人，外国是穿普拉达的女王。", "grad": "#1e1b4b|#4c1d95|#a78bfa", "color": "#c4b5fd"}, {"key": "4-3", "no": 37, "main": 4, "sub": 3, "name": "姜子牙", "title": "太公本公 · 腹黑热血", "rarity": "R", "desc": "你八十岁还在渭水钓鱼，钓的是天下。你的腹黑是耐心，热血是封神大业：时机不到你稳坐钓鱼台，时机一到你挥鞭封神。", "power": "封神榜：布局一辈子，一出手定乾坤。", "weak": "太能忍，别人以为你没脾气。", "sign": "上签 · 愿者上钩|宜：等待时机、布局、钓鱼　忌：急于求成", "contrast": "古代是姜子牙渭水垂钓，现代是深藏不露的扫地僧，外国是甘道夫本夫。", "grad": "#1e1b4b|#4c1d95|#a78bfa", "color": "#c4b5fd"}, {"key": "4-5", "no": 38, "main": 4, "sub": 5, "name": "薛宝钗", "title": "宝姐姐本姐 · 腹黑治愈", "rarity": "R", "desc": "你表面温柔体贴，心里门儿清。谁的心事你都懂，谁的面子你都给，腹黑藏在治愈里，周全得无可挑剔。你的好，人人都挑不出错。", "power": "冷香丸：情绪稳定，处事周全，人缘天花板。", "weak": "太周全，自己的委屈从不说。", "sign": "上签 · 金玉良缘|宜：社交、调解、被信任　忌：委屈自己成全别人", "contrast": "古代是薛宝钗扑蝶，现代是高情商代表，外国是赫敏的温柔版。", "grad": "#1e1b4b|#4c1d95|#a78bfa", "color": "#c4b5fd"}, {"key": "4-6", "no": 39, "main": 4, "sub": 6, "name": "怪盗基德", "title": "基德本德 · 腹黑沙雕", "rarity": "R", "desc": "你月下出场自带 BGM，偷宝石像表演魔术。腹黑是你的手法，沙雕是你的风格，警察追你追得气喘吁吁，你还在天上摆 pose。", "power": "月下魔术师：魔术与易容双绝，帅得理直气壮。", "weak": "太爱秀，容易翻车还死不承认。", "sign": "上签 · 月圆之夜行动|宜：整活、秀操作、耍帅　忌：被柯南盯上", "contrast": "古代是楚留香盗帅，现代是魔术师网红，外国是怪盗基德本德。", "grad": "#1e1b4b|#4c1d95|#a78bfa", "color": "#c4b5fd"}, {"key": "4-7", "no": 40, "main": 4, "sub": 7, "name": "王阳明", "title": "阳明本明 · 腹黑靠谱", "rarity": "SR", "desc": "你龙场悟道，知行合一。腹黑是你的谋略，靠谱是你的底色：剿匪、平叛、讲学，样样拿得起。你的心学告诉你：破山中贼易，破心中贼难。", "power": "知行合一：想到的事一定做到，做到极致。", "weak": "太自律，身边人压力山大。", "sign": "上上签 · 心即理|宜：立志、行动、修心　忌：知而不行", "contrast": "古代是王阳明龙场悟道，现代是自律达人，外国是苏格拉底加实干家。", "grad": "#1e1b4b|#4c1d95|#a78bfa", "color": "#c4b5fd"}, {"key": "5-5", "no": 41, "main": 5, "sub": 5, "name": "小王子", "title": "王子本子 · 治愈天花板", "rarity": "R", "desc": "你来自 B612 星球，看世界带着孩子气的温柔。玫瑰、狐狸、星星，你都认真对待。你的治愈力是天赋：和你聊完天，世界都变柔软了。", "power": "驯服狐狸：用真心换真心，谁靠近你谁被治愈。", "weak": "太敏感，容易为一朵玫瑰难过很久。", "sign": "上上签 · 星星在笑|宜：看日落、交朋友、画绵羊　忌：长成无聊的大人", "contrast": "古代是庄周的治愈版，现代是暖心朋友，外国是小王子本子。", "grad": "#713f12|#d97706|#fde68a", "color": "#fcd34d"}, {"key": "5-0", "no": 42, "main": 5, "sub": 0, "name": "莫阿娜", "title": "莫阿娜本娜 · 治愈冒险", "rarity": "R", "desc": "你温柔但不软弱，大海在召唤你就敢扬帆。治愈是你的底色，发疯是你的勇气：为了族人，你敢和半神 Maui 一起闯天涯。", "power": "海洋之心：大海听你的，风浪为你让路。", "weak": "太爱操心，族人的事全往自己身上揽。", "sign": "上签 · 扬帆远航|宜：冒险、探索、护家人　忌：被小岛困住", "contrast": "古代是精卫填海，现代是勇敢女孩，外国是莫阿娜本娜。", "grad": "#713f12|#d97706|#fde68a", "color": "#fcd34d"}, {"key": "5-1", "no": 43, "main": 5, "sub": 1, "name": "王维", "title": "摩诘本诘 · 治愈摆烂", "rarity": "R", "desc": "你诗中有画，画中有诗，摆烂都摆在山水之间。明月松间照，清泉石上流——你的治愈是留白，朋友来你这儿坐坐，焦虑就散了。", "power": "诗画双绝：随手一句都是意境天花板。", "weak": "太佛系，热闹场合你总想提前离场。", "sign": "上签 · 行到水穷处|宜：看山、喝茶、发呆　忌：内卷", "contrast": "古代是王维辋川别业，现代是慢生活博主，外国是梭罗的诗意版。", "grad": "#713f12|#d97706|#fde68a", "color": "#fcd34d"}, {"key": "5-2", "no": 44, "main": 5, "sub": 2, "name": "李清照", "title": "易安本安 · 治愈嘴硬", "rarity": "SR", "desc": "你词写得婉约，嘴上不饶人：生当作人杰，死亦为鬼雄。治愈是你的词，嘴硬是你的骨，酒后还能和丈夫赌书泼茶。千古第一才女，不是白叫的。", "power": "赌书泼茶：才情与记忆力双天花板。", "weak": "太要强，委屈都化在词里。", "sign": "上签 · 寻寻觅觅|宜：写词、喝酒、怼人　忌：生闷气", "contrast": "古代是李清照赌书泼茶，现代是才女本女，外国是简·奥斯汀。", "grad": "#713f12|#d97706|#fde68a", "color": "#fcd34d"}, {"key": "5-3", "no": 45, "main": 5, "sub": 3, "name": "安娜", "title": "安娜本娜 · 治愈热血", "rarity": "R", "desc": "你为姐姐能翻山越岭，为朋友能两肋插刀。治愈是你的笑容，热血是你的行动：真爱之举，你第一个冲。你的温暖能融化冰雪。", "power": "真爱之举：为在乎的人奋不顾身。", "weak": "太容易相信人，一见钟情容易翻车。", "sign": "上上签 · 冰雪消融|宜：表白、冒险、抱姐姐　忌：一见钟情就结婚", "contrast": "古代是白娘子的热血版，现代是暖心妹妹，外国是安娜公主本娜。", "grad": "#713f12|#d97706|#fde68a", "color": "#fcd34d"}, {"key": "5-4", "no": 46, "main": 5, "sub": 4, "name": "上官婉儿", "title": "婉儿本儿 · 治愈腹黑", "rarity": "SR", "desc": "你温柔得体，心里有秤。女皇的诏书你起草，朝堂的风云你看透。治愈是你的表面，腹黑是你的智慧，巾帼宰相不是白叫的。", "power": "称量天下：眼光毒辣，文章定乾坤。", "weak": "太周全，自己的心事没人懂。", "sign": "上签 · 巾帼宰相|宜：写作、布局、被重用　忌：站错队", "contrast": "古代是上官婉儿称量天下，现代是高情商才女，外国是赫敏本敏。", "grad": "#713f12|#d97706|#fde68a", "color": "#fcd34d"}, {"key": "5-6", "no": 47, "main": 5, "sub": 6, "name": "海绵宝宝", "title": "海绵本绵 · 治愈沙雕", "rarity": "SR", "desc": "你住在深海的菠萝里，快乐得没心没肺。治愈是你的笑声，沙雕是你的日常，蟹堡王的员工之星永远是你。和你做朋友，emo 都不好意思上门。", "power": "快乐传染：再丧的人看你笑都能好一半。", "weak": "太天真，容易被痞老板式的人忽悠。", "sign": "上签 · 我准备好了|宜：上班、抓水母、逗章鱼哥　忌：被偷秘方", "contrast": "古代是济公的治愈版，现代是快乐源泉，外国是海绵宝宝本绵。", "grad": "#713f12|#d97706|#fde68a", "color": "#fcd34d"}, {"key": "5-7", "no": 48, "main": 5, "sub": 7, "name": "哆啦A梦", "title": "哆啦本啦 · 治愈靠谱", "rarity": "SSR", "desc": "你口袋里什么都有：任意门、竹蜻蜓、记忆面包。治愈是你的陪伴，靠谱是你的担当，大雄闯多少祸你都能兜底。你是所有人童年里最想要的朋友。", "power": "四次元口袋：问题再难，你都能掏出解决方案。", "weak": "太操心，大雄式朋友让你操碎了心。", "sign": "上上签 · 任意门已开启|宜：帮忙、吃铜锣烧、时空旅行　忌：被老鼠吓到", "contrast": "古代是太乙真人的治愈版，现代是全能朋友，外国是哆啦A梦本啦。", "grad": "#713f12|#d97706|#fde68a", "color": "#fcd34d"}, {"key": "6-6", "no": 49, "main": 6, "sub": 6, "name": "显眼包", "title": "显眼包本包 · 沙雕天花板", "rarity": "SSR", "desc": "你走到哪儿都是焦点：合影你最抢镜，聚会你最闹腾，社死现场你最淡定。你的沙雕是天赋，快乐是本能，方圆十里没有比你更显眼的包。", "power": "全场焦点：自带聚光灯，冷场终结者。", "weak": "太显眼，容易被领导/老师点名。", "sign": "上上签 · 今天也要显眼|宜：组局、整活、抢镜　忌：低调（你低调不了）", "contrast": "古代是济公的沙雕版，现代是显眼包本包，外国是小黄人本黄。", "grad": "#500724|#be185d|#fb7185", "color": "#fda4af"}, {"key": "6-0", "no": 50, "main": 6, "sub": 0, "name": "小黄人", "title": "小黄本黄 · 沙雕发疯", "rarity": "R", "desc": "你一开口就是香蕉语，干活全靠捣乱。沙雕是你的语言，发疯是你的日常，格鲁的计划总被你搞砸，但快乐也是你给的。", "power": "香蕉狂热：快乐传染，捣乱天赋拉满。", "weak": "太闹腾，正事容易被你搅黄。", "sign": "上签 · Banana!|宜：整活、吃香蕉、组团发疯　忌：单独行动", "contrast": "古代是花果山小猴，现代是沙雕团伙，外国是小黄人本黄。", "grad": "#500724|#be185d|#fb7185", "color": "#fda4af"}, {"key": "6-1", "no": 51, "main": 6, "sub": 1, "name": "樱桃小丸子", "title": "小丸子本丸 · 沙雕摆烂", "rarity": "R", "desc": "你作业不想写，零食想吃饱，午睡睡到天荒地老。沙雕是你的日常，摆烂是你的哲学，爷爷的疼爱是你的底气。你的快乐简单得让人羡慕。", "power": "童年快乐：小事就能开心一整天。", "weak": "拖延晚期，作业永远最后一天。", "sign": "中上签 · 今天也是好天气|宜：吃布丁、睡午觉、逗爷爷　忌：写作业", "contrast": "古代是哪吒的童年，现代是沙雕小学生，外国是樱桃小丸子本丸。", "grad": "#500724|#be185d|#fb7185", "color": "#fda4af"}, {"key": "6-2", "no": 52, "main": 6, "sub": 2, "name": "杰瑞鼠", "title": "杰瑞本瑞 · 沙雕嘴硬", "rarity": "R", "desc": "你个头小，胆子大，汤姆追你一辈子都追不上。沙雕是你的走位，嘴硬是你的态度：奶酪我要偷，猫我也要逗。你的快乐建立在汤姆的痛苦上。", "power": "神走位：再大的危险都能溜之大吉。", "weak": "太爱作，迟早被汤姆逮住一次。", "sign": "上签 · 奶酪到手|宜：偷吃、整活、溜之大吉　忌：和汤姆正面刚", "contrast": "古代是时迁鼓上蚤，现代是机灵鬼本鬼，外国是杰瑞鼠本瑞。", "grad": "#500724|#be185d|#fb7185", "color": "#fda4af"}, {"key": "6-3", "no": 53, "main": 6, "sub": 3, "name": "阿宝", "title": "熊猫本猫 · 沙雕热血", "rarity": "SR", "desc": "你圆滚滚、爱吃包子，梦想是当神龙大侠。沙雕是你的外表，热血是你的内心：乌龟大师说你就是天选之人，你还真信了，然后真成了。", "power": "神龙大侠：以柔克刚，肚皮能弹飞一切攻击。", "weak": "太爱吃，减肥计划永远明天开始。", "sign": "上上签 · 神龙大侠已就位|宜：吃包子、练功、护和平谷　忌：被美食勾走", "contrast": "古代是猪八戒的热血版，现代是干饭侠客，外国是功夫熊猫阿宝。", "grad": "#500724|#be185d|#fb7185", "color": "#fda4af"}, {"key": "6-4", "no": 54, "main": 6, "sub": 4, "name": "柯南", "title": "柯南本南 · 沙雕腹黑", "rarity": "R", "desc": "你表面是小学生，实际是名侦探。沙雕是你的伪装（装小孩），腹黑是你的推理：真相只有一个，你说出来的时候全场安静。", "power": "死亡小学生：走到哪儿案件跟到哪儿，推理天花板。", "weak": "太爱秀推理，容易暴露身份。", "sign": "上签 · 真相只有一个|宜：破案、踢足球、装小孩　忌：被小兰怀疑", "contrast": "古代是包青天的少年版，现代是推理达人，外国是柯南本南。", "grad": "#500724|#be185d|#fb7185", "color": "#fda4af"}, {"key": "6-5", "no": 55, "main": 6, "sub": 5, "name": "雪宝", "title": "雪宝本宝 · 沙雕治愈", "rarity": "R", "desc": "你是一只爱夏天的雪人，快乐得没心没肺。沙雕是你的脑回路，治愈是你的拥抱：有些人值得你融化，你说得真诚极了。", "power": "温暖拥抱：再冷的心都能被你捂热。", "weak": "太天真，夏天对你不太友好。", "sign": "上签 · 夏天要来了|宜：拥抱、晒太阳、讲笑话　忌：靠近火炉", "contrast": "古代是雪童子的治愈版，现代是快乐源泉，外国是雪宝本宝。", "grad": "#500724|#be185d|#fb7185", "color": "#fda4af"}, {"key": "6-7", "no": 56, "main": 6, "sub": 7, "name": "社牛本牛", "title": "社牛本牛 · 沙雕靠谱", "rarity": "SR", "desc": "你社交能力拉满：陌生人三句话变朋友，聚会冷场你救场，组局攒人你最靠谱。沙雕是你的风格，靠谱是你的口碑，朋友圈没你得散。", "power": "社交天花板：什么场子都能热起来。", "weak": "太能聊，容易把天聊到天亮。", "sign": "上上签 · 今天组局吗|宜：组局、交友、救场　忌：一个人待着（你待不住）", "contrast": "古代是孟尝君门客三千，现代是社牛本牛，外国是海绵宝宝的社交版。", "grad": "#500724|#be185d|#fb7185", "color": "#fda4af"}, {"key": "7-7", "no": 57, "main": 7, "sub": 7, "name": "美国队长", "title": "队长本长 · 靠谱天花板", "rarity": "R", "desc": "你说到做到，事事有交代。盾牌在手，安全感拉满：朋友把后背交给你，团队把方向交给你。你的靠谱是刻进 DNA 的，I can do this all day。", "power": "五五开：和谁打都不落下风，意志力天花板。", "weak": "太操心，什么都往自己身上揽。", "sign": "上签 · 稳如泰山|宜：签合同、做计划、被委以重任　忌：替所有人操心", "contrast": "古代是李靖的靠谱版，现代是大管家，外国是美国队长本长。", "grad": "#082f2e|#0f766e|#5eead4", "color": "#5eead4"}, {"key": "7-0", "no": 58, "main": 7, "sub": 0, "name": "钢铁侠", "title": "托尼本尼 · 靠谱发疯", "rarity": "SR", "desc": "你天才、疯狂、还靠谱：战甲自己造，地球自己救，嘴上还不饶人。发疯是你的灵感，靠谱是你的钞能力，I am Iron Man 不是白说的。", "power": "钞能力加天才：问题再难，造个战甲解决。", "weak": "太自负，容易把自己作进绝境。", "sign": "上上签 · 战甲已就位|宜：搞发明、救世界、耍帅　忌：一个人硬扛所有", "contrast": "古代是鲁班的发疯版，现代是科技大佬，外国是钢铁侠本侠。", "grad": "#082f2e|#0f766e|#5eead4", "color": "#5eead4"}, {"key": "7-1", "no": 59, "main": 7, "sub": 1, "name": "徐霞客", "title": "霞客本客 · 靠谱摆烂", "rarity": "R", "desc": "你不爱功名爱山水，一生只做一件事：走遍天下。靠谱是你的记录，摆烂是你的态度：朝廷的官不做，名山大川一个不落。你的自由，千金不换。", "power": "行万里路：地理知识拉满，攻略做得比谁都细。", "weak": "太爱跑，家里人想见你得预约。", "sign": "上签 · 大丈夫当朝碧海而暮苍梧|宜：旅行、记录、说走就走　忌：被功名绑住", "contrast": "古代是徐霞客游记，现代是旅行博主，外国是马可波罗。", "grad": "#082f2e|#0f766e|#5eead4", "color": "#5eead4"}, {"key": "7-2", "no": 60, "main": 7, "sub": 2, "name": "蝙蝠侠", "title": "老爷本爷 · 靠谱嘴硬", "rarity": "R", "desc": "你白天是花花公子，夜晚是哥谭守护者。靠谱是你的钞能力，嘴硬是你的傲娇：明明在乎所有人，嘴上说着我不需要朋友。", "power": "钞能力加格斗：准备充分，什么敌人都研究过。", "weak": "太孤僻，关心的话打死说不出口。", "sign": "中上签 · 哥谭今夜平安|宜：布局、夜巡、默默守护　忌：承认在乎", "contrast": "古代是夜行侠客，现代是深藏不露的大佬，外国是蝙蝠侠本侠。", "grad": "#082f2e|#0f766e|#5eead4", "color": "#5eead4"}, {"key": "7-3", "no": 61, "main": 7, "sub": 3, "name": "关羽", "title": "云长本长 · 靠谱热血", "rarity": "SR", "desc": "你义薄云天，过五关斩六将，千里走单骑。靠谱是你的忠义，热血是你的青龙偃月刀。朋友把命交给你，你把命还给朋友。", "power": "过五关斩六将：忠义与武力双满格。", "weak": "太傲气，容易轻敌。", "sign": "上上签 · 青龙偃月刀在手|宜：护友、冲锋、守承诺　忌：大意失荆州", "contrast": "古代是关羽千里走单骑，现代是义气大哥，外国是圣殿骑士。", "grad": "#082f2e|#0f766e|#5eead4", "color": "#5eead4"}, {"key": "7-4", "no": 62, "main": 7, "sub": 4, "name": "福尔摩斯", "title": "福尔摩斯本斯 · 靠谱腹黑", "rarity": "SSR", "desc": "你观察入微，推理如神，贝克街的案子没有你破不了的。靠谱是你的逻辑，腹黑是你的毒舌：华生都跟不上你的脑子。", "power": "基本演绎法：蛛丝马迹全逃不过你的眼睛。", "weak": "太毒舌，容易把人怼到自闭。", "sign": "上签 · 游戏开始了|宜：破案、推理、怼人　忌：无聊（你会发疯）", "contrast": "古代是诸葛亮的推理版，现代是人间清醒，外国是福尔摩斯本斯。", "grad": "#082f2e|#0f766e|#5eead4", "color": "#5eead4"}, {"key": "7-5", "no": 63, "main": 7, "sub": 5, "name": "刘备", "title": "玄德本德 · 靠谱治愈", "rarity": "SR", "desc": "你仁德待人，三顾茅庐请诸葛亮，摔孩子收买人心（划掉）。靠谱是你的信誉，治愈是你的仁义：跟着你的人，都愿意为你拼命。", "power": "仁德光环：人心所向，团队凝聚力天花板。", "weak": "太仁慈，该狠的时候狠不下心。", "sign": "上签 · 三顾茅庐|宜：招人、交心、立业　忌：心慈手软误大事", "contrast": "古代是刘备三顾茅庐，现代是好老板本板，外国是亚瑟王。", "grad": "#082f2e|#0f766e|#5eead4", "color": "#5eead4"}, {"key": "7-6", "no": 64, "main": 7, "sub": 6, "name": "蜘蛛侠", "title": "小蜘蛛本蛛 · 靠谱沙雕", "rarity": "SR", "desc": "你能力越大责任越大，嘴还特别碎。靠谱是你的担当，沙雕是你的话痨：打架打到一半还能讲冷笑话。纽约的好邻居，说的就是你。", "power": "蜘蛛感应：危险预警拉满，嘴炮输出拉满。", "weak": "太爱逞强，什么都自己扛。", "sign": "上签 · 好邻居已上线|宜：救人、整活、话痨输出　忌：暴露身份", "contrast": "古代是时迁的靠谱版，现代是热心市民，外国是蜘蛛侠本侠。", "grad": "#082f2e|#0f766e|#5eead4", "color": "#5eead4"}];
+const BYKEY={};PEOPLE.forEach(p=>BYKEY[p.key]=p);
 // 24幕搞怪抉择: [章节, 场景, [[选项,维度,权重],...]]
 const SCENES=[
 ["第一章 · 日常发疯","闹钟响了第三遍，你的灵魂说：",[["鲤鱼打挺弹起来，今天也要搞事情",0,2],["再睡五分钟……五分钟又五分钟",1,2],["按掉闹钟，昨晚就把衣服放床头了",7,2]]],
@@ -131,6 +137,7 @@ const SCENES=[
 ["第六章 · 丸的觉醒","出门在外手机只剩 1% 电：",[["原地发疯，疯狂找插座",0,2],["包里有充电宝，慌什么",7,2],["随缘吧，失联也是一种自由",1,2]]],
 ["第六章 · 丸的觉醒","亲戚追问「什么时候结婚/找对象」：",[["反问回去：「您家孩子呢？」",4,2],["直说：「我的人生我做主」",3,2],["打太极：「快了快了，先吃菜」",5,2]]],
 ["第六章 · 丸的觉醒","最后，选一句最像你的人生信条：",[["我命由我不由天",0,2],["快乐就完事了",6,2],["稳扎稳打，事事有交代",7,2]]]];
+
 let idx=0,scores=new Array(8).fill(0),player=1,P1=null,LAST=null,history=[];
 const $=id=>document.getElementById(id);
 function start(p){player=p;idx=0;scores=new Array(8).fill(0);history=[];$("home").classList.add("hidden");$("report").classList.add("hidden");$("quiz").classList.remove("hidden");render()}
@@ -146,94 +153,118 @@ function pick(i){const c=SCENES[idx][2][i];history.push(c);scores[c[1]]+=c[2];
   if(idx<SCENES.length-1){idx++;render()}else{player===1?report():duoReport()}}
 function back(){if(idx===0||!history.length)return;const c=history.pop();scores[c[1]]-=c[2];idx--;render()}
 function norm(){const mx=Math.max(...scores,1);return scores.map(s=>Math.round(38+s/mx*60))}
-function rarity(score){const m=score.reduce((a,b)=>a+b)/8,sp=Math.max(...score)-Math.min(...score);return Math.min(99,Math.max(61,Math.round(58+(m-55)*.9+sp*.55)))}
+function rarityPct(score){const m=score.reduce((a,b)=>a+b)/8,sp=Math.max(...score)-Math.min(...score);return Math.min(99,Math.max(61,Math.round(58+(m-55)*.9+sp*.55)))}
+function pickPerson(score){
+  const order=score.map((s,i)=>[s,i]).sort((a,b)=>b[0]-a[0]);
+  const main=order[0][1];
+  const pure=order[0][0]-order[1][0]>=18;
+  const sub=pure?main:order[1][1];
+  return {person:BYKEY[main+"-"+sub],order,top3:order.slice(0,3).map(x=>x[1]),pure};
+}
+function starStr(r){return r==="SSR"?"★★★★★":r==="SR"?"★★★★☆":"★★★☆☆"}
 function report(){
   $("quiz").classList.add("hidden");
   const score=norm();
-  const order=score.map((s,i)=>[s,i]).sort((a,b)=>b[0]-a[0]);
-  const top3=order.slice(0,3).map(x=>x[1]);
-  const root=ROOTS[top3[0]],grad=root[9].split("|"),vs=root[4].split("|"),sign=root[7].split("|");
-  LAST={score,top3};P1={score,top3};
+  const {person:p,order,top3,pure}=pickPerson(score);
+  const grad=p.grad.split("|"),sign=p.sign.split("|");
+  LAST={score,top3,person:p};P1={score,top3,person:p};
   let h='<div class="stage"><div class="tcard" id="tcard" style="background:linear-gradient(150deg,'+grad[0]+','+grad[1]+' 55%,'+grad[2]+')"><div class="layer stars"></div><div class="layer glow"></div><div class="inner">'
-    +'<div class="small">魔 丸 觉 醒</div>'
-    +'<div class="root">'+root[0]+'</div><div class="rootline">'+root[1]+' · 「'+root[2]+'」</div>'
-    +'<div class="match" style="--p:'+score[top3[0]]+'%;--mc:'+root[10]+'"><div><b>'+score[top3[0]]+'%</b><span>觉醒度</span></div></div>'
-    +'<p style="color:#ffedd5;font-size:14px">这颗丸，约占人群的 <b style="color:#fff">'+root[8]+'%</b></p>'
-    +'<div class="tags" style="margin-top:14px">'+top3.map(i=>'<span class="tag">'+DIMS[i]+' '+score[i]+'</span>').join("")+'</div>'
-    +'<div class="hint">你的丸子组合，超过了 '+rarity(score)+'% 的人 · 滑动手指卡片会动</div>'
+    +'<div class="cardno">No.'+p.no+' / 64</div>'
+    +'<div class="small">魔 丸 觉 醒 · 人 物 卡</div>'
+    +'<div class="root">'+p.name+'</div><div class="rootline">「'+p.title+'」</div>'
+    +'<div class="stars">'+starStr(p.rarity)+'</div><div><span class="rarity">'+p.rarity+(pure?' · 纯'+DIMS[p.main].replace('值','')+'极致型':'')+'</span></div>'
+    +'<div class="match" style="--p:'+score[p.main]+'%;--mc:'+p.color+'"><div><b>'+score[p.main]+'%</b><span>觉醒度</span></div></div>'
+    +'<div class="tags">'+top3.map(i=>'<span class="tag">'+DIMS[i]+' '+score[i]+'</span>').join("")+'</div>'
+    +'<div class="minibars">'+order.map(([s,i])=>'<div class="bar-row"><span class="nm">'+DIMS[i]+'</span><div class="tr"><div class="fl" style="width:'+s+'%"></div></div><span class="sc">'+s+'</span></div>').join("")+'</div>'
+    +'<div class="pw"><div><b>超能力</b>'+p.power+'</div><div><b>弱点</b>'+p.weak+'</div></div>'
+    +'<div class="cardsign">今日运势签<br><b>'+sign[0]+'</b><br>'+sign[1]+'</div>'
+    +'<div class="hint">64 位名人原型，你是第 '+p.no+' 位 · 组合超过了 '+rarityPct(score)+'% 的人 · 滑动手指卡片会动</div>'
     +'</div><div class="layer shine"></div></div></div>'
-    +'<button class="btn" onclick="makePoster()">生成我的魔丸海报 ↓</button>'
-    +'<button class="btn duo" onclick="start(2)">邀请 TA 合盘 · 两颗丸撞一下</button>'
-    +'<div class="card"><h2>丸的解读</h2><p class="body">'+root[3]+'</p>'
-    +'<p class="body" style="margin-top:10px">你这颗丸里还掺了点「'+DIMS[top3[1]]+'」，和一丝「'+DIMS[top3[2]]+'」。配方独一无二，别人想复制都复制不来。</p>'
-    +'<h2>古今中外，你都是谁</h2><div class="versus">'
-    +'<div class="vs">古代的你<b>'+vs[0]+'</b></div><div class="vs">现代的你<b>'+vs[1]+'</b></div><div class="vs">外国的你<b>'+vs[2]+'</b></div></div>'
-    +'<div class="tip"><p><span class="lab">你的超能力：</span>'+root[5]+'</p></div>'
-    +'<div class="tip"><p><span class="lab">你的弱点：</span>'+root[6]+'</p></div>'
+    +'<button class="btn" onclick="makePoster()">生成我的人物卡海报 ↓</button>'
+    +'<button class="btn duo" onclick="start(2)">邀请 TA 合盘 · 两位名人撞一下</button>'
+    +'<div class="card"><h2>'+p.name+' · 人物解读</h2><p class="body">'+p.desc+'</p>'
+    +'<p class="body" style="margin-top:10px">你的主属性是「'+DIMS[top3[0]]+'」，还掺了点「'+DIMS[top3[1]]+'」和一丝「'+DIMS[top3[2]]+'」，配方独一无二，别人想复制都复制不来。</p>'
+    +'<h2>古今中外对照</h2><p class="body">'+p.contrast+'</p>'
+    +'<div class="tip"><p><span class="lab">你的超能力：</span>'+p.power+'</p></div>'
+    +'<div class="tip"><p><span class="lab">你的弱点：</span>'+p.weak+'</p></div>'
     +'<h2>今日运势签</h2><div class="sign"><div class="s1">魔 丸 灵 签</div><div class="s2">'+sign[0]+'</div><div class="s3">'+sign[1]+'</div></div>'
-    +'<h2>八维丸子图谱</h2><canvas id="radar" width="340" height="300"></canvas>'
+    +'<h2>八维属性图谱</h2><canvas id="radar" width="340" height="300"></canvas>'
     +order.map(([s,i])=>'<div class="bar-row"><span class="nm">'+DIMS[i]+'</span><div class="tr"><div class="fl" style="width:'+s+'%"></div></div><span class="sc">'+s+'</span></div>').join("")
-    +'<p class="note">丸的解读基于你的抉择倾向生成，纯属娱乐搞怪——你是哪颗丸，最终由你自己说了算。</p>'
-    +'<button class="btn again" onclick="location.reload()">重新觉醒</button></div>';
+    +'<p class="note">人物解读基于你的抉择倾向生成，纯属娱乐搞怪——你是哪一位，最终由你自己说了算。</p>'
+    +'<button class="btn again" onclick="location.reload()">重新抽卡</button></div>';
   $("report").innerHTML=h;$("report").classList.remove("hidden");window.scrollTo(0,0);
   initTilt();let pr=0;const anim=setInterval(()=>{pr+=.06;drawRadar(score.map(s=>s*Math.min(1,pr)),top3);if(pr>=1)clearInterval(anim)},30);
 }
 function duoReport(){
   $("quiz").classList.add("hidden");
   const s2=norm(),s1=P1.score;
-  const top2=s2.map((s,i)=>[s,i]).sort((a,b)=>b[0]-a[0]).slice(0,3).map(x=>x[1]);
+  const r2=pickPerson(s2),p1=P1.person,p2=r2.person;
   let sim=0;s1.forEach((v,i)=>sim+=100-Math.abs(v-s2[i]));sim=Math.round(sim/8);
   let comp=0;s1.forEach((v,i)=>comp+=Math.max(v,s2[i]));comp=Math.round(comp/8);
   const fit=Math.min(99,Math.round(sim*.45+comp*.55));
-  const pair=[P1.top3[0],top2[0]].sort().join("-");
-  let verdict=fit>=88?"天生一对丸":fit>=78?"火花四溅":fit>=68?"相爱相杀":"各自美丽";
-  let vtext=fit>=88?"两颗丸撞在一起不是事故，是烟花。你们的频率高度同频，在一起发疯都有人接梗，难得。"
-    :fit>=78?"你们一颗负责搞事，一颗负责兜底（或者轮流），组合起来战斗力翻倍。"
+  let verdict=fit>=88?"天生一对":fit>=78?"火花四溅":fit>=68?"相爱相杀":"各自美丽";
+  let vtext=fit>=88?"两位名人撞在一起不是事故，是烟花。你们频率高度同频，在一起发疯都有人接梗，难得。"
+    :fit>=78?"你们一位负责搞事，一位负责兜底（或者轮流），组合起来战斗力翻倍。"
     :fit>=68?"你们天天斗嘴，但谁也离不开谁。相爱相杀说的就是你们，吵完记得请对方喝奶茶。"
-    :"两颗丸各有各的轨道，强行同框容易打架。保持距离、偶尔碰头，就是最好的相处模式。";
-  if(pair==="0-2"){verdict="魔丸 × 灵珠 · 天生一对";vtext="传说中的官配！一个天生魔丸、一个傲娇灵珠，一个负责闹海、一个负责嘴硬说不要。你们就是那种吵吵闹闹、但关键时刻为对方拼命的组合。"}
-  const r1=ROOTS[P1.top3[0]],r2=ROOTS[top2[0]],g1=r1[9].split("|"),g2=r2[9].split("|");
+    :"两位各有各的轨道，强行同框容易打架。保持距离、偶尔碰头，就是最好的相处模式。";
+  const pair=[p1.name,p2.name].sort().join("×");
+  if(pair==="哪吒×敖丙"){verdict="魔丸 × 灵珠 · 天生一对";vtext="传说中的官配！一位天生魔丸、一位傲娇灵珠，一个负责闹海、一个负责嘴硬说不要。你们就是那种吵吵闹闹、但关键时刻为对方拼命的组合。"}
+  const g1=p1.grad.split("|"),g2=p2.grad.split("|");
   let h='<div class="stage"><div class="tcard" style="background:linear-gradient(120deg,'+g1[1]+','+g2[1]+')"><div class="layer stars"></div><div class="layer glow"></div><div class="inner">'
     +'<div class="small">双 人 合 盘</div>'
-    +'<div class="root" style="font-size:40px">'+r1[0]+' × '+r2[0]+'</div>'
+    +'<div class="root" style="font-size:38px">'+p1.name+' × '+p2.name+'</div>'
     +'<div class="rootline">「'+verdict+'」</div>'
     +'<div class="match" style="--p:'+fit+'%"><div><b>'+fit+'%</b><span>契合度</span></div></div>'
     +'<p style="color:#ffedd5;font-size:14px;line-height:1.8">'+vtext+'</p>'
-    +'<div class="tags" style="margin-top:14px"><span class="tag">TA 是「'+r2[2]+'」</span><span class="tag">相似度 '+sim+'%</span><span class="tag">互补度 '+comp+'%</span></div>'
+    +'<div class="tags" style="margin-top:14px"><span class="tag">TA 是 '+p2.rarity+' · '+p2.title+'</span><span class="tag">相似度 '+sim+'%</span><span class="tag">互补度 '+comp+'%</span></div>'
     +'</div><div class="layer shine"></div></div></div>'
-    +'<button class="btn" onclick="location.reload()">我也测测我是哪颗丸</button>'
+    +'<button class="btn" onclick="location.reload()">我也测测我是哪一位</button>'
     +'<p class="note" style="color:#d9a06b">截图发给 TA 炫耀一下——想测的朋友，把测试链接发过去就行</p>';
   $("report").innerHTML=h;$("report").classList.remove("hidden");window.scrollTo(0,0);
 }
+function wrapText(x,text,cx,y,maxW,lh){
+  let line="",yy=y;
+  for(const ch of text){if(x.measureText(line+ch).width>maxW&&line){x.fillText(line,cx,yy);line=ch;yy+=lh}else line+=ch}
+  if(line)x.fillText(line,cx,yy);
+  return yy;
+}
 function makePoster(){
-  const{score,top3}=LAST,root=ROOTS[top3[0]],grad=root[9].split("|"),vs=root[4].split("|"),sign=root[7].split("|");
+  const{score,top3,person:p}=LAST,grad=p.grad.split("|"),sign=p.sign.split("|");
   const c=document.createElement("canvas");c.width=900;c.height=1200;const x=c.getContext("2d");
   const g=x.createLinearGradient(0,0,900,1200);g.addColorStop(0,grad[0]);g.addColorStop(.55,grad[1]);g.addColorStop(1,grad[2]);
   x.fillStyle=g;x.fillRect(0,0,900,1200);
+  x.strokeStyle="rgba(253,230,138,.75)";x.lineWidth=4;x.beginPath();if(x.roundRect)x.roundRect(28,28,844,1144,36);else x.rect(28,28,844,1144);x.stroke();
   x.fillStyle="rgba(255,255,255,.75)";
-  [[90,140],[760,110],[640,300],[150,420],[820,520],[70,760],[700,900],[220,1020],[520,180],[380,90]].forEach(p=>{x.beginPath();x.arc(p[0],p[1],3,0,7);x.fill()});
+  [[90,140],[760,110],[640,300],[150,420],[820,520],[70,760],[700,900],[220,1020],[520,180],[380,90]].forEach(pt=>{x.beginPath();x.arc(pt[0],pt[1],3,0,7);x.fill()});
   x.textAlign="center";
-  x.fillStyle="#fed7aa";x.font="600 26px sans-serif";x.fillText("魔 丸 觉 醒",450,110);
-  x.fillStyle="#ffffff";x.font="800 118px sans-serif";x.fillText(root[0],450,300);
-  x.fillStyle="#ffedd5";x.font="700 38px sans-serif";x.fillText(root[1]+" · 「"+root[2]+"」",450,368);
-  x.beginPath();x.arc(450,545,95,0,7);x.strokeStyle="rgba(255,255,255,.25)";x.lineWidth=16;x.stroke();
-  x.beginPath();x.arc(450,545,95,-Math.PI/2,-Math.PI/2+Math.PI*2*score[top3[0]]/100);x.strokeStyle=root[10];x.lineCap="round";x.stroke();
-  x.fillStyle="#fff";x.font="800 64px sans-serif";x.fillText(score[top3[0]]+"%",450,565);
-  x.fillStyle="#fed7aa";x.font="400 24px sans-serif";x.fillText("觉醒度",450,602);
-  x.fillStyle="#fff";x.font="700 34px sans-serif";x.fillText("古代是"+vs[0]+" · 现代是"+vs[1]+" · 外国是"+vs[2],450,730);
-  top3.forEach((d,i)=>{const bx=140+i*230;x.fillStyle="rgba(255,255,255,.14)";x.beginPath();if(x.roundRect)x.roundRect(bx,790,200,110,24);else x.rect(bx,790,200,110);x.fill();
-    x.fillStyle="#ffedd5";x.font="700 30px sans-serif";x.fillText(DIMS[d],bx+100,840);
-    x.fillStyle="#fff";x.font="800 42px sans-serif";x.fillText(score[d]+" 分",bx+100,888)});
-  x.fillStyle="#fde68a";x.font="800 40px sans-serif";x.fillText("今日运势："+sign[0],450,990);
-  x.fillStyle="#ffffff";x.font="700 34px sans-serif";x.fillText("这颗丸约占人群 "+root[8]+"% · 超过了 "+rarity(score)+"% 的人",450,1068);
-  x.fillStyle="#fed7aa";x.font="400 26px sans-serif";x.fillText("你是哪颗丸？",450,1130);
+  x.fillStyle="#fed7aa";x.font="600 26px sans-serif";x.fillText("魔 丸 觉 醒 · 人 物 卡",450,96);
+  x.textAlign="right";x.font="700 26px sans-serif";x.fillText("No."+p.no+" / 64",820,96);x.textAlign="center";
+  x.fillStyle="#ffffff";x.font="800 "+(p.name.length>4?92:118)+"px sans-serif";x.fillText(p.name,450,232);
+  x.fillStyle="#ffedd5";x.font="700 36px sans-serif";x.fillText("「"+p.title+"」",450,292);
+  x.fillStyle="#fde68a";x.font="700 40px sans-serif";x.fillText(starStr(p.rarity)+"  "+p.rarity,450,352);
+  x.beginPath();x.arc(450,478,82,0,7);x.strokeStyle="rgba(255,255,255,.25)";x.lineWidth=15;x.stroke();
+  x.beginPath();x.arc(450,478,82,-Math.PI/2,-Math.PI/2+Math.PI*2*score[p.main]/100);x.strokeStyle=p.color;x.lineCap="round";x.stroke();
+  x.fillStyle="#fff";x.font="800 56px sans-serif";x.fillText(score[p.main]+"%",450,496);
+  x.fillStyle="#fed7aa";x.font="400 23px sans-serif";x.fillText("觉醒度",450,532);
+  const order=score.map((s,i)=>[s,i]).sort((a,b)=>b[0]-a[0]);
+  x.textAlign="left";
+  order.forEach(([s,i],k)=>{const y=606+k*40;
+    x.fillStyle="#ffedd5";x.font="600 25px sans-serif";x.fillText(DIMS[i],150,y+8);
+    x.fillStyle="rgba(255,255,255,.22)";x.beginPath();if(x.roundRect)x.roundRect(268,y-14,400,20,10);else x.rect(268,y-14,400,20);x.fill();
+    x.fillStyle="#fbbf24";x.beginPath();if(x.roundRect)x.roundRect(268,y-14,400*s/100,20,10);else x.rect(268,y-14,400*s/100,20);x.fill();
+    x.fillStyle="#fde68a";x.font="800 27px sans-serif";x.fillText(s,692,y+8);});
+  x.textAlign="center";
+  x.fillStyle="#fde68a";x.font="800 30px sans-serif";x.fillText("超能力",450,962);
+  x.fillStyle="#ffffff";x.font="400 27px sans-serif";wrapText(x,p.power,450,1002,740,36);
+  x.fillStyle="#fde68a";x.font="800 30px sans-serif";x.fillText("今日运势："+sign[0],450,1096);
+  x.fillStyle="#fed7aa";x.font="400 25px sans-serif";x.fillText("64 位名人原型，你是哪一位？",450,1144);
   c.toBlob(function(blob){
   const url=blob?URL.createObjectURL(blob):c.toDataURL("image/jpeg",.92);
   const ov=document.createElement("div");
   ov.style.cssText="position:fixed;inset:0;background:#170505;z-index:99;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px";
   ov.innerHTML='<p style="color:#fde68a;font-size:16px;font-weight:700;margin-bottom:14px">长按图片，保存到相册</p>'
     +'<img src="'+url+'" style="max-width:92vw;max-height:72vh;border-radius:16px;box-shadow:0 20px 50px rgba(0,0,0,.6)">'
-    +'<a href="'+url+'" download="我的魔丸卡.jpg" style="color:#fdba74;font-size:14px;margin-top:16px">电脑上点这里下载</a>'
+    +'<a href="'+url+'" download="我的人物卡.jpg" style="color:#fdba74;font-size:14px;margin-top:16px">电脑上点这里下载</a>'
     +'<button style="margin-top:14px;background:linear-gradient(90deg,#dc2626,#f97316);color:#fff;border:0;border-radius:999px;padding:12px 44px;font-size:16px;font-weight:700">关闭</button>';
   ov.querySelector("button").onclick=()=>{ov.remove();if(blob)URL.revokeObjectURL(url)};
   document.body.appendChild(ov);
