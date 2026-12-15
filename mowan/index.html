@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>魔丸觉醒 · 你是哪颗丸？</title>
+<meta name="description" content="24幕搞怪抉择，约2分钟测出你是哪颗丸：天生魔丸、傲娇灵珠、齐天大圣、躺平仙人……含古今中外对照、超能力、弱点与今日运势签，还能双人合盘。">
+<meta property="og:title" content="魔丸觉醒 · 你是哪颗丸？">
+<meta property="og:description" content="24幕搞怪抉择，测测你是哪颗丸，生成专属魔丸海报，还能双人合盘看两颗丸撞出什么火花。">
+<meta property="og:type" content="website">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:radial-gradient(900px 600px at 50% -10%,#5f1a12,#2a0a08 60%,#170505);min-height:100vh;color:#fff}
+.wrap{max-width:520px;margin:0 auto;padding:26px 18px 60px}
+.badge{display:inline-block;background:rgba(251,191,36,.12);border:1px solid rgba(251,191,36,.5);color:#fde68a;padding:5px 14px;border-radius:999px;font-size:12px;letter-spacing:3px}
+h1{font-size:46px;line-height:1.2;margin:18px 0 10px}
+h1 .glow{color:#fb923c;text-shadow:0 0 30px rgba(249,115,22,.65)}
+.sub{color:#f3c9a8;font-size:15px;line-height:1.8}
+.btn{display:block;width:100%;background:linear-gradient(90deg,#dc2626,#f97316);color:#fff;border:0;border-radius:999px;padding:16px;font-size:18px;font-weight:700;cursor:pointer;margin-top:22px;box-shadow:0 10px 28px rgba(220,38,38,.45)}
+.btn:active{transform:scale(.98)}
+.feats{display:flex;gap:10px;margin-top:18px}
+.feat{flex:1;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:12px 6px;text-align:center;font-size:12px;color:#fed7aa}
+.feat b{display:block;font-size:18px;color:#fff;margin-bottom:3px}
+.hidden{display:none}
+.chap{letter-spacing:4px;font-size:12px;color:#fbbf24;font-weight:700;text-align:center}
+.backbtn{background:none;border:0;color:#d9a06b;font-size:14px;cursor:pointer;padding:4px 0}
+.progress{height:6px;background:rgba(255,255,255,.14);border-radius:99px;overflow:hidden;margin:14px 0 22px}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,#ef4444,#fbbf24);transition:width .35s}
+.scene{font-size:19px;line-height:1.85;color:#fff7ed;min-height:120px;animation:fade .5s}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1}}
+.choices{display:flex;flex-direction:column;gap:12px;margin-top:22px}
+.choice{background:rgba(255,255,255,.06);border:1.5px solid rgba(255,255,255,.18);border-radius:16px;padding:17px 18px;font-size:16px;line-height:1.6;color:#fff;cursor:pointer;text-align:left;animation:fade .5s}
+.choice:active{border-color:#fbbf24;background:rgba(251,191,36,.14)}
+.stage{perspective:900px}
+.tcard{position:relative;border-radius:24px;padding:32px 22px 26px;overflow:hidden;transform-style:preserve-3d;transition:transform .25s;background:linear-gradient(150deg,#7f1d1d,#dc2626 55%,#f97316);box-shadow:0 24px 50px rgba(0,0,0,.5);text-align:center;touch-action:pan-y}
+.tcard .layer{position:absolute;inset:0;pointer-events:none}
+.tcard .stars{background-image:radial-gradient(2px 2px at 12% 22%,#fff9,transparent),radial-gradient(1.5px 1.5px at 82% 16%,#fde68a99,transparent),radial-gradient(2px 2px at 68% 78%,#fdba7499,transparent),radial-gradient(1.5px 1.5px at 24% 84%,#fff7,transparent),radial-gradient(2px 2px at 92% 58%,#fff7,transparent)}
+.tcard .glow{background:radial-gradient(320px 210px at 50% 0%,rgba(253,230,138,.45),transparent 70%)}
+.tcard .shine{background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.22) 48%,transparent 62%)}
+.tcard .inner{position:relative}
+.tcard .small{letter-spacing:4px;font-size:11px;color:#fed7aa;font-weight:700}
+.root{font-size:50px;font-weight:800;color:#fff;text-shadow:0 0 34px rgba(253,224,71,.65);margin:10px 0 2px}
+.rootline{color:#ffedd5;font-size:15px}
+.match{width:104px;height:104px;border-radius:50%;margin:16px auto;background:conic-gradient(var(--mc,#fbbf24) var(--p),rgba(255,255,255,.18) 0);display:flex;align-items:center;justify-content:center}
+.match div{width:84px;height:84px;background:rgba(40,8,4,.85);border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.match b{font-size:25px;color:#fef3c7}.match span{font-size:11px;color:#fdba74}
+.tags{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.tag{background:rgba(255,255,255,.14);color:#ffedd5;border:1px solid rgba(255,255,255,.3);padding:5px 13px;border-radius:999px;font-size:13px;font-weight:600}
+.hint{font-size:11px;color:#fed7aa;margin-top:14px}
+.card{background:#fff;color:#1f2937;border-radius:20px;padding:22px;margin-top:18px;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+h2{font-size:19px;color:#111827;margin:24px 0 12px;display:flex;align-items:center;gap:8px}
+h2:first-child{margin-top:0}
+h2:before{content:"";width:5px;height:20px;background:linear-gradient(#dc2626,#f59e0b);border-radius:3px}
+p.body{font-size:15px;line-height:1.85;color:#374151}
+.tip{border:1.5px solid #fee2e2;border-radius:16px;padding:16px;margin:12px 0;background:#fff7ed}
+.tip p{font-size:14px;line-height:1.75;color:#4b5563}
+.tip .lab{color:#dc2626;font-weight:700}
+.versus{display:flex;gap:10px;margin:6px 0 4px}
+.vs{flex:1;text-align:center;background:#fff7ed;border:1.5px solid #fed7aa;border-radius:14px;padding:12px 6px;font-size:12px;color:#9a3412}
+.vs b{display:block;font-size:16px;color:#7c2d12;margin:4px 0 2px}
+.sign{background:linear-gradient(135deg,#7f1d1d,#b91c1c);color:#fef3c7;border-radius:16px;padding:18px;text-align:center;margin:12px 0}
+.sign .s1{font-size:12px;letter-spacing:4px;color:#fdba74}
+.sign .s2{font-size:22px;font-weight:800;margin:6px 0}
+.sign .s3{font-size:13px;color:#ffedd5;line-height:1.7}
+.bar-row{display:flex;align-items:center;gap:10px;margin:9px 0;font-size:14px}
+.bar-row .nm{width:64px;font-weight:600;color:#374151}
+.bar-row .tr{flex:1;height:12px;background:#fdf0e6;border-radius:99px;overflow:hidden}
+.bar-row .fl{height:100%;background:linear-gradient(90deg,#dc2626,#f59e0b);border-radius:99px}
+.bar-row .sc{width:34px;text-align:right;font-weight:700;color:#dc2626}
+.note{font-size:12px;color:#9ca3af;line-height:1.7;margin-top:20px;text-align:center}
+canvas{display:block;margin:6px auto}
+.duo{background:linear-gradient(90deg,#b91c1c,#7c3aed);box-shadow:0 10px 28px rgba(185,28,28,.4)}
+.again{background:#fff7ed;color:#b91c1c;box-shadow:none;border:2px solid #fed7aa}
+</style></head><body>
+<div class="wrap">
+<div id="home">
+  <span class="badge">魔 丸 觉 醒 测 试</span>
+  <h1>你是哪颗<br><span class="glow">丸？</span></h1>
+  <p class="sub">有人天生魔丸，我命由我不由天；有人是傲娇灵珠，嘴上说不要身体很诚实；有人是躺平仙人，能躺着绝不坐着。走完这 24 幕社死与发疯抉择，你的丸自会显形——顺便看看古今中外，你都是谁。</p>
+  <div class="feats">
+    <div class="feat"><b>24 幕</b>搞怪抉择</div>
+    <div class="feat"><b>约 2 分钟</b>凭直觉选</div>
+    <div class="feat"><b>今日运势签</b>宜忌都安排</div>
+  </div>
+  <button class="btn" onclick="start(1)">开始觉醒 →</button>
+  <p class="note" style="color:#d9a06b">没有对错，选最像你发疯时的样子</p>
+</div>
+<div id="quiz" class="hidden">
+  <button class="backbtn" id="backbtn" onclick="back()">← 上一幕</button>
+  <div class="chap" id="chap"></div>
+  <div class="progress"><i id="pbar"></i></div>
+  <div class="scene" id="scene"></div>
+  <div class="choices" id="choices"></div>
+</div>
+<div id="report" class="hidden"></div>
+</div>
+<script>
+// 维度:0发疯 1摆烂 2嘴硬 3热血 4腹黑 5治愈 6沙雕 7靠谱
+const DIMS=["发疯值","摆烂值","嘴硬值","热血值","腹黑值","治愈值","沙雕值","靠谱值"];
+// 丸: [名称, 副题, 称号, 解读, 古|今|外, 超能力, 弱点, 运势签(签文|宜忌), 稀有度%, 渐变[起,中,止], 主色]
+const ROOTS=[
+["天生魔丸","哪吒本丸","我命由我不由天","你骨子里就有一团火，规矩在你这儿都是参考答案。别人说不行，你偏要试试；天要压你，你就把天捅个窟窿。你的发疯不是失控，是生命力太旺盛——平时看着蔫，一到关键时刻，全场就你敢站出来。","哪吒|叛逆显眼包|死侍","逆天改命：越是绝境越能爆种，别人放弃的局你能翻盘。","吃软不吃硬，谁跟你来硬的你就跟谁杠到底；还容易上头，上头就忘带脑子。","上上签 · 风火轮已就位|宜：搞事情、表白、辞职创业　忌：听人劝（今天听不进去）",8,"#450a0a|#991b1b|#f97316","#fbbf24"],
+["躺平仙人","庄周本庄","能躺着绝不坐着","你参透了人生：卷又卷不赢，躺又躺不平，那就躺得优雅一点。你的摆烂不是懒，是节能——把电量留给真正重要的事。神奇的是，你越摆烂，运气越好，别人拼命抢的东西，经常自己掉到你怀里。","庄周|咸鱼本鱼|加菲猫","躺赢体质：以不变应万变，截止日期前一晚效率爆棚。","拖延晚期，flag 立得比谁都快，倒得也比谁都快。","上签 · 梦里啥都有|宜：午睡、摸鱼、点外卖　忌：立 flag（立了就倒）",15,"#1c2a1e|#3f6212|#a3b18a","#bef264"],
+["傲娇灵珠","敖丙本丙","嘴上说不要","你就是传说中的嘴硬心软：嘴上说着「随便、都行、无所谓」，心里早就列好了小清单。生气了说没事，感动了说矫情，喜欢一个人能装作路过八百次。懂你的人都知道，你的反话要反着听。","敖丙|嘴硬心软怪|汤姆猫","反话翻译机：表面冰山，内心岩浆，对在乎的人掏心掏肺。","死要面子活受罪，道歉的话在嘴边能憋三天。","中上签 · 心口不一|宜：说真话、主动发消息　忌：说「随便」然后生闷气",12,"#0c2d48|#1d6f8e|#7dd3fc","#7dd3fc"],
+["齐天大圣","孙悟空本空","大闹天宫预备役","你一身热血，见不平就想拔棍子。朋友被欺负你第一个冲，项目黄了你第一个喊再来。你的字典里没有「算了」两个字，只有「干就完了」。跟你做朋友很安心，因为天塌下来，你会先顶着。","孙悟空|热血少年|蜘蛛侠","七十二变：临场应变拉满，什么场子都能接得住。","冲动是魔鬼，热血上头时容易把小事闹成大闹天宫。","上上签 · 金箍棒在手|宜：出头、运动、挑战新事物　忌：冲动消费",11,"#431407|#c2410c|#facc15","#fde047"],
+["军师本师","诸葛亮本亮","人间清醒本醒","你表面笑嘻嘻，心里小算盘打得噼啪响。别人走一步看一步，你走一步看三步；群里潜水三天，一开口就是绝杀。你的腹黑不是坏，是清醒——吃过的亏都变成了铠甲，轻易没人能算计你。","诸葛亮|人间清醒|福尔摩斯","未卜先知：聊天记录、蛛丝马迹，全逃不过你的眼睛。","想太多，半夜复盘白天说过的话，能复盘到天亮。","上签 · 锦囊在手|宜：谈判、砍价、布局　忌：把简单问题想复杂",9,"#1e1b4b|#4c1d95|#a78bfa","#c4b5fd"],
+["人间小太阳","白娘子本子","治愈系天花板","你自带暖光，朋友 emo 了找你，吵架了找你，连猫都爱往你身上蹭。你不是不会难过，只是习惯先把别人哄好。你的治愈力是天赋，但记得：太阳也要下山休息，你的电量也需要有人给你充。","白素贞|暖心朋友|小王子","满血复活术：三句话让朋友从崩溃到干饭。","太容易心软，拒绝别人的话练习了一百遍还是说不出口。","上上签 · 春暖花开|宜：约朋友、晒太阳、做好事　忌：当老好人接烂摊子",16,"#713f12|#d97706|#fde68a","#fcd34d"],
+["快乐源泉","济公本公","沙雕本雕","你就是行走的快乐制造机：表情包大户、冷笑话批发商、聚会气氛组组长。别人社死想钻地缝，你社死能剪成段子发朋友圈。你的沙雕不是没心没肺，是你把生活过成了喜剧，这本事千金不换。","济公|沙雕网友|海绵宝宝","快乐传染：再冷的场，你三句话就能热起来。","正经不过三秒，严肃场合容易笑场，被领导瞪过不止一次。","上签 · 笑口常开|宜：发朋友圈、讲笑话、组局　忌：开会时憋笑（憋不住）",14,"#500724|#be185d|#fb7185","#fda4af"],
+["定海神针","李靖本靖","靠谱本谱","你是朋友圈里的定海神针：说到做到，事事有交代。旅行攻略你做，账目你算，烂摊子你收。别人发疯的时候你负责兜底，别人摆烂的时候你负责推进。没有你，这个家（和这个群）都得散。","李靖|大管家|美国队长","兜底神技：任何混乱场面到你手里都能理顺。","太操心，什么都往自己身上揽，累了也不说。","上签 · 稳如泰山|宜：签合同、做计划、被委以重任　忌：替所有人操心",15,"#082f2e|#0f766e|#5eead4","#5eead4"]];
+// 24幕搞怪抉择: [章节, 场景, [[选项,维度,权重],...]]
+const SCENES=[
+["第一章 · 日常发疯","闹钟响了第三遍，你的灵魂说：",[["鲤鱼打挺弹起来，今天也要搞事情",0,2],["再睡五分钟……五分钟又五分钟",1,2],["按掉闹钟，昨晚就把衣服放床头了",7,2]]],
+["第一章 · 日常发疯","群里冷场十分钟，没人说话，你会？",[["甩个沙雕表情包，强行热场",6,2],["发个红包，大家自然就醒了",5,2],["潜水观察，看谁先憋不住",4,2]]],
+["第一章 · 日常发疯","深夜老板在群里 @ 你，你的第一反应？",[["秒回「收到」，顺便把方案都想好了",3,2],["回个「好的」，心里默念这是另外的价钱",2,2],["假装睡了，明天早上再「刚看到」",1,2]]],
+["第一章 · 日常发疯","深夜 emo 了，你通常怎么自救？",[["爬起来吃顿夜宵，碳水治百病",0,2],["给朋友发语音，哭完就好了",5,2],["刷沙雕视频，笑到忘记为什么 emo",6,2]]],
+["第二章 · 社死现场","排队时有人明目张胆插队，你会？",[["当场出声：「后面排队，谢谢」",3,2],["心里骂了一万遍，嘴上没说出来",2,2],["默默拍照，发到群里吐槽",4,2]]],
+["第二章 · 社死现场","朋友开口借钱，你的内心戏是？",[["先问清楚用途和还款时间，亲兄弟明算账",7,2],["表面答应，转头开始算这钱还能不能回来",4,2],["「我也穷啊」——其实刚发了工资",2,2]]],
+["第二章 · 社死现场","外卖迟到了四十分钟，骑手电话打不通：",[["饿到发疯，在阳台上望眼欲穿",0,2],["算了，泡面也挺香的",1,2],["打通后先问一句「路上没事吧」",5,2]]],
+["第二章 · 社死现场","朋友失恋了，半夜打电话哭，你会？",[["陪她骂渣男，骂到她笑出来",3,2],["带她去吃火锅，没有什么是一顿解决不了的",5,2],["讲个冷笑话，先把气氛救回来",6,2]]],
+["第三章 · 摆烂与热血","ddl 明天早上，你的进度是 0，你会？",[["通宵爆肝，一夜创造奇迹",0,2],["先睡一觉，明天早起再说（并不会）",1,2],["其实早就做完了，只是没交",7,2]]],
+["第三章 · 摆烂与热血","被人当众夸「你好厉害」，你会？",[["「没有没有，运气好」——心里乐开花",2,2],["「那必须的！」顺便摆个 pose",6,2],["「谢谢！你也超棒的」",3,2]]],
+["第三章 · 摆烂与热血","游戏连败五把，你的状态是？",[["砸键盘边缘试探：这游戏针对我",0,2],["再来亿把，我就不信了",3,2],["卸载，明天再下回来",1,2]]],
+["第三章 · 摆烂与热血","KTV 里话筒递到你手上：",[["我不唱我不唱——然后唱满全场",2,2],["直接点一首最嗨的，气氛拉满",0,2],["情歌对唱，谁来跟我搭",3,2]]],
+["第四章 · 人间清醒","捡到一百块钱，你会？",[["原地等失主，或交给保安",7,2],["先观察四周有没有摄像头",4,2],["请朋友喝奶茶，快乐要分享",5,2]]],
+["第四章 · 人间清醒","同事把锅甩给你，你的应对是？",[["甩出聊天记录截图，证据链完整",4,2],["当场说清，但事后越想越气",2,2],["先把事情解决，再找机会复盘",7,2]]],
+["第四章 · 人间清醒","难得的周末，你的安排是？",[["躺平一整天，谁约都不出",1,2],["组局！剧本杀、火锅、唱歌全安排",6,2],["去公园晒太阳，给自己充充电",5,2]]],
+["第四章 · 人间清醒","洗澡时一只大虫子飞进来，你会？",[["尖叫着跳出浴室，泡沫都没冲",0,2],["抄起拖鞋，正面迎战",3,2],["表面镇定，内心已经喊了救命",2,2]]],
+["第五章 · 显眼包时刻","网购踩雷，商家还不理你：",[["写八百字小作文差评，有理有据",4,2],["算了算了，退货运费都不够",1,2],["走平台投诉流程，一步不落",7,2]]],
+["第五章 · 显眼包时刻","朋友迟到一小时，你等得花都谢了：",[["「没事，我也刚到」——其实等了很久",5,2],["「你再不来我走了」——然后继续等",2,2],["发定位加表情包：你的朋友已风干",6,2]]],
+["第五章 · 显眼包时刻","立了健身 flag，第三天你：",[["继续冲！腹肌在向我招手",3,2],["flag 就是用来倒的，躺平",1,2],["「明天开始」——明天复明天",2,2]]],
+["第五章 · 显眼包时刻","你的小秘密被当众说破，你会？",[["反客为主：「对啊，怎么了？」",4,2],["装傻充愣，转移话题",6,2],["坦然承认，顺便讲讲来龙去脉",7,2]]],
+["第六章 · 丸的觉醒","电梯里遇到不熟的熟人：",[["低头看手机，信号突然不好",4,2],["热情打招呼，聊到对方先出电梯",6,2],["微笑点头，温柔又得体",5,2]]],
+["第六章 · 丸的觉醒","出门在外手机只剩 1% 电：",[["原地发疯，疯狂找插座",0,2],["包里有充电宝，慌什么",7,2],["随缘吧，失联也是一种自由",1,2]]],
+["第六章 · 丸的觉醒","亲戚追问「什么时候结婚/找对象」：",[["反问回去：「您家孩子呢？」",4,2],["直说：「我的人生我做主」",3,2],["打太极：「快了快了，先吃菜」",5,2]]],
+["第六章 · 丸的觉醒","最后，选一句最像你的人生信条：",[["我命由我不由天",0,2],["快乐就完事了",6,2],["稳扎稳打，事事有交代",7,2]]]];
+let idx=0,scores=new Array(8).fill(0),player=1,P1=null,LAST=null,history=[];
+const $=id=>document.getElementById(id);
+function start(p){player=p;idx=0;scores=new Array(8).fill(0);history=[];$("home").classList.add("hidden");$("report").classList.add("hidden");$("quiz").classList.remove("hidden");render()}
+function render(){
+  const s=SCENES[idx];
+  $("chap").textContent=(player===2?"双人合盘 · ":"")+s[0]+" · "+(idx+1)+"/"+SCENES.length;
+  $("pbar").style.width=(idx/SCENES.length*100)+"%";
+  $("backbtn").style.visibility=idx===0?"hidden":"visible";
+  $("scene").textContent=s[1];
+  $("choices").innerHTML=s[2].map((c,i)=>'<button class="choice" onclick="pick('+i+')">'+c[0]+'</button>').join("");
+}
+function pick(i){const c=SCENES[idx][2][i];history.push(c);scores[c[1]]+=c[2];
+  if(idx<SCENES.length-1){idx++;render()}else{player===1?report():duoReport()}}
+function back(){if(idx===0||!history.length)return;const c=history.pop();scores[c[1]]-=c[2];idx--;render()}
+function norm(){const mx=Math.max(...scores,1);return scores.map(s=>Math.round(38+s/mx*60))}
+function rarity(score){const m=score.reduce((a,b)=>a+b)/8,sp=Math.max(...score)-Math.min(...score);return Math.min(99,Math.max(61,Math.round(58+(m-55)*.9+sp*.55)))}
+function report(){
+  $("quiz").classList.add("hidden");
+  const score=norm();
+  const order=score.map((s,i)=>[s,i]).sort((a,b)=>b[0]-a[0]);
+  const top3=order.slice(0,3).map(x=>x[1]);
+  const root=ROOTS[top3[0]],grad=root[9].split("|"),vs=root[4].split("|"),sign=root[7].split("|");
+  LAST={score,top3};P1={score,top3};
+  let h='<div class="stage"><div class="tcard" id="tcard" style="background:linear-gradient(150deg,'+grad[0]+','+grad[1]+' 55%,'+grad[2]+')"><div class="layer stars"></div><div class="layer glow"></div><div class="inner">'
+    +'<div class="small">魔 丸 觉 醒</div>'
+    +'<div class="root">'+root[0]+'</div><div class="rootline">'+root[1]+' · 「'+root[2]+'」</div>'
+    +'<div class="match" style="--p:'+score[top3[0]]+'%;--mc:'+root[10]+'"><div><b>'+score[top3[0]]+'%</b><span>觉醒度</span></div></div>'
+    +'<p style="color:#ffedd5;font-size:14px">这颗丸，约占人群的 <b style="color:#fff">'+root[8]+'%</b></p>'
+    +'<div class="tags" style="margin-top:14px">'+top3.map(i=>'<span class="tag">'+DIMS[i]+' '+score[i]+'</span>').join("")+'</div>'
+    +'<div class="hint">你的丸子组合，超过了 '+rarity(score)+'% 的人 · 滑动手指卡片会动</div>'
+    +'</div><div class="layer shine"></div></div></div>'
+    +'<button class="btn" onclick="makePoster()">生成我的魔丸海报 ↓</button>'
+    +'<button class="btn duo" onclick="start(2)">邀请 TA 合盘 · 两颗丸撞一下</button>'
+    +'<div class="card"><h2>丸的解读</h2><p class="body">'+root[3]+'</p>'
+    +'<p class="body" style="margin-top:10px">你这颗丸里还掺了点「'+DIMS[top3[1]]+'」，和一丝「'+DIMS[top3[2]]+'」。配方独一无二，别人想复制都复制不来。</p>'
+    +'<h2>古今中外，你都是谁</h2><div class="versus">'
+    +'<div class="vs">古代的你<b>'+vs[0]+'</b></div><div class="vs">现代的你<b>'+vs[1]+'</b></div><div class="vs">外国的你<b>'+vs[2]+'</b></div></div>'
+    +'<div class="tip"><p><span class="lab">你的超能力：</span>'+root[5]+'</p></div>'
+    +'<div class="tip"><p><span class="lab">你的弱点：</span>'+root[6]+'</p></div>'
+    +'<h2>今日运势签</h2><div class="sign"><div class="s1">魔 丸 灵 签</div><div class="s2">'+sign[0]+'</div><div class="s3">'+sign[1]+'</div></div>'
+    +'<h2>八维丸子图谱</h2><canvas id="radar" width="340" height="300"></canvas>'
+    +order.map(([s,i])=>'<div class="bar-row"><span class="nm">'+DIMS[i]+'</span><div class="tr"><div class="fl" style="width:'+s+'%"></div></div><span class="sc">'+s+'</span></div>').join("")
+    +'<p class="note">丸的解读基于你的抉择倾向生成，纯属娱乐搞怪——你是哪颗丸，最终由你自己说了算。</p>'
+    +'<button class="btn again" onclick="location.reload()">重新觉醒</button></div>';
+  $("report").innerHTML=h;$("report").classList.remove("hidden");window.scrollTo(0,0);
+  initTilt();let pr=0;const anim=setInterval(()=>{pr+=.06;drawRadar(score.map(s=>s*Math.min(1,pr)),top3);if(pr>=1)clearInterval(anim)},30);
+}
+function duoReport(){
+  $("quiz").classList.add("hidden");
+  const s2=norm(),s1=P1.score;
+  const top2=s2.map((s,i)=>[s,i]).sort((a,b)=>b[0]-a[0]).slice(0,3).map(x=>x[1]);
+  let sim=0;s1.forEach((v,i)=>sim+=100-Math.abs(v-s2[i]));sim=Math.round(sim/8);
+  let comp=0;s1.forEach((v,i)=>comp+=Math.max(v,s2[i]));comp=Math.round(comp/8);
+  const fit=Math.min(99,Math.round(sim*.45+comp*.55));
+  const pair=[P1.top3[0],top2[0]].sort().join("-");
+  let verdict=fit>=88?"天生一对丸":fit>=78?"火花四溅":fit>=68?"相爱相杀":"各自美丽";
+  let vtext=fit>=88?"两颗丸撞在一起不是事故，是烟花。你们的频率高度同频，在一起发疯都有人接梗，难得。"
+    :fit>=78?"你们一颗负责搞事，一颗负责兜底（或者轮流），组合起来战斗力翻倍。"
+    :fit>=68?"你们天天斗嘴，但谁也离不开谁。相爱相杀说的就是你们，吵完记得请对方喝奶茶。"
+    :"两颗丸各有各的轨道，强行同框容易打架。保持距离、偶尔碰头，就是最好的相处模式。";
+  if(pair==="0-2"){verdict="魔丸 × 灵珠 · 天生一对";vtext="传说中的官配！一个天生魔丸、一个傲娇灵珠，一个负责闹海、一个负责嘴硬说不要。你们就是那种吵吵闹闹、但关键时刻为对方拼命的组合。"}
+  const r1=ROOTS[P1.top3[0]],r2=ROOTS[top2[0]],g1=r1[9].split("|"),g2=r2[9].split("|");
+  let h='<div class="stage"><div class="tcard" style="background:linear-gradient(120deg,'+g1[1]+','+g2[1]+')"><div class="layer stars"></div><div class="layer glow"></div><div class="inner">'
+    +'<div class="small">双 人 合 盘</div>'
+    +'<div class="root" style="font-size:40px">'+r1[0]+' × '+r2[0]+'</div>'
+    +'<div class="rootline">「'+verdict+'」</div>'
+    +'<div class="match" style="--p:'+fit+'%"><div><b>'+fit+'%</b><span>契合度</span></div></div>'
+    +'<p style="color:#ffedd5;font-size:14px;line-height:1.8">'+vtext+'</p>'
+    +'<div class="tags" style="margin-top:14px"><span class="tag">TA 是「'+r2[2]+'」</span><span class="tag">相似度 '+sim+'%</span><span class="tag">互补度 '+comp+'%</span></div>'
+    +'</div><div class="layer shine"></div></div></div>'
+    +'<button class="btn" onclick="location.reload()">我也测测我是哪颗丸</button>'
+    +'<p class="note" style="color:#d9a06b">截图发给 TA 炫耀一下——想测的朋友，把测试链接发过去就行</p>';
+  $("report").innerHTML=h;$("report").classList.remove("hidden");window.scrollTo(0,0);
+}
+function makePoster(){
+  const{score,top3}=LAST,root=ROOTS[top3[0]],grad=root[9].split("|"),vs=root[4].split("|"),sign=root[7].split("|");
+  const c=document.createElement("canvas");c.width=900;c.height=1200;const x=c.getContext("2d");
+  const g=x.createLinearGradient(0,0,900,1200);g.addColorStop(0,grad[0]);g.addColorStop(.55,grad[1]);g.addColorStop(1,grad[2]);
+  x.fillStyle=g;x.fillRect(0,0,900,1200);
+  x.fillStyle="rgba(255,255,255,.75)";
+  [[90,140],[760,110],[640,300],[150,420],[820,520],[70,760],[700,900],[220,1020],[520,180],[380,90]].forEach(p=>{x.beginPath();x.arc(p[0],p[1],3,0,7);x.fill()});
+  x.textAlign="center";
+  x.fillStyle="#fed7aa";x.font="600 26px sans-serif";x.fillText("魔 丸 觉 醒",450,110);
+  x.fillStyle="#ffffff";x.font="800 118px sans-serif";x.fillText(root[0],450,300);
+  x.fillStyle="#ffedd5";x.font="700 38px sans-serif";x.fillText(root[1]+" · 「"+root[2]+"」",450,368);
+  x.beginPath();x.arc(450,545,95,0,7);x.strokeStyle="rgba(255,255,255,.25)";x.lineWidth=16;x.stroke();
+  x.beginPath();x.arc(450,545,95,-Math.PI/2,-Math.PI/2+Math.PI*2*score[top3[0]]/100);x.strokeStyle=root[10];x.lineCap="round";x.stroke();
+  x.fillStyle="#fff";x.font="800 64px sans-serif";x.fillText(score[top3[0]]+"%",450,565);
+  x.fillStyle="#fed7aa";x.font="400 24px sans-serif";x.fillText("觉醒度",450,602);
+  x.fillStyle="#fff";x.font="700 34px sans-serif";x.fillText("古代是"+vs[0]+" · 现代是"+vs[1]+" · 外国是"+vs[2],450,730);
+  top3.forEach((d,i)=>{const bx=140+i*230;x.fillStyle="rgba(255,255,255,.14)";x.beginPath();if(x.roundRect)x.roundRect(bx,790,200,110,24);else x.rect(bx,790,200,110);x.fill();
+    x.fillStyle="#ffedd5";x.font="700 30px sans-serif";x.fillText(DIMS[d],bx+100,840);
+    x.fillStyle="#fff";x.font="800 42px sans-serif";x.fillText(score[d]+" 分",bx+100,888)});
+  x.fillStyle="#fde68a";x.font="800 40px sans-serif";x.fillText("今日运势："+sign[0],450,990);
+  x.fillStyle="#ffffff";x.font="700 34px sans-serif";x.fillText("这颗丸约占人群 "+root[8]+"% · 超过了 "+rarity(score)+"% 的人",450,1068);
+  x.fillStyle="#fed7aa";x.font="400 26px sans-serif";x.fillText("你是哪颗丸？",450,1130);
+  c.toBlob(function(blob){
+  const url=blob?URL.createObjectURL(blob):c.toDataURL("image/jpeg",.92);
+  const ov=document.createElement("div");
+  ov.style.cssText="position:fixed;inset:0;background:#170505;z-index:99;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px";
+  ov.innerHTML='<p style="color:#fde68a;font-size:16px;font-weight:700;margin-bottom:14px">长按图片，保存到相册</p>'
+    +'<img src="'+url+'" style="max-width:92vw;max-height:72vh;border-radius:16px;box-shadow:0 20px 50px rgba(0,0,0,.6)">'
+    +'<a href="'+url+'" download="我的魔丸卡.jpg" style="color:#fdba74;font-size:14px;margin-top:16px">电脑上点这里下载</a>'
+    +'<button style="margin-top:14px;background:linear-gradient(90deg,#dc2626,#f97316);color:#fff;border:0;border-radius:999px;padding:12px 44px;font-size:16px;font-weight:700">关闭</button>';
+  ov.querySelector("button").onclick=()=>{ov.remove();if(blob)URL.revokeObjectURL(url)};
+  document.body.appendChild(ov);
+  },"image/jpeg",.92);
+}
+function initTilt(){
+  const card=document.getElementById("tcard");if(!card)return;
+  function move(cx,cy){const r=card.getBoundingClientRect();const px=(cx-r.left)/r.width-.5,py=(cy-r.top)/r.height-.5;
+    card.style.transform="rotateY("+(px*16)+"deg) rotateX("+(-py*14)+"deg)"}
+  function reset(){card.style.transform=""}
+  card.addEventListener("pointermove",e=>move(e.clientX,e.clientY));
+  card.addEventListener("pointerleave",reset);
+  card.addEventListener("touchmove",e=>move(e.touches[0].clientX,e.touches[0].clientY),{passive:true});
+  card.addEventListener("touchend",reset);
+  setTimeout(()=>{card.style.transform="rotateY(-7deg) rotateX(4deg)";setTimeout(()=>{card.style.transform="rotateY(6deg) rotateX(-3deg)";setTimeout(reset,380)},380)},350);
+}
+function drawRadar(score,top3){
+  const c=$("radar");if(!c)return;const x=c.getContext("2d"),cx=170,cy=150,R=105;
+  x.clearRect(0,0,340,300);
+  for(let ring=1;ring<=4;ring++){x.beginPath();for(let i=0;i<8;i++){const a=-Math.PI/2+i*Math.PI/4,r=R*ring/4;const px=cx+r*Math.cos(a),py=cy+r*Math.sin(a);i?x.lineTo(px,py):x.moveTo(px,py)}x.closePath();x.strokeStyle="#e5e7eb";x.stroke()}
+  x.beginPath();score.forEach((s,i)=>{const a=-Math.PI/2+i*Math.PI/4,r=R*s/100;const px=cx+r*Math.cos(a),py=cy+r*Math.sin(a);i?x.lineTo(px,py):x.moveTo(px,py)});
+  x.closePath();x.fillStyle="rgba(220,38,38,.2)";x.fill();x.strokeStyle="#dc2626";x.lineWidth=2;x.stroke();
+  x.textAlign="center";
+  DIMS.forEach((n,i)=>{const a=-Math.PI/2+i*Math.PI/4;const px=cx+(R+24)*Math.cos(a),py=cy+(R+18)*Math.sin(a)+4;
+    x.fillStyle=top3.includes(i)?"#dc2626":"#6b7280";x.font=top3.includes(i)?"bold 13px sans-serif":"13px sans-serif";x.fillText(n,px,py)});
+}
+</script></body></html>
