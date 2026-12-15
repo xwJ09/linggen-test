@@ -69,18 +69,57 @@ p.body{font-size:15px;line-height:1.85;color:#374151}
 canvas{display:block;margin:6px auto}
 .duo{background:linear-gradient(90deg,#7c3aed,#db2777);box-shadow:0 10px 28px rgba(219,39,119,.4)}
 .again{background:#f5f3ff;color:#6d28d9;box-shadow:none;border:2px solid #ddd6fe}
+
+/* ===== 设计升级:弹簧曲线/镭射/揭晓/呼吸 ===== */
+:root{--spring:cubic-bezier(.3,1.35,.45,1)}
+.btn{transition:transform .35s var(--spring),box-shadow .35s ease}
+.btn.breathe{animation:breathe 2.2s ease-in-out infinite}
+@keyframes breathe{0%,100%{box-shadow:0 10px 28px #f9731666;transform:scale(1)}50%{box-shadow:0 14px 44px #f97316aa;transform:scale(1.02)}}
+.meta-line{color:#a78bfa;font-size:13px;letter-spacing:1px;margin:2px 0 14px}
+.feat,.card{animation:riseIn .6s var(--spring) both}
+@keyframes riseIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.chap{font-size:14px;padding:6px 0 2px;text-shadow:0 0 18px #f9731666}
+.progress{position:relative}
+.progress:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 calc(16.66% - 2px),rgba(0,0,0,.45) calc(16.66% - 2px) 16.66%)}
+.scene.scene-in{animation:sceneIn .5s var(--spring) both}
+@keyframes sceneIn{from{opacity:0;transform:translateX(26px)}to{opacity:1;transform:none}}
+.choice{animation:choiceIn .55s var(--spring) both;transition:transform .3s var(--spring),border-color .2s,background .2s}
+@keyframes choiceIn{from{opacity:0;transform:translateY(16px) scale(.97)}to{opacity:1;transform:none}}
+.choice.sel{transform:scale(1.03);border-color:#fbbf24;background:rgba(255,255,255,.16)}
+.tcard{--px:50%;--py:50%}
+.tcard .holo{opacity:.5;mix-blend-mode:color-dodge}
+.tcard .holo-gloss{background:radial-gradient(420px 280px at var(--px) var(--py),rgba(255,255,255,.4),transparent 62%)}
+.tcard .holo-stripe{background:radial-gradient(420px 280px at var(--px) var(--py),rgba(255,255,255,.35),transparent 62%),repeating-linear-gradient(115deg,transparent 0 14px,rgba(255,255,255,.3) 14px 18px,transparent 18px 34px);background-size:100% 100%,220% 220%;background-position:0 0,var(--px) var(--py)}
+.tcard .holo-rainbow{background:radial-gradient(420px 280px at var(--px) var(--py),rgba(255,255,255,.45),transparent 62%),repeating-linear-gradient(115deg,rgba(255,0,128,.4) 0 42px,rgba(255,180,0,.4) 42px 84px,rgba(0,255,170,.35) 84px 126px,rgba(0,140,255,.4) 126px 168px,rgba(160,0,255,.4) 168px 210px);background-size:100% 100%,240% 240%;background-position:0 0,var(--px) var(--py)}
+.tcard.reveal-in{animation:cardIn .7s var(--spring) both}
+@keyframes cardIn{from{transform:rotateY(-88deg) scale(.96);opacity:.35}to{transform:rotateY(0) scale(1);opacity:1}}
+.reveal-ov{position:fixed;inset:0;background:#0a0618;z-index:90;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:22px}
+.reveal-stage{perspective:1000px}
+.reveal-card{width:min(78vw,330px);aspect-ratio:3/4.1;border-radius:24px;background:CARD#0a0618;position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;cursor:pointer;box-shadow:0 26px 60px rgba(0,0,0,.6);border:1.5px solid rgba(255,255,255,.35);transition:transform .72s var(--spring);animation:cardFloat 2.6s ease-in-out infinite}
+.reveal-card:before{content:"";position:absolute;inset:12px;border:1.5px solid rgba(255,255,255,.4);border-radius:17px;background-image:radial-gradient(2px 2px at 18% 24%,#fff9,transparent),radial-gradient(1.5px 1.5px at 82% 18%,#fff8,transparent),radial-gradient(2px 2px at 70% 80%,#fff7,transparent),radial-gradient(1.5px 1.5px at 26% 86%,#fff7,transparent)}
+@keyframes cardFloat{0%,100%{transform:translateY(0) rotateY(-4deg)}50%{transform:translateY(-9px) rotateY(4deg)}}
+.reveal-card.flipping{animation:none;transform:rotateY(92deg) scale(1.05)}
+.reveal-sym{font-size:74px;font-weight:800;color:#fff;text-shadow:0 0 36px #fbbf24;position:relative}
+.reveal-t{letter-spacing:6px;font-size:15px;font-weight:700;color:#fff;position:relative}
+.reveal-s{font-size:13px;color:rgba(255,255,255,.85);position:relative}
+.reveal-tap{margin-top:10px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.45);color:#fff;padding:9px 26px;border-radius:999px;font-size:15px;font-weight:700;position:relative;animation:breathe 2s ease-in-out infinite}
+.reveal-flash{position:absolute;inset:0;background:linear-gradient(115deg,transparent 32%,rgba(255,255,255,.9) 50%,transparent 68%);transform:translateX(-130%);pointer-events:none}
+.reveal-card.flipping .reveal-flash{transform:translateX(130%);transition:transform .72s ease}
+.reveal-skip{margin-top:22px;background:none;border:0;color:#a78bfa;font-size:13px;cursor:pointer;text-decoration:underline}
+#confettiCv{position:fixed;inset:0;pointer-events:none;z-index:95}
 </style></head><body>
 <div class="wrap">
 <div id="home">
   <span class="badge">灵 根 觉 醒 测 试</span>
   <h1>你是什么<br><span class="gold">灵根？</span></h1>
+  <p class="meta-line">24 幕 · 约 2 分钟 · 测完生成专属海报</p>
   <p class="sub">传说每个人体内都藏着一种灵根，决定了你天生适合走哪条路。走完这段抉择之旅，你的灵根自会显形——是天生领袖的火灵根，还是深藏不露的变异灵根？</p>
   <div class="feats">
     <div class="feat"><b>24 幕</b>人生抉择</div>
     <div class="feat"><b>约 2 分钟</b>凭直觉选</div>
     <div class="feat"><b>灵根卡</b>专属海报</div>
   </div>
-  <button class="btn" onclick="start(1)">开始觉醒 →</button>
+  <button class="btn breathe" onclick="start(1)">开始觉醒 →</button>
   <p class="note" style="color:#a78bfa">没有对错，选你第一反应想做的那个</p>
 </div>
 <div id="quiz" class="hidden">
@@ -149,16 +188,19 @@ function render(){
   const s=SCENES[idx];
   $("chap").textContent=(player===2?"道侣合盘 · ":"")+s[0]+" · "+(idx+1)+"/"+SCENES.length;
   $("backbtn").style.visibility=idx===0?"hidden":"visible";
-  $("pbar").style.width=(idx/SCENES.length*100)+"%";
+  $("pbar").style.width=((idx+1)/SCENES.length*100)+"%";
   $("scene").textContent=s[1];
-  $("choices").innerHTML=s[2].map((c,i)=>'<button class="choice" onclick="pick('+i+')">'+c[0]+'</button>').join("");
+  const scEl=$("scene");scEl.classList.remove("scene-in");void scEl.offsetWidth;scEl.classList.add("scene-in");
+  $("choices").innerHTML=s[2].map((c,i)=>'<button class="choice" style="animation-delay:'+(i*60)+'ms" onclick="pick('+i+',this)">'+c[0]+'</button>').join("");
 }
-function pick(i){const c=SCENES[idx][2][i];history.push(c);scores[c[1]]+=c[2];
-  if(idx<SCENES.length-1){idx++;render()}else{player===1?report():duoReport()}}
+let PICKLOCK=false;
+function pick(i,el){if(PICKLOCK)return;PICKLOCK=true;if(el)el.classList.add("sel");
+  setTimeout(function(){PICKLOCK=false;const c=SCENES[idx][2][i];history.push(c);scores[c[1]]+=c[2];
+  if(idx<SCENES.length-1){idx++;render()}else{player===1?report():duoReport()}},175)}
 function back(){if(idx===0||!history.length)return;const c=history.pop();scores[c[1]]-=c[2];idx--;render()}
 function norm(){const mx=Math.max(...scores,1);return scores.map(s=>Math.round(38+s/mx*60))}
 function rarity(sc){const m=sc.reduce((a,b)=>a+b)/8,sp=Math.max(...sc)-Math.min(...sc);return Math.min(99,Math.max(61,Math.round(58+(m-55)*.9+sp*.55)))}
-function report(){
+function reportReal(){
   $("quiz").classList.add("hidden");
   const score=norm();
   const order=score.map((s,i)=>[s,i]).sort((a,b)=>b[0]-a[0]);
@@ -166,7 +208,7 @@ function report(){
   const jobs=JOBS.map(j=>{let d=0,w=0;j[1].forEach((v,i)=>{d+=v*score[i];w+=v});return[j,Math.round(d/w)]}).sort((a,b)=>b[1]-a[1]).slice(0,4);
   const best=jobs[0],root=ROOTS[top3[0]];
   LAST={score,top3,best};P1={score,top3};
-  let h='<div class="stage"><div class="tcard" id="tcard"><div class="layer stars"></div><div class="layer glow"></div><div class="inner">'
+  let h='<div class="stage"><div class="tcard" id="tcard"><div class="layer stars"></div><div class="layer glow"></div><div class="layer holo '+(best[1]>=90?'holo-rainbow':best[1]>=80?'holo-stripe':'holo-gloss')+'"></div><div class="inner">'
     +'<div class="small">灵 根 觉 醒</div>'
     +'<div class="root">'+root[0]+'</div><div class="rootline">'+root[1]+' · 「'+root[2]+'」</div>'
     +'<div class="match" style="--p:'+best[1]+'%"><div><b>'+best[1]+'%</b><span>职业契合</span></div></div>'
@@ -191,7 +233,7 @@ function report(){
   $("report").innerHTML=h;$("report").classList.remove("hidden");window.scrollTo(0,0);
   initTilt();let pr=0;const anim=setInterval(()=>{pr+=.06;drawRadar(score.map(s=>s*Math.min(1,pr)),top3);if(pr>=1)clearInterval(anim)},30);
 }
-function duoReport(){
+function duoReportReal(){
   $("quiz").classList.add("hidden");
   const s2=norm(),s1=P1.score;
   const top2=s2.map((s,i)=>[s,i]).sort((a,b)=>b[0]-a[0]).slice(0,3).map(x=>x[1]);
@@ -203,7 +245,7 @@ function duoReport(){
     :fit>=78?"你们强强联手，各自的长板正好补上对方的短板，组合起来的上限远高于单人。"
     :fit>=68?"你们性格底色不同，但差异恰恰是互补的来源。学会欣赏不同，你们会走得很远。"
     :"你们的灵根属性相克之处不少，但相克也能相生——关键是沟通方式，而不是谁对谁错。";
-  let h='<div class="stage"><div class="tcard"><div class="layer stars"></div><div class="layer glow"></div><div class="inner">'
+  let h='<div class="stage"><div class="tcard"><div class="layer stars"></div><div class="layer glow"></div><div class="layer holo holo-gloss"></div><div class="inner">'
     +'<div class="small">道 侣 合 盘</div>'
     +'<div class="root" style="font-size:42px">'+ROOTS[P1.top3[0]][0]+' × '+ROOTS[top2[0]][0]+'</div>'
     +'<div class="rootline">「'+verdict+'」</div>'
@@ -236,6 +278,7 @@ function makePoster(){
     x.fillStyle="#fff";x.font="800 44px sans-serif";x.fillText(score[d]+" 分",bx+100,895)});
   x.fillStyle="#fbbf24";x.font="700 34px sans-serif";x.fillText("这种灵根组合，超过了 "+rarity(score)+"% 的人",450,1000);
   x.fillStyle="#c4b5fd";x.font="400 26px sans-serif";x.fillText("本命法器 · "+root[4]+"　|　你是什么灵根？",450,1100);
+  x.fillStyle="#a78bfa";x.font="400 22px sans-serif";x.fillText("wanwuce.com · 万物皆可测",450,1174);
   c.toBlob(function(blob){
   const url=blob?URL.createObjectURL(blob):c.toDataURL("image/jpeg",.92);
   const ov=document.createElement("div");
@@ -248,17 +291,6 @@ function makePoster(){
   document.body.appendChild(ov);
   },"image/jpeg",.92);
 }
-function initTilt(){
-  const card=document.getElementById("tcard");if(!card)return;
-  function move(cx,cy){const r=card.getBoundingClientRect();const px=(cx-r.left)/r.width-.5,py=(cy-r.top)/r.height-.5;
-    card.style.transform="rotateY("+(px*16)+"deg) rotateX("+(-py*14)+"deg)"}
-  function reset(){card.style.transform=""}
-  card.addEventListener("pointermove",e=>move(e.clientX,e.clientY));
-  card.addEventListener("pointerleave",reset);
-  card.addEventListener("touchmove",e=>move(e.touches[0].clientX,e.touches[0].clientY),{passive:true});
-  card.addEventListener("touchend",reset);
-  setTimeout(()=>{card.style.transform="rotateY(-7deg) rotateX(4deg)";setTimeout(()=>{card.style.transform="rotateY(6deg) rotateX(-3deg)";setTimeout(reset,380)},380)},350);
-}
 function drawRadar(score,top3){
   const c=$("radar");if(!c)return;const x=c.getContext("2d"),cx=170,cy=150,R=105;
   x.clearRect(0,0,340,300);
@@ -268,5 +300,71 @@ function drawRadar(score,top3){
   x.textAlign="center";
   DIM_SHORT.forEach((n,i)=>{const a=-Math.PI/2+i*Math.PI/4;const px=cx+(R+24)*Math.cos(a),py=cy+(R+18)*Math.sin(a)+4;
     x.fillStyle=top3.includes(i)?"#b45309":"#6b7280";x.font=top3.includes(i)?"bold 13px sans-serif":"13px sans-serif";x.fillText(n,px,py)});
+}
+
+/* ===== 设计升级:揭晓仪式 + confetti + 平滑tilt ===== */
+function report(){revealThen(reportReal)}
+function duoReport(){revealThen(duoReportReal)}
+function revealThen(fn){
+  const ov=document.createElement("div");ov.className="reveal-ov";
+  ov.innerHTML='<div class="reveal-stage"><div class="reveal-card" id="revealCard"><div class="reveal-sym">✦</div><div class="reveal-t">灵 根 觉 醒</div><div class="reveal-s">你的灵根即将显形</div><div class="reveal-tap">点击揭晓</div><div class="reveal-flash"></div></div></div><button class="reveal-skip" id="revealSkip">跳过，直接看结果</button>';
+  document.body.appendChild(ov);
+  let busy=false;
+  ov.querySelector("#revealSkip").onclick=function(){if(busy)return;busy=true;ov.remove();fn()};
+  ov.querySelector("#revealCard").onclick=function(){
+    if(busy)return;busy=true;
+    this.classList.add("flipping");
+    setTimeout(function(){
+      fn();ov.remove();
+      const tc=document.getElementById("tcard");if(tc)tc.classList.add("reveal-in");
+      confettiBurst();
+    },400);
+  };
+}
+function confettiBurst(){
+  const cv=document.createElement("canvas");cv.id="confettiCv";document.body.appendChild(cv);
+  const dpr=Math.min(2,window.devicePixelRatio||1);
+  cv.width=innerWidth*dpr;cv.height=innerHeight*dpr;
+  const x=cv.getContext("2d");x.scale(dpr,dpr);
+  const colors=['#fbbf24','#fde68a','#f97316','#a78bfa','#ffffff'],parts=[];
+  for(let i=0;i<110;i++){
+    const side=i%2?0:innerWidth;
+    parts.push({x:side+(Math.random()-.5)*60,y:innerHeight*.72,vx:(side?-1:1)*(2+Math.random()*5.5),vy:-(7+Math.random()*7),s:4+Math.random()*7,r:Math.random()*6.28,vr:(Math.random()-.5)*.3,c:colors[i%colors.length],circ:Math.random()<.4});
+  }
+  let t0=performance.now();
+  (function frame(now){
+    const t=(now-t0)/1000;x.clearRect(0,0,innerWidth,innerHeight);
+    parts.forEach(function(p){
+      p.x+=p.vx;p.y+=p.vy;p.vy+=.32;p.vx*=.985;p.r+=p.vr;
+      x.save();x.translate(p.x,p.y);x.rotate(p.r);x.globalAlpha=Math.max(0,1-t/1.9);x.fillStyle=p.c;
+      if(p.circ){x.beginPath();x.arc(0,0,p.s/2,0,6.29);x.fill()}else x.fillRect(-p.s/2,-p.s/2,p.s,p.s*.62);
+      x.restore();
+    });
+    if(t<1.9)requestAnimationFrame(frame);else cv.remove();
+  })(t0);
+}
+function initTilt(){
+  const card=document.getElementById("tcard");if(!card)return;
+  let tx=0,ty=0,cx=0,cy=0,raf=null;
+  function loop(){
+    cx+=(tx-cx)*.12;cy+=(ty-cy)*.12;
+    card.style.transform="rotateY("+cx.toFixed(2)+"deg) rotateX("+cy.toFixed(2)+"deg)";
+    if(Math.abs(tx-cx)>.02||Math.abs(ty-cy)>.02)raf=requestAnimationFrame(loop);else raf=null;
+  }
+  function kick(){if(!raf)raf=requestAnimationFrame(loop)}
+  function move(px0,py0){
+    const r=card.getBoundingClientRect();
+    const px=(px0-r.left)/r.width-.5,py=(py0-r.top)/r.height-.5;
+    card.style.setProperty("--px",((px+.5)*100)+"%");
+    card.style.setProperty("--py",((py+.5)*100)+"%");
+    tx=px*16;ty=-py*14;kick();
+  }
+  function reset(){tx=-cx*.28;ty=-cy*.28;kick();setTimeout(function(){tx=0;ty=0;kick()},190)}
+  card.addEventListener("pointermove",function(e){move(e.clientX,e.clientY)});
+  card.addEventListener("pointerdown",function(e){move(e.clientX,e.clientY)});
+  card.addEventListener("pointerleave",reset);
+  card.addEventListener("touchmove",function(e){move(e.touches[0].clientX,e.touches[0].clientY)},{passive:true});
+  card.addEventListener("touchend",reset);
+  setTimeout(function(){tx=-7;ty=4;kick();setTimeout(function(){tx=6;ty=-3;kick();setTimeout(reset,480)},480)},420);
 }
 </script></body></html>
