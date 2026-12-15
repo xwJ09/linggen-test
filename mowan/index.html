@@ -168,7 +168,7 @@ canvas{display:block;margin:6px auto}
 .lcard.sr .lc-foot{color:rgba(226,232,240,.85)}
 .ssrinfo.sr{border-color:rgba(203,213,225,.4)}
 .ssrinfo.sr .rarity{border-color:rgba(226,232,240,.7);color:#e5e7eb}
-</style></head><body>
+.lcard.r{box-shadow:0 30px 70px rgba(0,0,0,.65),0 0 0 2px rgba(217,164,120,.55),0 0 34px rgba(184,115,51,.3)}.lcard.r .lc-holo{opacity:.4;background:radial-gradient(420px 280px at var(--px,50%) var(--py,50%),rgba(255,230,200,.35),transparent 62%)}.lcard.r .lc-flash{background:radial-gradient(circle at 50% 62%,#fff7ed,#d9a478 45%,transparent 75%)}.lcard.r .lc-frame{border-color:rgba(217,164,120,.75)}.lcard.r .lc-no{color:#f3d9c2}.lcard.r .lc-ssr{background:linear-gradient(135deg,#f3d9c2,#b87333 55%,#e8c39a);color:#3b2410;text-shadow:none}.lcard.r .lc-stars{color:#e8c39a}.lcard.r .lc-name{background:linear-gradient(180deg,#fff7ed,#e8c39a 55%,#b87333);-webkit-background-clip:text;background-clip:text}.lcard.r .lc-title{color:#f3d9c2}.lcard.r .lc-foot{color:rgba(243,217,194,.85)}</style></head><body>
 <div class="wrap">
 <div id="home">
   <span class="badge">魔 丸 觉 醒 · 人 物 卡 版</span>
@@ -298,11 +298,78 @@ const LAYER_CARDS={
 "东方不败":{slug:"dongfangbubai",hue:315,glow:"rgba(232,121,249,.7)"},
 "龙猫":{slug:"longmao",hue:110,glow:"rgba(134,239,172,.65)"},
 "包拯":{slug:"baozheng",hue:230,glow:"rgba(147,197,253,.7)"},
-"赫敏":{slug:"hemin",hue:270,glow:"rgba(196,181,253,.75)"}
+"赫敏":{slug:"hemin",hue:270,glow:"rgba(196,181,253,.75)"},
+"李白":{slug:"libai",hue:43,glow:"rgba(251,191,36,.7)"},
+"上官婉儿":{slug:"shangguanwaner",hue:45,glow:"rgba(252,211,77,.7)"},
+"海绵宝宝":{slug:"haimianbaobao",hue:45,glow:"rgba(252,211,77,.7)"},
+"路飞":{slug:"lufei",hue:43,glow:"rgba(251,191,36,.7)"},
+"孙二娘":{slug:"sunerniang",hue:43,glow:"rgba(251,191,36,.7)"},
+"庄周":{slug:"zhuangzhou",hue:81,glow:"rgba(190,242,100,.7)"},
+"济公":{slug:"jigong",hue:81,glow:"rgba(190,242,100,.7)"},
+"加菲猫":{slug:"jiafeimao",hue:81,glow:"rgba(190,242,100,.7)"},
+"猪八戒":{slug:"zhubajie",hue:81,glow:"rgba(190,242,100,.7)"},
+"韦小宝":{slug:"weixiaobao",hue:81,glow:"rgba(190,242,100,.7)"},
+"陶渊明":{slug:"taoyuanming",hue:81,glow:"rgba(190,242,100,.7)"},
+"蜡笔小新":{slug:"labixiaoxin",hue:81,glow:"rgba(190,242,100,.7)"},
+"沙僧":{slug:"shaseng",hue:81,glow:"rgba(190,242,100,.7)"},
+"张飞":{slug:"zhangfei",hue:199,glow:"rgba(125,211,252,.7)"},
+"咸鱼本鱼":{slug:"xianyubenyu",hue:199,glow:"rgba(125,211,252,.7)"},
+"申公豹":{slug:"shengongbao",hue:199,glow:"rgba(125,211,252,.7)"},
+"汤姆猫":{slug:"tangmumao",hue:199,glow:"rgba(125,211,252,.7)"},
+"李靖":{slug:"lijing",hue:199,glow:"rgba(125,211,252,.7)"},
+"岳飞":{slug:"yuefei",hue:50,glow:"rgba(253,224,71,.7)"},
+"鲁智深":{slug:"luzhishen",hue:50,glow:"rgba(253,224,71,.7)"},
+"贝吉塔":{slug:"beijita",hue:50,glow:"rgba(253,224,71,.7)"},
+"周瑜":{slug:"zhouyu",hue:50,glow:"rgba(253,224,71,.7)"},
+"樱木花道":{slug:"yingmuhuadao",hue:50,glow:"rgba(253,224,71,.7)"},
+"王熙凤":{slug:"wangxifeng",hue:252,glow:"rgba(196,181,253,.7)"},
+"姜子牙":{slug:"jiangziya",hue:252,glow:"rgba(196,181,253,.7)"},
+"薛宝钗":{slug:"xuebaochai",hue:252,glow:"rgba(196,181,253,.7)"},
+"怪盗基德":{slug:"guaidaojide",hue:252,glow:"rgba(196,181,253,.7)"},
+"小王子":{slug:"xiaowangzi",hue:45,glow:"rgba(252,211,77,.7)"},
+"莫阿娜":{slug:"moana",hue:45,glow:"rgba(252,211,77,.7)"},
+"王维":{slug:"wangwei",hue:45,glow:"rgba(252,211,77,.7)"},
+"安娜":{slug:"anna",hue:45,glow:"rgba(252,211,77,.7)"},
+"小黄人":{slug:"xiaohuangren",hue:352,glow:"rgba(253,164,175,.7)"},
+"樱桃小丸子":{slug:"yingtaoxiaowanzi",hue:352,glow:"rgba(253,164,175,.7)"},
+"杰瑞鼠":{slug:"jierishu",hue:352,glow:"rgba(253,164,175,.7)"},
+"柯南":{slug:"kenan",hue:352,glow:"rgba(253,164,175,.7)"},
+"雪宝":{slug:"xuebao",hue:352,glow:"rgba(253,164,175,.7)"},
+"美国队长":{slug:"meiguoduizhang",hue:170,glow:"rgba(94,234,212,.7)"},
+"徐霞客":{slug:"xuxiake",hue:170,glow:"rgba(94,234,212,.7)"},
+"蝙蝠侠":{slug:"bianfuxia",hue:170,glow:"rgba(94,234,212,.7)"},
+"李逵":{slug:"likui",hue:43,glow:"rgba(251,191,36,.7)"},
+"沉香":{slug:"chenxiang",hue:43,glow:"rgba(251,191,36,.7)"},
+"老子":{slug:"laozi",hue:81,glow:"rgba(190,242,100,.7)"},
+"派大星":{slug:"paidaxing",hue:81,glow:"rgba(190,242,100,.7)"},
+"懒羊羊":{slug:"lanyangyang",hue:81,glow:"rgba(190,242,100,.7)"},
+"树懒本懒":{slug:"shulanbenlan",hue:81,glow:"rgba(190,242,100,.7)"},
+"卡比兽":{slug:"kabishou",hue:81,glow:"rgba(190,242,100,.7)"},
+"灰太狼":{slug:"huitailang",hue:199,glow:"rgba(125,211,252,.7)"},
+"容嬷嬷":{slug:"rongmomo",hue:199,glow:"rgba(125,211,252,.7)"},
+"杨玉环":{slug:"yangyuhuan",hue:199,glow:"rgba(125,211,252,.7)"},
+"傲娇猫本猫":{slug:"aojiaomaobenmao",hue:199,glow:"rgba(125,211,252,.7)"},
+"穆桂英":{slug:"muguiying",hue:50,glow:"rgba(253,224,71,.7)"},
+"艾斯":{slug:"aisi",hue:50,glow:"rgba(253,224,71,.7)"},
+"妲己":{slug:"daji",hue:252,glow:"rgba(196,181,253,.7)"},
+"嫦娥":{slug:"change",hue:45,glow:"rgba(252,211,77,.7)"},
+"史努比":{slug:"shinubi",hue:45,glow:"rgba(252,211,77,.7)"},
+"华佗":{slug:"huatuo",hue:45,glow:"rgba(252,211,77,.7)"},
+"田螺姑娘":{slug:"tianluoguniang",hue:45,glow:"rgba(252,211,77,.7)"},
+"二哈本哈":{slug:"erhahbenha",hue:352,glow:"rgba(253,164,175,.7)"},
+"光头强":{slug:"guangtouqiang",hue:352,glow:"rgba(253,164,175,.7)"},
+"葫芦娃":{slug:"huluwa",hue:352,glow:"rgba(253,164,175,.7)"},
+"熊大":{slug:"xiongda",hue:352,glow:"rgba(253,164,175,.7)"},
+"大头儿子":{slug:"datouerzi",hue:352,glow:"rgba(253,164,175,.7)"},
+"唐僧":{slug:"tangseng",hue:352,glow:"rgba(253,164,175,.7)"},
+"狄仁杰":{slug:"direnjie",hue:170,glow:"rgba(94,234,212,.7)"},
+"鲁班":{slug:"luban",hue:170,glow:"rgba(94,234,212,.7)"},
+"李时珍":{slug:"lishizhen",hue:170,glow:"rgba(94,234,212,.7)"},
+"班长本长":{slug:"banzhangbenchang",hue:170,glow:"rgba(94,234,212,.7)"}
 };
 const SSR_CARDS=LAYER_CARDS;
 function layerCardHTML(p,score,top3,order,pure,sign){
-  const c=LAYER_CARDS[p.name],sr=p.rarity==="SR";
+  const c=LAYER_CARDS[p.name],sr=p.rarity==="SR",rc=p.rarity==="R";
   const shortTitle=p.title.split("·")[0].trim().split("").join(" ");
   return '<div class="stage"><div class="lcard'+(sr?' sr':'')+'" id="tcard" style="--lcglow:'+c.glow+'">'
     +'<div class="lc-bg" id="lcBg" style="background-image:url(cards/bg-'+c.slug+'.webp)"></div>'
@@ -318,7 +385,7 @@ function layerCardHTML(p,score,top3,order,pure,sign){
     +'<div class="lc-foot">wanwuce.com · 万物皆可测</div></div>'
     +'</div></div>'
     +'<div class="lc-tip">滑动手指 · 点击'+p.name+'放大招</div>'
-    +'<div class="ssrinfo'+(sr?' sr':'')+'">'
+    +'<div class="ssrinfo'+(sr?' sr':rc?' r':'')+'">'
     +'<div style="text-align:center"><span class="rarity">'+p.rarity+(pure?' · 纯'+DIMS[p.main].replace('值','')+'极致型':'')+' · 「'+p.title+'」</span></div>'
     +'<div class="match" style="--p:'+score[p.main]+'%;--mc:'+p.color+'"><div><b>'+score[p.main]+'%</b><span>觉醒度</span></div></div>'
     +'<div class="tags">'+top3.map(i=>'<span class="tag">'+DIMS[i]+' '+score[i]+'</span>').join("")+'</div>'
