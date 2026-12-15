@@ -155,6 +155,19 @@ canvas{display:block;margin:6px auto}
 .lc-tip{text-align:center;color:#fca97a;font-size:12px;letter-spacing:2px;margin-top:12px}
 .ssrinfo{margin-top:16px;border-radius:20px;padding:20px 18px;background:rgba(0,0,0,.35);border:1px solid rgba(251,191,36,.35)}
 .ssrinfo .match{margin:4px auto 12px}
+/* SR 分层卡:银边 + 斜纹镭射(区别 SSR 金边/彩虹) */
+.lcard.sr{box-shadow:0 30px 70px rgba(0,0,0,.65),0 0 0 2px rgba(203,213,225,.6),0 0 42px rgba(148,163,184,.35)}
+.lcard.sr .lc-holo{opacity:.55;background:radial-gradient(420px 280px at var(--px,50%) var(--py,50%),rgba(255,255,255,.4),transparent 62%),repeating-linear-gradient(115deg,transparent 0 14px,rgba(226,232,240,.35) 14px 18px,transparent 18px 34px);background-size:100% 100%,220% 220%;background-position:0 0,var(--px,50%) var(--py,50%)}
+.lcard.sr .lc-flash{background:radial-gradient(circle at 50% 62%,#ffffff,#cbd5e1 45%,transparent 75%)}
+.lcard.sr .lc-frame{border-color:rgba(226,232,240,.8)}
+.lcard.sr .lc-no{color:#e5e7eb}
+.lcard.sr .lc-ssr{background:linear-gradient(135deg,#f8fafc,#94a3b8 55%,#e2e8f0);color:#1e293b;text-shadow:none}
+.lcard.sr .lc-stars{color:#e5e7eb}
+.lcard.sr .lc-name{background:linear-gradient(180deg,#ffffff,#cbd5e1 55%,#64748b);-webkit-background-clip:text;background-clip:text}
+.lcard.sr .lc-title{color:#e2e8f0}
+.lcard.sr .lc-foot{color:rgba(226,232,240,.85)}
+.ssrinfo.sr{border-color:rgba(203,213,225,.4)}
+.ssrinfo.sr .rarity{border-color:rgba(226,232,240,.7);color:#e5e7eb}
 </style></head><body>
 <div class="wrap">
 <div id="home">
@@ -245,8 +258,8 @@ function pickPerson(score){
 }
 function starStr(r){return r==="SSR"?"★★★★★":r==="SR"?"★★★★☆":"★★★☆☆"}
 
-/* ===== SSR 立绘分层卡 ===== */
-const SSR_CARDS={
+/* ===== 立绘分层卡(SSR 8 + SR 31;李白/上官婉儿/海绵宝宝缺人物层,不入映射,回退原卡面) ===== */
+const LAYER_CARDS={
 "哪吒":{slug:"nezha",hue:18,glow:"rgba(255,140,0,.75)"},
 "孙悟空":{slug:"wukong",hue:38,glow:"rgba(255,190,0,.75)"},
 "敖丙":{slug:"aobing",hue:195,glow:"rgba(80,200,255,.7)"},
@@ -254,27 +267,59 @@ const SSR_CARDS={
 "武则天":{slug:"wuzetian",hue:8,glow:"rgba(255,90,40,.75)"},
 "哆啦A梦":{slug:"doraemon",hue:42,glow:"rgba(255,210,90,.75)"},
 "显眼包":{slug:"xianyanbao",hue:320,glow:"rgba(255,80,200,.7)"},
-"福尔摩斯":{slug:"holmes",hue:168,glow:"rgba(60,220,190,.7)"}
+"福尔摩斯":{slug:"holmes",hue:168,glow:"rgba(60,220,190,.7)"},
+"曹操":{slug:"caocao",hue:222,glow:"rgba(96,140,255,.7)"},
+"死侍":{slug:"sishi",hue:350,glow:"rgba(255,60,80,.75)"},
+"花木兰":{slug:"huamulan",hue:340,glow:"rgba(244,114,182,.7)"},
+"鸣人":{slug:"mingren",hue:28,glow:"rgba(251,146,60,.75)"},
+"林黛玉":{slug:"lindaiyu",hue:265,glow:"rgba(167,139,250,.7)"},
+"令狐冲":{slug:"linghuchong",hue:160,glow:"rgba(52,211,153,.7)"},
+"白娘子":{slug:"bainiangzi",hue:190,glow:"rgba(103,232,249,.7)"},
+"赵云":{slug:"zhaoyun",hue:205,glow:"rgba(125,211,252,.75)"},
+"苏轼":{slug:"sushi",hue:36,glow:"rgba(251,191,36,.7)"},
+"王阳明":{slug:"wangyangming",hue:42,glow:"rgba(245,197,66,.7)"},
+"李清照":{slug:"liqingzhao",hue:330,glow:"rgba(249,168,212,.7)"},
+"阿宝":{slug:"abao",hue:90,glow:"rgba(163,230,53,.65)"},
+"社牛本牛":{slug:"sheniubenniu",hue:18,glow:"rgba(255,140,0,.75)"},
+"钢铁侠":{slug:"gangtiexia",hue:195,glow:"rgba(80,220,255,.75)"},
+"关羽":{slug:"guanyu",hue:145,glow:"rgba(74,222,128,.7)"},
+"刘备":{slug:"liubei",hue:48,glow:"rgba(253,224,71,.7)"},
+"蜘蛛侠":{slug:"zhizhuxia",hue:355,glow:"rgba(248,113,113,.75)"},
+"红孩儿":{slug:"honghaier",hue:14,glow:"rgba(255,100,40,.8)"},
+"项羽":{slug:"xiangyu",hue:275,glow:"rgba(192,132,252,.7)"},
+"杨戬":{slug:"yangjian",hue:205,glow:"rgba(96,165,250,.75)"},
+"小龙女":{slug:"xiaolongnv",hue:190,glow:"rgba(165,243,252,.7)"},
+"霍去病":{slug:"huoqubing",hue:32,glow:"rgba(251,176,64,.75)"},
+"乔峰":{slug:"qiaofeng",hue:44,glow:"rgba(250,204,21,.75)"},
+"黄蓉":{slug:"huangrong",hue:95,glow:"rgba(132,204,22,.65)"},
+"司马懿":{slug:"simayi",hue:240,glow:"rgba(129,140,248,.7)"},
+"洛基":{slug:"luoji",hue:140,glow:"rgba(74,222,128,.7)"},
+"甄嬛":{slug:"zhenhuan",hue:345,glow:"rgba(251,113,133,.7)"},
+"东方不败":{slug:"dongfangbubai",hue:315,glow:"rgba(232,121,249,.7)"},
+"龙猫":{slug:"longmao",hue:110,glow:"rgba(134,239,172,.65)"},
+"包拯":{slug:"baozheng",hue:230,glow:"rgba(147,197,253,.7)"},
+"赫敏":{slug:"hemin",hue:270,glow:"rgba(196,181,253,.75)"}
 };
-function ssrCardHTML(p,score,top3,order,pure,sign){
-  const c=SSR_CARDS[p.name];
+const SSR_CARDS=LAYER_CARDS;
+function layerCardHTML(p,score,top3,order,pure,sign){
+  const c=LAYER_CARDS[p.name],sr=p.rarity==="SR";
   const shortTitle=p.title.split("·")[0].trim().split("").join(" ");
-  return '<div class="stage"><div class="lcard" id="tcard" style="--lcglow:'+c.glow+'">'
+  return '<div class="stage"><div class="lcard'+(sr?' sr':'')+'" id="tcard" style="--lcglow:'+c.glow+'">'
     +'<div class="lc-bg" id="lcBg" style="background-image:url(cards/bg-'+c.slug+'.webp)"></div>'
     +'<div class="lc-glow"></div>'
     +'<div class="lc-figWrap" id="lcFig"><img class="lc-fig" src="cards/figure-'+c.slug+'.webp" alt="'+p.name+'" loading="lazy"></div>'
     +'<canvas class="lc-sparks" id="lcSparks"></canvas>'
     +'<div class="lc-holo"></div><div class="lc-glare"></div><div class="lc-sweep"></div><div class="lc-flash" id="lcFlash"></div>'
     +'<div class="lc-frame"></div>'
-    +'<div class="lc-ui"><div class="lc-no">No.'+String(p.no).padStart(3,"0")+' / 108</div><div class="lc-ssr">SSR</div>'
-    +'<div class="lc-stars">★★★★★</div>'
+    +'<div class="lc-ui"><div class="lc-no">No.'+String(p.no).padStart(3,"0")+' / 108</div><div class="lc-ssr">'+p.rarity+'</div>'
+    +'<div class="lc-stars">'+starStr(p.rarity)+'</div>'
     +'<div class="lc-name'+(p.name.length>3?' long':'')+'">'+p.name+'</div>'
     +'<div class="lc-title">'+shortTitle+'</div>'
     +'<div class="lc-foot">wanwuce.com · 万物皆可测</div></div>'
     +'</div></div>'
     +'<div class="lc-tip">滑动手指 · 点击'+p.name+'放大招</div>'
-    +'<div class="ssrinfo">'
-    +'<div style="text-align:center"><span class="rarity">SSR'+(pure?' · 纯'+DIMS[p.main].replace('值','')+'极致型':'')+' · 「'+p.title+'」</span></div>'
+    +'<div class="ssrinfo'+(sr?' sr':'')+'">'
+    +'<div style="text-align:center"><span class="rarity">'+p.rarity+(pure?' · 纯'+DIMS[p.main].replace('值','')+'极致型':'')+' · 「'+p.title+'」</span></div>'
     +'<div class="match" style="--p:'+score[p.main]+'%;--mc:'+p.color+'"><div><b>'+score[p.main]+'%</b><span>觉醒度</span></div></div>'
     +'<div class="tags">'+top3.map(i=>'<span class="tag">'+DIMS[i]+' '+score[i]+'</span>').join("")+'</div>'
     +'<div class="minibars">'+order.map(([sc,i])=>'<div class="bar-row"><span class="nm">'+DIMS[i]+'</span><div class="tr"><div class="fl" style="width:'+sc+'%"></div></div><span class="sc">'+sc+'</span></div>').join("")+'</div>'
@@ -283,10 +328,11 @@ function ssrCardHTML(p,score,top3,order,pure,sign){
     +'<div class="hint" style="text-align:center">108 位名人原型，你是第 '+p.no+' 位 · 组合超过了 '+rarityPct(score)+'% 的人</div>'
     +'</div>';
 }
-function initSSRCard(p){
+function ssrCardHTML(p,score,top3,order,pure,sign){return layerCardHTML(p,score,top3,order,pure,sign)}
+function initLayerCard(p){
   const card=document.getElementById("tcard"),bgL=document.getElementById("lcBg"),figL=document.getElementById("lcFig"),flash=document.getElementById("lcFlash");
   if(!card||!bgL)return;
-  const hueBase=SSR_CARDS[p.name].hue;
+  const hueBase=LAYER_CARDS[p.name].hue;
   let tx=0,ty=0,cx=0,cy=0,lastMove=0;
   function setTarget(px,py){tx=Math.max(-1,Math.min(1,px));ty=Math.max(-1,Math.min(1,py));lastMove=performance.now()}
   function move(e){const r=card.getBoundingClientRect();setTarget(((e.clientX-r.left)/r.width-.5)*2,((e.clientY-r.top)/r.height-.5)*2)}
@@ -324,13 +370,14 @@ function initSSRCard(p){
     drawSparks(t);requestAnimationFrame(loop)}
   requestAnimationFrame(loop);
 }
+function initSSRCard(p){return initLayerCard(p)}
 function reportReal(){
   $("quiz").classList.add("hidden");
   const score=norm();
   const {person:p,order,top3,pure}=pickPerson(score);
   const grad=p.grad.split("|"),sign=p.sign.split("|");
   LAST={score,top3,person:p};P1={score,top3,person:p};
-  let h=(SSR_CARDS[p.name]?ssrCardHTML(p,score,top3,order,pure,sign):('<div class="stage"><div class="tcard" id="tcard" style="background:linear-gradient(150deg,'+grad[0]+','+grad[1]+' 55%,'+grad[2]+')"><div class="layer stars"></div><div class="layer glow"></div><div class="layer holo '+(p.rarity==='SSR'?'holo-rainbow':p.rarity==='SR'?'holo-stripe':'holo-gloss')+'"></div><div class="inner">'
+  let h=(LAYER_CARDS[p.name]?layerCardHTML(p,score,top3,order,pure,sign):('<div class="stage"><div class="tcard" id="tcard" style="background:linear-gradient(150deg,'+grad[0]+','+grad[1]+' 55%,'+grad[2]+')"><div class="layer stars"></div><div class="layer glow"></div><div class="layer holo '+(p.rarity==='SSR'?'holo-rainbow':p.rarity==='SR'?'holo-stripe':'holo-gloss')+'"></div><div class="inner">'
     +'<div class="cardno">No.'+p.no+' / 108</div>'
     +'<div class="small">魔 丸 觉 醒 · 人 物 卡</div>'
     +'<div class="root">'+p.name+'</div><div class="rootline">「'+p.title+'」</div>'
@@ -355,7 +402,7 @@ function reportReal(){
     +'<p class="note">人物解读基于你的抉择倾向生成，纯属娱乐搞怪——你是哪一位，最终由你自己说了算。</p>'
     +'<button class="btn again" onclick="location.reload()">重新抽卡</button></div>';
   $("report").innerHTML=h;$("report").classList.remove("hidden");window.scrollTo(0,0);
-  if(SSR_CARDS[p.name])initSSRCard(p);else initTilt();let pr=0;const anim=setInterval(()=>{pr+=.06;drawRadar(score.map(s=>s*Math.min(1,pr)),top3);if(pr>=1)clearInterval(anim)},30);
+  if(LAYER_CARDS[p.name])initLayerCard(p);else initTilt();let pr=0;const anim=setInterval(()=>{pr+=.06;drawRadar(score.map(s=>s*Math.min(1,pr)),top3);if(pr>=1)clearInterval(anim)},30);
 }
 function duoReportReal(){
   $("quiz").classList.add("hidden");
@@ -393,44 +440,94 @@ function wrapText(x,text,cx,y,maxW,lh){
 function makePoster(){
   const{score,top3,person:p}=LAST,grad=p.grad.split("|"),sign=p.sign.split("|");
   const c=document.createElement("canvas");c.width=900;c.height=1200;const x=c.getContext("2d");
-  const ssr=SSR_CARDS[p.name];
-  if(ssr){
+  const layer=LAYER_CARDS[p.name];
+  if(layer){
     const bgImg=new Image(),figImg=new Image();let loaded=0,failed=false;
-    const done=function(){if(failed){drawPosterBody(null,null)}else if(++loaded===2)drawPosterBody(bgImg,figImg)};
+    const done=function(){if(failed)return;if(++loaded===2)drawLayeredPoster(bgImg,figImg)};
     bgImg.onload=done;figImg.onload=done;
-    bgImg.onerror=figImg.onerror=function(){if(!failed){failed=true;drawPosterBody(null,null)}};
-    bgImg.src="cards/bg-"+ssr.slug+".webp";figImg.src="cards/figure-"+ssr.slug+".webp";
+    bgImg.onerror=figImg.onerror=function(){if(!failed){failed=true;drawPosterBody()}};
+    bgImg.src="cards/bg-"+layer.slug+".webp";figImg.src="cards/figure-"+layer.slug+".webp";
     return;
   }
-  drawPosterBody(null,null);
-  function drawPosterBody(bgImg,figImg){
+  drawPosterBody();
+  /* SSR/SR 整卡海报:按页面卡面比例(3:4)完整还原,长按保存即整张卡 */
+  function drawLayeredPoster(bgImg,figImg){
+    const sr=p.rarity==="SR";
+    const bd=x.createRadialGradient(450,420,80,450,620,820);
+    bd.addColorStop(0,sr?"#1e293b":"#3b0f0a");bd.addColorStop(1,"#120404");
+    x.fillStyle=bd;x.fillRect(0,0,900,1200);
+    const cx0=36,cy0=36,cw=828,ch=1104,rad=44;
+    function rr(px,py,pw,ph,pr){x.beginPath();if(x.roundRect)x.roundRect(px,py,pw,ph,pr);else x.rect(px,py,pw,ph)}
+    x.save();x.shadowColor="rgba(0,0,0,.65)";x.shadowBlur=48;x.shadowOffsetY=18;
+    rr(cx0,cy0,cw,ch,rad);x.fillStyle="#1a0505";x.fill();x.restore();
+    x.save();rr(cx0,cy0,cw,ch,rad);x.clip();
+    const bs=Math.max(cw/bgImg.width,ch/bgImg.height);
+    x.drawImage(bgImg,cx0+(cw-bgImg.width*bs)/2,cy0+(ch-bgImg.height*bs)/2,bgImg.width*bs,bgImg.height*bs);
+    const gl=x.createRadialGradient(450,cy0+ch,40,450,cy0+ch,620);
+    gl.addColorStop(0,layer.glow);gl.addColorStop(1,"rgba(0,0,0,0)");
+    x.globalCompositeOperation="screen";x.fillStyle=gl;x.fillRect(cx0,cy0,cw,ch);
+    x.globalCompositeOperation="source-over";
+    const fh=ch*.80,fw=figImg.width*fh/figImg.height;
+    x.save();x.shadowColor="rgba(0,0,0,.55)";x.shadowBlur=36;x.shadowOffsetY=24;
+    x.drawImage(figImg,450-fw/2,cy0+ch*.86-fh,fw,fh);x.restore();
+    x.save();x.translate(450,600);x.rotate(-.42);
+    if(sr){x.fillStyle="rgba(226,232,240,.13)";for(let i=-900;i<900;i+=92)x.fillRect(i,-900,26,1800)}
+    else{const cols=["rgba(255,0,128,.10)","rgba(255,180,0,.10)","rgba(0,255,170,.09)","rgba(0,140,255,.10)","rgba(160,0,255,.10)"];let k=0;for(let i=-900;i<900;i+=84){x.fillStyle=cols[k++%cols.length];x.fillRect(i,-900,84,1800)}}
+    x.restore();
+    const tg=x.createLinearGradient(0,cy0,0,cy0+190);
+    tg.addColorStop(0,"rgba(5,2,2,.42)");tg.addColorStop(1,"rgba(5,2,2,0)");
+    x.fillStyle=tg;x.fillRect(cx0,cy0,cw,190);
+    const fade=x.createLinearGradient(0,cy0+ch*.56,0,cy0+ch);
+    fade.addColorStop(0,"rgba(5,2,2,0)");fade.addColorStop(.55,"rgba(5,2,2,.55)");fade.addColorStop(1,"rgba(5,2,2,.88)");
+    x.fillStyle=fade;x.fillRect(cx0,cy0+ch*.56,cw,ch*.44);
+    x.restore();
+    const og=x.createLinearGradient(cx0,cy0,cx0+cw,cy0+ch);
+    if(sr){og.addColorStop(0,"#f8fafc");og.addColorStop(.5,"#94a3b8");og.addColorStop(1,"#e2e8f0")}
+    else{og.addColorStop(0,"#fde68a");og.addColorStop(.5,"#f59e0b");og.addColorStop(1,"#b45309")}
+    rr(cx0,cy0,cw,ch,rad);x.strokeStyle=og;x.lineWidth=5;x.stroke();
+    rr(cx0+21,cy0+21,cw-42,ch-42,34);
+    x.strokeStyle=sr?"rgba(226,232,240,.8)":"rgba(251,191,36,.75)";x.lineWidth=3;x.stroke();
+    function ls(v){try{x.letterSpacing=v}catch(e){}}
+    x.textAlign="left";x.shadowColor="rgba(0,0,0,.7)";x.shadowBlur=10;x.shadowOffsetY=3;
+    x.fillStyle=sr?"#e5e7eb":"#fde68a";x.font="700 26px sans-serif";ls("4px");
+    x.fillText("No."+String(p.no).padStart(3,"0")+" / 108",cx0+40,cy0+58);ls("0px");
+    x.font="900 29px sans-serif";
+    const bw=x.measureText(p.rarity).width+52,bh=52,bx=cx0+cw-36-bw,by=cy0+28;
+    const bgd=x.createLinearGradient(bx,by,bx+bw,by+bh);
+    if(sr){bgd.addColorStop(0,"#f8fafc");bgd.addColorStop(.55,"#94a3b8");bgd.addColorStop(1,"#e2e8f0")}
+    else{bgd.addColorStop(0,"#f59e0b");bgd.addColorStop(1,"#ef4444")}
+    x.shadowBlur=16;rr(bx,by,bw,bh,26);x.fillStyle=bgd;x.fill();
+    x.shadowBlur=0;x.shadowOffsetY=0;x.fillStyle=sr?"#1e293b":"#ffffff";x.textAlign="center";ls("4px");
+    x.fillText(p.rarity,bx+bw/2+2,by+37);ls("0px");
+    x.shadowColor="rgba(0,0,0,.75)";x.shadowBlur=12;x.shadowOffsetY=3;
+    x.fillStyle=sr?"#e5e7eb":"#fbbf24";x.font="700 38px sans-serif";ls("10px");
+    x.fillText(starStr(p.rarity),455,cy0+860);ls("0px");
+    const long=p.name.length>3;
+    x.font="900 "+(long?80:104)+"px sans-serif";ls((long?12:24)+"px");
+    const ng=x.createLinearGradient(0,cy0+ch-240,0,cy0+ch-130);
+    if(sr){ng.addColorStop(0,"#ffffff");ng.addColorStop(.55,"#cbd5e1");ng.addColorStop(1,"#64748b")}
+    else{ng.addColorStop(0,"#fff7d6");ng.addColorStop(.6,"#fbbf24");ng.addColorStop(1,"#b45309")}
+    x.fillStyle=ng;x.fillText(p.name,450+(long?6:12),cy0+960);ls("0px");
+    x.fillStyle=sr?"#e2e8f0":"#ffe4c7";x.font="700 30px sans-serif";ls("8px");
+    x.fillText(p.title.split("·")[0].trim().split("").join(" "),454,cy0+1023);ls("0px");
+    x.fillStyle=sr?"rgba(226,232,240,.9)":"rgba(255,228,199,.92)";x.font="400 22px sans-serif";ls("4px");
+    x.fillText("wanwuce.com · 万物皆可测",452,cy0+1070);ls("0px");
+    x.shadowBlur=0;x.shadowOffsetY=0;
+    finishPoster();
+  }
+  /* 原海报:R 及分层图加载失败时回退 */
+  function drawPosterBody(){
   const g=x.createLinearGradient(0,0,900,1200);g.addColorStop(0,grad[0]);g.addColorStop(.55,grad[1]);g.addColorStop(1,grad[2]);
   x.fillStyle=g;x.fillRect(0,0,900,1200);
-  if(bgImg&&figImg){
-    const bs=Math.max(900/bgImg.width,1200/bgImg.height);
-    x.drawImage(bgImg,(900-bgImg.width*bs)/2,(1200-bgImg.height*bs)/2,bgImg.width*bs,bgImg.height*bs);
-    x.fillStyle="rgba(10,2,2,.45)";x.fillRect(0,0,900,1200);
-    const fh=760,fw=figImg.width*fh/figImg.height;
-    x.drawImage(figImg,(900-fw)/2,120,fw,fh);
-    const fade=x.createLinearGradient(0,640,0,1200);fade.addColorStop(0,"rgba(10,2,2,0)");fade.addColorStop(.45,"rgba(10,2,2,.82)");fade.addColorStop(1,"rgba(10,2,2,.95)");
-    x.fillStyle=fade;x.fillRect(0,640,900,560);
-  }
   x.strokeStyle="rgba(253,230,138,.75)";x.lineWidth=4;x.beginPath();if(x.roundRect)x.roundRect(28,28,844,1144,36);else x.rect(28,28,844,1144);x.stroke();
   x.fillStyle="rgba(255,255,255,.75)";
   [[90,140],[760,110],[640,300],[150,420],[820,520],[70,760],[700,900],[220,1020],[520,180],[380,90]].forEach(pt=>{x.beginPath();x.arc(pt[0],pt[1],3,0,7);x.fill()});
   x.textAlign="center";
   x.fillStyle="#fed7aa";x.font="600 26px sans-serif";x.fillText("魔 丸 觉 醒 · 人 物 卡",450,96);
   x.textAlign="right";x.font="700 26px sans-serif";x.fillText("No."+p.no+" / 108",820,96);x.textAlign="center";
-  x.fillStyle="#ffffff";x.font="800 "+(p.name.length>4?92:118)+"px sans-serif";x.fillText(p.name,450,ssr?952:232);
-  x.fillStyle="#ffedd5";x.font="700 36px sans-serif";x.fillText("「"+p.title+"」",450,ssr?1004:292);
-  x.fillStyle="#fde68a";x.font="700 40px sans-serif";x.fillText(starStr(p.rarity)+"  "+p.rarity,450,ssr?1052:352);
-  if(ssr){
-    x.fillStyle="#fde68a";x.font="800 34px sans-serif";
-    x.fillText("觉醒度 "+score[p.main]+"% · "+top3.map(i=>DIMS[i]+score[i]).join(" / "),450,1100);
-    x.fillStyle="#ffffff";x.font="400 26px sans-serif";wrapText(x,"超能力："+p.power,450,1140,780,34);
-    x.fillStyle="#fed7aa";x.font="400 22px sans-serif";x.fillText("wanwuce.com · 万物皆可测",450,1180);
-    finishPoster();return;
-  }
+  x.fillStyle="#ffffff";x.font="800 "+(p.name.length>4?92:118)+"px sans-serif";x.fillText(p.name,450,232);
+  x.fillStyle="#ffedd5";x.font="700 36px sans-serif";x.fillText("「"+p.title+"」",450,292);
+  x.fillStyle="#fde68a";x.font="700 40px sans-serif";x.fillText(starStr(p.rarity)+"  "+p.rarity,450,352);
   x.beginPath();x.arc(450,478,82,0,7);x.strokeStyle="rgba(255,255,255,.25)";x.lineWidth=15;x.stroke();
   x.beginPath();x.arc(450,478,82,-Math.PI/2,-Math.PI/2+Math.PI*2*score[p.main]/100);x.strokeStyle=p.color;x.lineCap="round";x.stroke();
   x.fillStyle="#fff";x.font="800 56px sans-serif";x.fillText(score[p.main]+"%",450,496);
@@ -449,6 +546,7 @@ function makePoster(){
   x.fillStyle="#fed7aa";x.font="400 25px sans-serif";x.fillText("108 位名人原型，你是哪一位？",450,1144);
   x.fillStyle="#d9a06b";x.font="400 22px sans-serif";x.fillText("wanwuce.com · 万物皆可测",450,1174);
   finishPoster();
+  }
   function finishPoster(){c.toBlob(function(blob){
   const url=blob?URL.createObjectURL(blob):c.toDataURL("image/jpeg",.92);
   const ov=document.createElement("div");
@@ -460,7 +558,6 @@ function makePoster(){
   ov.querySelector("button").onclick=()=>{ov.remove();if(blob)URL.revokeObjectURL(url)};
   document.body.appendChild(ov);
   },"image/jpeg",.92);
-  }
   }
 }
 function drawRadar(score,top3){
