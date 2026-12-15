@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>灵根觉醒 · 测测你是什么灵根</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:radial-gradient(900px 600px at 50% -10%,#3b2a6d,#120a2a 60%,#0a0618);min-height:100vh;color:#fff}
+.wrap{max-width:520px;margin:0 auto;padding:26px 18px 60px}
+.badge{display:inline-block;background:rgba(251,191,36,.12);border:1px solid rgba(251,191,36,.45);color:#fde68a;padding:5px 14px;border-radius:999px;font-size:12px;letter-spacing:3px}
+h1{font-size:46px;line-height:1.2;margin:18px 0 10px}
+h1 .gold{color:#fbbf24;text-shadow:0 0 30px rgba(251,191,36,.5)}
+.sub{color:#c4b5fd;font-size:15px;line-height:1.8}
+.btn{display:block;width:100%;background:linear-gradient(90deg,#f59e0b,#f97316);color:#fff;border:0;border-radius:999px;padding:16px;font-size:18px;font-weight:700;cursor:pointer;margin-top:22px;box-shadow:0 10px 28px rgba(249,115,22,.45)}
+.btn:active{transform:scale(.98)}
+.feats{display:flex;gap:10px;margin-top:18px}
+.feat{flex:1;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:12px 6px;text-align:center;font-size:12px;color:#ddd6fe}
+.feat b{display:block;font-size:18px;color:#fff;margin-bottom:3px}
+.hidden{display:none}
+.chap{letter-spacing:4px;font-size:12px;color:#fbbf24;font-weight:700;text-align:center}
+.progress{height:6px;background:rgba(255,255,255,.15);border-radius:99px;overflow:hidden;margin:14px 0 22px}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,#fbbf24,#f97316);transition:width .35s}
+.scene{font-size:19px;line-height:1.85;color:#f5f3ff;min-height:120px;animation:fade .5s}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1}}
+.choices{display:flex;flex-direction:column;gap:12px;margin-top:22px}
+.choice{background:rgba(255,255,255,.07);border:1.5px solid rgba(255,255,255,.18);border-radius:16px;padding:17px 18px;font-size:16px;line-height:1.6;color:#fff;cursor:pointer;text-align:left;animation:fade .5s}
+.choice:active{border-color:#fbbf24;background:rgba(251,191,36,.14)}
+.stage{perspective:900px}
+.tcard{position:relative;border-radius:24px;padding:32px 22px 26px;overflow:hidden;transform-style:preserve-3d;transition:transform .25s;background:linear-gradient(150deg,#2d1b69,#4c1d95 55%,#7c3aed);box-shadow:0 24px 50px rgba(0,0,0,.5);text-align:center;touch-action:pan-y}
+.tcard .layer{position:absolute;inset:0;pointer-events:none}
+.tcard .stars{background-image:radial-gradient(2px 2px at 12% 22%,#fff9,transparent),radial-gradient(1.5px 1.5px at 82% 16%,#fff8,transparent),radial-gradient(2px 2px at 68% 78%,#fbbf2499,transparent),radial-gradient(1.5px 1.5px at 24% 84%,#fff7,transparent),radial-gradient(2px 2px at 92% 58%,#fff7,transparent)}
+.tcard .glow{background:radial-gradient(320px 210px at 50% 0%,rgba(251,191,36,.4),transparent 70%)}
+.tcard .shine{background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.22) 48%,transparent 62%)}
+.tcard .inner{position:relative}
+.tcard .small{letter-spacing:4px;font-size:11px;color:#ddd6fe;font-weight:700}
+.root{font-size:52px;font-weight:800;color:#fbbf24;text-shadow:0 0 34px rgba(251,191,36,.55);margin:10px 0 2px}
+.rootline{color:#e9d5ff;font-size:15px}
+.match{width:104px;height:104px;border-radius:50%;margin:16px auto;background:conic-gradient(#fbbf24 var(--p),rgba(255,255,255,.18) 0);display:flex;align-items:center;justify-content:center}
+.match div{width:84px;height:84px;background:#2d1b69;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.match b{font-size:25px;color:#fde68a}.match span{font-size:11px;color:#c4b5fd}
+.tags{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.tag{background:rgba(255,255,255,.14);color:#fde68a;border:1px solid rgba(255,255,255,.3);padding:5px 13px;border-radius:999px;font-size:13px;font-weight:600}
+.hint{font-size:11px;color:#c4b5fd;margin-top:14px}
+.card{background:#fff;color:#1f2937;border-radius:20px;padding:22px;margin-top:18px;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+h2{font-size:19px;color:#111827;margin:24px 0 12px;display:flex;align-items:center;gap:8px}
+h2:first-child{margin-top:0}
+h2:before{content:"";width:5px;height:20px;background:linear-gradient(#f59e0b,#f97316);border-radius:3px}
+p.body{font-size:15px;line-height:1.85;color:#374151}
+.bar-row{display:flex;align-items:center;gap:10px;margin:9px 0;font-size:14px}
+.bar-row .nm{width:76px;font-weight:600;color:#374151}
+.bar-row .tr{flex:1;height:12px;background:#f3f4f6;border-radius:99px;overflow:hidden}
+.bar-row .fl{height:100%;background:linear-gradient(90deg,#f59e0b,#f97316);border-radius:99px}
+.bar-row .sc{width:34px;text-align:right;font-weight:700;color:#b45309}
+.job{border:1.5px solid #fef3c7;border-radius:16px;padding:16px;margin:12px 0;background:#fffdf5}
+.job .t{display:flex;justify-content:space-between}
+.job .t b{font-size:17px;color:#111827}
+.stars{color:#f59e0b;letter-spacing:2px}
+.job p{font-size:14px;line-height:1.75;color:#4b5563;margin-top:7px}
+.job .lab{color:#b45309;font-weight:700}
+.plan{border-left:3px solid #fde68a;padding-left:16px;margin-left:6px}
+.plan div{margin:14px 0;position:relative}
+.plan div:before{content:"";position:absolute;left:-23px;top:5px;width:11px;height:11px;border-radius:50%;background:#f59e0b}
+.plan b{color:#92400e}.plan p{font-size:14px;line-height:1.75;color:#4b5563;margin-top:3px}
+.note{font-size:12px;color:#9ca3af;line-height:1.7;margin-top:20px;text-align:center}
+canvas{display:block;margin:6px auto}
+.duo{background:linear-gradient(90deg,#7c3aed,#db2777);box-shadow:0 10px 28px rgba(219,39,119,.4)}
+.again{background:#f5f3ff;color:#6d28d9;box-shadow:none;border:2px solid #ddd6fe}
+</style></head><body>
+<div class="wrap">
+<div id="home">
+  <span class="badge">灵 根 觉 醒 测 试</span>
+  <h1>你是什么<br><span class="gold">灵根？</span></h1>
+  <p class="sub">传说每个人体内都藏着一种灵根，决定了你天生适合走哪条路。走完这段抉择之旅，你的灵根自会显形——是天生领袖的火灵根，还是深藏不露的变异灵根？</p>
+  <div class="feats">
+    <div class="feat"><b>24 幕</b>人生抉择</div>
+    <div class="feat"><b>约 2 分钟</b>凭直觉选</div>
+    <div class="feat"><b>灵根卡</b>专属海报</div>
+  </div>
+  <button class="btn" onclick="start(1)">开始觉醒 →</button>
+  <p class="note" style="color:#a78bfa">没有对错，选你第一反应想做的那个</p>
+</div>
+<div id="quiz" class="hidden">
+  <div class="chap" id="chap"></div>
+  <div class="progress"><i id="pbar"></i></div>
+  <div class="scene" id="scene"></div>
+  <div class="choices" id="choices"></div>
+</div>
+<div id="report" class="hidden"></div>
+</div>
+<script>
+// 维度:0内省 1人际 2创造 3逻辑 4语言 5审美 6行动 7自然
+const DIMS=["内省觉察","人际理解","创新创造","逻辑分析","语言表达","审美设计","行动执行","自然感知"];
+const DIM_SHORT=["内省","人际","创造","逻辑","语言","审美","行动","自然"];
+const ROOTS=[
+["水灵根","静水深流","深海灯塔","你的灵根属水：表面平静，内里深邃。你比多数人更懂自己，也更耐得住长期的孤独修炼。适合你的路，往往不是最热闹的那条，而是最长久的那条。","静心镜"],
+["木灵根","生生不息","人间暖阳","你的灵根属木：天生亲近人，也滋养人。你走到哪里，哪里的人就愿意跟你交心。这份人缘不是技巧，是天赋，越用越旺。","青藤杖"],
+["变异灵根 · 雷","天马行空","造梦者","你是万中无一的变异雷灵根：不走寻常路，脑子里总有别人想不到的组合。你的上限不在任何既定赛道里，而在你亲手开辟的那条。","惊雷笔"],
+["土灵根","厚德载物","解构者","你的灵根属土：沉稳、缜密、靠谱。再乱的局到你手里都能拆出线头，你是那种越到关键时刻越让人放心的存在。","镇山印"],
+["金灵根","锋芒毕露","言灵师","你的灵根属金：言辞如刃，表达即力量。你说的话能改变人的想法，这是这个时代最稀缺的武器之一。","金声铃"],
+["变异灵根 · 冰","清冷绝尘","造美者","你是罕见的变异冰灵根：对美有近乎本能的判断，品味清冷而精准。别人觉得差不多，你一眼就知道差在哪。","凝霜扇"],
+["火灵根","势如烈火","破局者","你的灵根属火：天生行动派，想到就做，越是僵局越兴奋。你的能量不在想清楚，而在干起来之后越干越明。","烈阳剑"],
+["木灵根 · 灵植","天人合一","山林之子","你的灵根与草木相通：亲近自然，心性安定。在钢筋水泥里被低估的天赋，恰恰是这个时代最稀缺的治愈力。","百草囊"]];
+// 24幕抉择: [章节, 场景, [[选项,维度,权重],...]]
+const SCENES=[
+["第一幕 · 入世","你刚加入一个新团队，第一次开会，气氛有点僵。你的第一反应是？",[["先观察每个人的状态，摸清局势再开口",0,2],["主动破冰，找个话题让大家放松",1,2],["直接抛出一个新想法，把讨论带起来",2,2]]],
+["第一幕 · 入世","朋友半夜发来消息：「我可能要辞职了。」你会？",[["先问他发生了什么，陪他把情绪理清",1,2],["帮他列利弊、算经济账，给理性建议",3,2],["说走就走，明天陪他去散心",6,2]]],
+["第一幕 · 入世","周末完全空出来，你最想怎么过？",[["一个人待着，看书、发呆、整理思绪",0,2],["去山里或公园走走，亲近自然",7,2],["约朋友出来，热热闹闹过一天",1,2]]],
+["第二幕 · 试炼","项目做到一半，方向被全盘推翻。你会？",[["先冷静复盘：问题到底出在哪",3,2],["立刻动手，先做出新版雏形再说",6,2],["换个完全不同的思路，说不定因祸得福",2,2]]],
+["第二幕 · 试炼","你要向一群外行介绍自己的工作，你会？",[["讲一个故事，让他们先被打动",4,2],["用数据和图表，条理分明地讲清",3,2],["做一张好看的图，一眼看懂",5,2]]],
+["第二幕 · 试炼","装修自己的房间，你最在意什么？",[["配色和氛围，好看最重要",5,2],["有个能独处思考的角落",0,2],["多放绿植，空气和心情都好",7,2]]],
+["第三幕 · 抉择","两份工作摆在面前：一份稳定体面，一份充满未知但让你兴奋。你倾向？",[["选兴奋的，人生就该试一次",2,2],["先算清楚风险和收益再决定",3,2],["听从内心的声音，它很少骗我",0,2]]],
+["第三幕 · 抉择","团队里两个人闹矛盾，气氛很僵。你会？",[["分别聊聊，帮他们把话说开",1,2],["直接推进事情，用行动化解僵局",6,2],["写一段话发群里，把道理讲透",4,2]]],
+["第三幕 · 抉择","你刷到一个完全陌生的领域，特别有意思。你会？",[["立刻找资料，今晚就入门",6,2],["收藏起来，慢慢研究它的底层逻辑",3,2],["想象它和自己现在做的事结合会怎样",2,2]]],
+["第四幕 · 修行","学习新东西时，哪种方式对你最有效？",[["自己钻研，写笔记复盘",0,2],["和人讨论，在碰撞中理解",1,2],["直接上手做，边做边学",6,2]]],
+["第四幕 · 修行","你理想中的工作状态是？",[["深度专注，不被打扰地打磨一件事",0,2],["和一群对的人一起攻坚",1,2],["不断有新挑战、新玩法",2,2]]],
+["第四幕 · 修行","什么最能让你恢复能量？",[["大自然：山、水、树、风",7,2],["美好的事物：音乐、电影、好看的空间",5,2],["和朋友大笑一场",1,2]]],
+["第五幕 · 扬名","如果要做一个账号分享自己，你会发什么？",[["观点和故事，用文字打动人",4,2],["好看的画面和生活美学",5,2],["实干记录：我做了什么、结果如何",6,2]]],
+["第五幕 · 扬名","别人最常夸你什么？",[["想得深、看得透",0,2],["好相处、懂人心",1,2],["脑子活、点子多",2,2]]],
+["第五幕 · 扬名","面对一个复杂难题，你的第一步是？",[["拆解它，找到关键变量",3,2],["先试一个小方案，拿到反馈再说",6,2],["跳出框架，想想有没有别的解法",2,2]]],
+["第六幕 · 渡劫","你的人生低谷期，通常是怎么熬过来的？",[["靠自己想通，内心重建秩序",0,2],["靠朋友和家人的陪伴",1,2],["靠不停做事，忙起来就好了",6,2]]],
+["第六幕 · 渡劫","金钱、名气、自由、安稳，你最想要？",[["自由，按自己的方式活",2,2],["安稳，岁月静好",7,2],["名气，被更多人看见和认可",4,2]]],
+["第六幕 · 渡劫","你做决定时最信任什么？",[["数据和逻辑推演",3,2],["直觉和内心感受",0,2],["身边人的意见和反馈",1,2]]],
+["第七幕 · 问道","如果可以拥有一项超能力，你选？",[["读懂任何人的心",1,2],["瞬间学会任何技能",6,2],["预见未来三年的趋势",3,2]]],
+["第七幕 · 问道","你希望别人记住你什么？",[["他的作品真美",5,2],["他的话改变了我",4,2],["他做成了别人做不成的事",6,2]]],
+["第七幕 · 问道","退休后你最想过的生活是？",[["有个小院子，种花种菜",7,2],["写写东西，整理一生的思考",0,2],["到处走走，看遍山河",2,2]]],
+["终幕 · 觉醒","灵根石碑前，你伸出手。石碑亮起之前，你心里想的是？",[["希望它告诉我，我到底适合什么",0,2],["希望它别让我失望，我想证明自己",6,2],["不管是什么，我都要把它用到极致",2,2]]],
+["终幕 · 觉醒","光芒中浮现一行字，你希望它写的是？",[["天生我材必有用",4,2],["厚积薄发，大器晚成",3,2],["随心而行，自在逍遥",7,2]]],
+["终幕 · 觉醒","觉醒之后，你的第一件事是？",[["找同道中人，结伴同行",1,2],["立刻开始修炼，先干起来",6,2],["把这一刻记录下来，分享出去",5,2]]]];
+const JOBS=[
+["创业者 / 独立开发者",[2,2,3,2,1,1,3,0],"你的灵根既能想、又能做，还扛得住不确定性，这是自己做事最需要的底盘。","不甘心被安排的人","前期收入不稳定","选一个最小的想法，两周内做出 demo"],
+["心理咨询师 / 教练",[3,3,1,1,2,0,0,1],"你的觉察与共情能直接支撑这份工作的核心：听懂一个人，陪他看清自己。","重视内在价值感的人","需要长期积累口碑","完成一次系统入门学习，实操 30 天"],
+["产品经理",[1,2,3,3,2,1,2,0],"懂用户、能拆解、还能推动落地，产品岗位要的正是这种组合。","喜欢把想法变产品的人","跨部门沟通消耗大","拆解一个常用 App，写改进方案"],
+["内容创作者 / 博主",[2,1,3,0,3,2,2,0],"有观点、会讲故事、还懂画面感，天生适合做内容。","有分享欲的人","要熬过冷启动期","选细分主题，连更 30 条看数据"],
+["设计师 / 视觉创作者",[0,0,3,1,0,3,1,1],"审美判断力加创造力，是做出好设计的源头活水。","对美有执念的人","甲方审美可能冲突","临摹 10 个欣赏的作品并拆解"],
+["数据分析师 / 研究员",[2,0,1,3,1,0,0,2],"逻辑与观察让你能从杂乱信息里挖出真相。","耐得住寂寞的人","容易分析瘫痪","用公开数据做一次完整分析"],
+["团队管理者 / HR",[1,3,1,2,2,0,2,0],"懂人、能沟通、还能推进，团队在你手里更有凝聚力。","喜欢成就他人的人","人际摩擦消耗大","承担一次小团队组织工作并复盘"],
+["作家 / 编剧",[3,1,3,0,3,1,0,1],"内省、想象与语言叠加，是写作最理想的配置。","内心世界丰富的人","收入曲线陡峭","每天写 500 字，坚持 60 天"],
+["运营 / 增长操盘手",[0,2,2,3,2,1,3,0],"懂人性又懂数据，还能快速试错，增长岗位如鱼得水。","用结果证明自己的人","节奏快压力大","找小项目做一次完整增长实验"],
+["自然疗愈师 / 园艺师",[2,1,1,0,0,2,1,3],"与自然的连接加上感知力，让你能把治愈做成专业。","向往慢生活的人","市场较小需自拓客","系统学习一门技能并考证"]];
+let idx=0,scores=new Array(8).fill(0),player=1,P1=null,LAST=null;
+const $=id=>document.getElementById(id);
+function start(p){player=p;idx=0;scores=new Array(8).fill(0);$("home").classList.add("hidden");$("report").classList.add("hidden");$("quiz").classList.remove("hidden");render()}
+function render(){
+  const s=SCENES[idx];
+  $("chap").textContent=(player===2?"道侣合盘 · ":"")+s[0]+" · "+(idx+1)+"/"+SCENES.length;
+  $("pbar").style.width=(idx/SCENES.length*100)+"%";
+  $("scene").textContent=s[1];
+  $("choices").innerHTML=s[2].map((c,i)=>'<button class="choice" onclick="pick('+i+')">'+c[0]+'</button>').join("");
+}
+function pick(i){const c=SCENES[idx][2][i];scores[c[1]]+=c[2];
+  if(idx<SCENES.length-1){idx++;render()}else{player===1?report():duoReport()}}
+function norm(){const mx=Math.max(...scores,1);return scores.map(s=>Math.round(38+s/mx*60))}
+function rarity(sc){const m=sc.reduce((a,b)=>a+b)/8,sp=Math.max(...sc)-Math.min(...sc);return Math.min(99,Math.max(61,Math.round(58+(m-55)*.9+sp*.55)))}
+function report(){
+  $("quiz").classList.add("hidden");
+  const score=norm();
+  const order=score.map((s,i)=>[s,i]).sort((a,b)=>b[0]-a[0]);
+  const top3=order.slice(0,3).map(x=>x[1]);
+  const jobs=JOBS.map(j=>{let d=0,w=0;j[1].forEach((v,i)=>{d+=v*score[i];w+=v});return[j,Math.round(d/w)]}).sort((a,b)=>b[1]-a[1]).slice(0,4);
+  const best=jobs[0],root=ROOTS[top3[0]];
+  LAST={score,top3,best};P1={score,top3};
+  let h='<div class="stage"><div class="tcard" id="tcard"><div class="layer stars"></div><div class="layer glow"></div><div class="inner">'
+    +'<div class="small">灵 根 觉 醒</div>'
+    +'<div class="root">'+root[0]+'</div><div class="rootline">'+root[1]+' · 「'+root[2]+'」</div>'
+    +'<div class="match" style="--p:'+best[1]+'%"><div><b>'+best[1]+'%</b><span>职业契合</span></div></div>'
+    +'<p style="color:#ddd6fe;font-size:14px">最适合你的修炼路线：<b style="color:#fff">'+best[0][0].split(" /")[0]+'</b></p>'
+    +'<div class="tags" style="margin-top:12px">'+top3.map(i=>'<span class="tag">'+DIMS[i]+'</span>').join("")+'<span class="tag">本命法器 · '+root[4]+'</span></div>'
+    +'<div class="hint">这种灵根组合，超过了 '+rarity(score)+'% 的人 · 滑动手指卡片会动</div>'
+    +'</div><div class="layer shine"></div></div></div>'
+    +'<button class="btn" onclick="makePoster()">生成我的灵根海报 ↓</button>'
+    +'<button class="btn duo" onclick="start(2)">邀请道侣合盘 · 测你们的契合度</button>'
+    +'<div class="card"><h2>灵根解读</h2><p class="body">'+root[3]+'</p>'
+    +'<p class="body" style="margin-top:10px">你的副灵根是「'+DIMS[top3[1]]+'」，辅灵根是「'+DIMS[top3[2]]+'」。真正拉开差距的不是单项最高，而是这三者叠加出的、别人复制不了的组合。</p>'
+    +'<h2>八维天赋图谱</h2><canvas id="radar" width="340" height="300"></canvas>'
+    +order.map(([s,i])=>'<div class="bar-row"><span class="nm">'+DIMS[i]+'</span><div class="tr"><div class="fl" style="width:'+s+'%"></div></div><span class="sc">'+s+'</span></div>').join("")
+    +'<h2>修炼路线（职业方向）</h2>'
+    +jobs.map(([j,s],k)=>'<div class="job"><div class="t"><b>'+(k+1)+'. '+j[0]+'</b><span class="stars">'+"★★★★★".slice(0,Math.max(3,Math.round(s/20)))+'</span></div><p><span class="lab">为什么：</span>'+j[2]+'</p><p><span class="lab">适合：</span>'+j[3]+' · <span class="lab">风险：</span>'+j[4]+'</p><p><span class="lab">第一步：</span>'+j[5]+'</p></div>').join("")
+    +'<h2>修炼计划</h2><div class="plan">'
+    +'<div><b>第 1 个月 · 筑基</b><p>把「'+best[0][5]+'」排进日程，每日睡前复盘三件触动你的事。先不求结果，只求开始。</p></div>'
+    +'<div><b>1–3 个月 · 凝丹</b><p>选一个真实小场景，运用你的「'+DIMS[top3[0]]+'」完成一次可展示的成果，记录策略与失误。</p></div>'
+    +'<div><b>3–6 个月 · 化婴</b><p>把「'+DIMS[top3[0]]+' + '+DIMS[top3[1]]+'」组合成个人标签，开始对外输出，让同道中人找到你。</p></div></div>'
+    +'<p class="note">灵根解读基于你的抉择倾向生成，仅供探索方向参考——真正的路，还需结合兴趣、行业与个人资源。</p>'
+    +'<button class="btn again" onclick="location.reload()">重新觉醒</button></div>';
+  $("report").innerHTML=h;$("report").classList.remove("hidden");window.scrollTo(0,0);
+  initTilt();let pr=0;const anim=setInterval(()=>{pr+=.06;drawRadar(score.map(s=>s*Math.min(1,pr)),top3);if(pr>=1)clearInterval(anim)},30);
+}
+function duoReport(){
+  $("quiz").classList.add("hidden");
+  const s2=norm(),s1=P1.score;
+  const top2=s2.map((s,i)=>[s,i]).sort((a,b)=>b[0]-a[0]).slice(0,3).map(x=>x[1]);
+  let sim=0;s1.forEach((v,i)=>sim+=100-Math.abs(v-s2[i]));sim=Math.round(sim/8);
+  let comp=0;s1.forEach((v,i)=>comp+=Math.max(v,s2[i]));comp=Math.round(comp/8);
+  const fit=Math.min(99,Math.round(sim*.45+comp*.55));
+  const verdict=fit>=88?"天作之合":fit>=78?"珠联璧合":fit>=68?"互补共生":"磨合之缘";
+  const vtext=fit>=88?"你们的灵根彼此滋养，一个眼神就懂对方。无论是伴侣还是合伙人，都是难得的同道中人。"
+    :fit>=78?"你们强强联手，各自的长板正好补上对方的短板，组合起来的上限远高于单人。"
+    :fit>=68?"你们性格底色不同，但差异恰恰是互补的来源。学会欣赏不同，你们会走得很远。"
+    :"你们的灵根属性相克之处不少，但相克也能相生——关键是沟通方式，而不是谁对谁错。";
+  let h='<div class="stage"><div class="tcard"><div class="layer stars"></div><div class="layer glow"></div><div class="inner">'
+    +'<div class="small">道 侣 合 盘</div>'
+    +'<div class="root" style="font-size:42px">'+ROOTS[P1.top3[0]][0]+' × '+ROOTS[top2[0]][0]+'</div>'
+    +'<div class="rootline">「'+verdict+'」</div>'
+    +'<div class="match" style="--p:'+fit+'%"><div><b>'+fit+'%</b><span>契合度</span></div></div>'
+    +'<p style="color:#e9d5ff;font-size:14px;line-height:1.8">'+vtext+'</p>'
+    +'<div class="tags" style="margin-top:14px"><span class="tag">TA 的灵根 · '+ROOTS[top2[0]][2]+'</span><span class="tag">相似度 '+sim+'%</span><span class="tag">互补度 '+comp+'%</span></div>'
+    +'</div><div class="layer shine"></div></div></div>'
+    +'<button class="btn" onclick="location.reload()">我也测测我的灵根</button>'
+    +'<p class="note" style="color:#a78bfa">把链接发给 TA，看看你们是不是天作之合</p>';
+  $("report").innerHTML=h;$("report").classList.remove("hidden");window.scrollTo(0,0);
+}
+function makePoster(){
+  const{score,top3,best}=LAST,root=ROOTS[top3[0]];
+  const c=document.createElement("canvas");c.width=900;c.height=1200;const x=c.getContext("2d");
+  const g=x.createLinearGradient(0,0,900,1200);g.addColorStop(0,"#1e1245");g.addColorStop(.55,"#4c1d95");g.addColorStop(1,"#7c3aed");
+  x.fillStyle=g;x.fillRect(0,0,900,1200);
+  x.fillStyle="rgba(255,255,255,.75)";
+  [[90,140],[760,110],[640,300],[150,420],[820,520],[70,760],[700,900],[220,1020],[520,180],[380,90]].forEach(p=>{x.beginPath();x.arc(p[0],p[1],3,0,7);x.fill()});
+  x.textAlign="center";
+  x.fillStyle="#ddd6fe";x.font="600 26px sans-serif";x.fillText("灵 根 觉 醒",450,110);
+  x.fillStyle="#fbbf24";x.font="800 118px sans-serif";x.fillText(root[0],450,300);
+  x.fillStyle="#fde68a";x.font="700 38px sans-serif";x.fillText(root[1]+" · 「"+root[2]+"」",450,368);
+  x.beginPath();x.arc(450,545,95,0,7);x.strokeStyle="rgba(255,255,255,.25)";x.lineWidth=16;x.stroke();
+  x.beginPath();x.arc(450,545,95,-Math.PI/2,-Math.PI/2+Math.PI*2*best[1]/100);x.strokeStyle="#fbbf24";x.lineCap="round";x.stroke();
+  x.fillStyle="#fff";x.font="800 64px sans-serif";x.fillText(best[1]+"%",450,565);
+  x.fillStyle="#ddd6fe";x.font="400 24px sans-serif";x.fillText("职业契合度",450,602);
+  x.fillStyle="#fff";x.font="700 44px sans-serif";x.fillText("修炼路线："+best[0][0].split(" /")[0],450,732);
+  top3.forEach((d,i)=>{const bx=140+i*230;x.fillStyle="rgba(255,255,255,.14)";x.beginPath();x.roundRect(bx,790,200,120,24);x.fill();
+    x.fillStyle="#fde68a";x.font="700 30px sans-serif";x.fillText(DIMS[d],bx+100,845);
+    x.fillStyle="#fff";x.font="800 44px sans-serif";x.fillText(score[d]+" 分",bx+100,895)});
+  x.fillStyle="#fbbf24";x.font="700 34px sans-serif";x.fillText("这种灵根组合，超过了 "+rarity(score)+"% 的人",450,1000);
+  x.fillStyle="#c4b5fd";x.font="400 26px sans-serif";x.fillText("本命法器 · "+root[4]+"　|　你是什么灵根？",450,1100);
+  const a=document.createElement("a");a.download="我的灵根卡.png";a.href=c.toDataURL("image/png");a.click();
+}
+function initTilt(){
+  const card=document.getElementById("tcard");if(!card)return;
+  function move(cx,cy){const r=card.getBoundingClientRect();const px=(cx-r.left)/r.width-.5,py=(cy-r.top)/r.height-.5;
+    card.style.transform="rotateY("+(px*16)+"deg) rotateX("+(-py*14)+"deg)"}
+  function reset(){card.style.transform=""}
+  card.addEventListener("pointermove",e=>move(e.clientX,e.clientY));
+  card.addEventListener("pointerleave",reset);
+  card.addEventListener("touchmove",e=>move(e.touches[0].clientX,e.touches[0].clientY),{passive:true});
+  card.addEventListener("touchend",reset);
+  setTimeout(()=>{card.style.transform="rotateY(-7deg) rotateX(4deg)";setTimeout(()=>{card.style.transform="rotateY(6deg) rotateX(-3deg)";setTimeout(reset,380)},380)},350);
+}
+function drawRadar(score,top3){
+  const c=$("radar");if(!c)return;const x=c.getContext("2d"),cx=170,cy=150,R=105;
+  x.clearRect(0,0,340,300);
+  for(let ring=1;ring<=4;ring++){x.beginPath();for(let i=0;i<8;i++){const a=-Math.PI/2+i*Math.PI/4,r=R*ring/4;const px=cx+r*Math.cos(a),py=cy+r*Math.sin(a);i?x.lineTo(px,py):x.moveTo(px,py)}x.closePath();x.strokeStyle="#e5e7eb";x.stroke()}
+  x.beginPath();score.forEach((s,i)=>{const a=-Math.PI/2+i*Math.PI/4,r=R*s/100;const px=cx+r*Math.cos(a),py=cy+r*Math.sin(a);i?x.lineTo(px,py):x.moveTo(px,py)});
+  x.closePath();x.fillStyle="rgba(245,158,11,.25)";x.fill();x.strokeStyle="#d97706";x.lineWidth=2;x.stroke();
+  x.textAlign="center";
+  DIM_SHORT.forEach((n,i)=>{const a=-Math.PI/2+i*Math.PI/4;const px=cx+(R+24)*Math.cos(a),py=cy+(R+18)*Math.sin(a)+4;
+    x.fillStyle=top3.includes(i)?"#b45309":"#6b7280";x.font=top3.includes(i)?"bold 13px sans-serif":"13px sans-serif";x.fillText(n,px,py)});
+}
+</script></body></html>
