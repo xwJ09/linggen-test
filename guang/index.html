@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>灵魂之光 · 你是哪种光？</title>
+<meta name="description" content="24幕光影抉择，约2分钟测出你是哪种光：蓝调时刻、鎏金黄昏、深海微光……含专属色卡、穿搭色与专属拍照手册，还能双人合盘。">
+<meta property="og:title" content="灵魂之光 · 你是哪种光？">
+<meta property="og:description" content="24幕光影抉择，约2分钟测出你是哪种光，生成专属光影海报，还能双人合盘。">
+<meta property="og:type" content="website">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:radial-gradient(900px 600px at 50% -10%,#123a5f,#071426 60%,#040c1a);min-height:100vh;color:#fff}
+.wrap{max-width:520px;margin:0 auto;padding:26px 18px 60px}
+.badge{display:inline-block;background:rgba(125,211,252,.1);border:1px solid rgba(125,211,252,.45);color:#bae6fd;padding:5px 14px;border-radius:999px;font-size:12px;letter-spacing:3px}
+h1{font-size:46px;line-height:1.2;margin:18px 0 10px}
+h1 .glow{color:#7dd3fc;text-shadow:0 0 30px rgba(125,211,252,.55)}
+.sub{color:#a5c8e8;font-size:15px;line-height:1.8}
+.btn{display:block;width:100%;background:linear-gradient(90deg,#0ea5e9,#2dd4bf);color:#fff;border:0;border-radius:999px;padding:16px;font-size:18px;font-weight:700;cursor:pointer;margin-top:22px;box-shadow:0 10px 28px rgba(14,165,233,.4)}
+.btn:active{transform:scale(.98)}
+.feats{display:flex;gap:10px;margin-top:18px}
+.feat{flex:1;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:12px 6px;text-align:center;font-size:12px;color:#bfdbfe}
+.feat b{display:block;font-size:18px;color:#fff;margin-bottom:3px}
+.hidden{display:none}
+.chap{letter-spacing:4px;font-size:12px;color:#7dd3fc;font-weight:700;text-align:center}
+.backbtn{background:none;border:0;color:#7ea8cc;font-size:14px;cursor:pointer;padding:4px 0}
+.progress{height:6px;background:rgba(255,255,255,.14);border-radius:99px;overflow:hidden;margin:14px 0 22px}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,#38bdf8,#2dd4bf);transition:width .35s}
+.scene{font-size:19px;line-height:1.85;color:#eaf4ff;min-height:120px;animation:fade .5s}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1}}
+.choices{display:flex;flex-direction:column;gap:12px;margin-top:22px}
+.choice{background:rgba(255,255,255,.06);border:1.5px solid rgba(255,255,255,.18);border-radius:16px;padding:17px 18px;font-size:16px;line-height:1.6;color:#fff;cursor:pointer;text-align:left;animation:fade .5s}
+.choice:active{border-color:#7dd3fc;background:rgba(125,211,252,.14)}
+.stage{perspective:900px}
+.tcard{position:relative;border-radius:24px;padding:32px 22px 26px;overflow:hidden;transform-style:preserve-3d;transition:transform .25s;background:linear-gradient(150deg,#0b2a4a,#155e8a 55%,#2dd4bf);box-shadow:0 24px 50px rgba(0,0,0,.5);text-align:center;touch-action:pan-y}
+.tcard .layer{position:absolute;inset:0;pointer-events:none}
+.tcard .stars{background-image:radial-gradient(2px 2px at 12% 22%,#fff9,transparent),radial-gradient(1.5px 1.5px at 82% 16%,#fff8,transparent),radial-gradient(2px 2px at 68% 78%,#bae6fd99,transparent),radial-gradient(1.5px 1.5px at 24% 84%,#fff7,transparent),radial-gradient(2px 2px at 92% 58%,#fff7,transparent)}
+.tcard .glow{background:radial-gradient(320px 210px at 50% 0%,rgba(186,230,253,.45),transparent 70%)}
+.tcard .shine{background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.22) 48%,transparent 62%)}
+.tcard .inner{position:relative}
+.tcard .small{letter-spacing:4px;font-size:11px;color:#bfdbfe;font-weight:700}
+.root{font-size:52px;font-weight:800;color:#fff;text-shadow:0 0 34px rgba(186,230,253,.6);margin:10px 0 2px}
+.rootline{color:#dbeafe;font-size:15px}
+.match{width:104px;height:104px;border-radius:50%;margin:16px auto;background:conic-gradient(var(--mc,#7dd3fc) var(--p),rgba(255,255,255,.18) 0);display:flex;align-items:center;justify-content:center}
+.match div{width:84px;height:84px;background:rgba(4,20,40,.82);border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.match b{font-size:25px;color:#e0f2fe}.match span{font-size:11px;color:#93c5fd}
+.swatches{display:flex;gap:8px;justify-content:center;margin-top:14px}
+.sw{width:44px;height:44px;border-radius:12px;border:1.5px solid rgba(255,255,255,.45)}
+.tags{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.tag{background:rgba(255,255,255,.14);color:#e0f2fe;border:1px solid rgba(255,255,255,.3);padding:5px 13px;border-radius:999px;font-size:13px;font-weight:600}
+.hint{font-size:11px;color:#bfdbfe;margin-top:14px}
+.card{background:#fff;color:#1f2937;border-radius:20px;padding:22px;margin-top:18px;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+h2{font-size:19px;color:#111827;margin:24px 0 12px;display:flex;align-items:center;gap:8px}
+h2:first-child{margin-top:0}
+h2:before{content:"";width:5px;height:20px;background:linear-gradient(#0ea5e9,#2dd4bf);border-radius:3px}
+p.body{font-size:15px;line-height:1.85;color:#374151}
+.palette{display:flex;gap:10px;margin:6px 0 4px}
+.pal{flex:1;text-align:center;font-size:11px;color:#6b7280}
+.pal i{display:block;height:56px;border-radius:12px;margin-bottom:5px;border:1px solid rgba(0,0,0,.08)}
+.tip{border:1.5px solid #e0f2fe;border-radius:16px;padding:16px;margin:12px 0;background:#f6fbff}
+.tip p{font-size:14px;line-height:1.75;color:#4b5563}
+.tip .lab{color:#0284c7;font-weight:700}
+.bar-row{display:flex;align-items:center;gap:10px;margin:9px 0;font-size:14px}
+.bar-row .nm{width:52px;font-weight:600;color:#374151}
+.bar-row .tr{flex:1;height:12px;background:#eef4fa;border-radius:99px;overflow:hidden}
+.bar-row .fl{height:100%;background:linear-gradient(90deg,#0ea5e9,#2dd4bf);border-radius:99px}
+.bar-row .sc{width:34px;text-align:right;font-weight:700;color:#0284c7}
+.manual{border:1.5px solid #bae6fd;border-radius:16px;padding:6px 16px;margin:12px 0;background:linear-gradient(180deg,#f0f9ff,#fff)}
+.mrow{display:flex;gap:12px;padding:11px 0;border-bottom:1px dashed #dbeafe}
+.mrow:last-child{border-bottom:0}
+.mrow b{flex:0 0 64px;color:#0369a1;font-size:13px;padding-top:2px}
+.mrow span{font-size:14px;line-height:1.75;color:#374151}
+.note{font-size:12px;color:#9ca3af;line-height:1.7;margin-top:20px;text-align:center}
+canvas{display:block;margin:6px auto}
+.duo{background:linear-gradient(90deg,#0369a1,#7c3aed);box-shadow:0 10px 28px rgba(124,58,237,.4)}
+.again{background:#eff8ff;color:#0369a1;box-shadow:none;border:2px solid #bae6fd}
+</style></head><body>
+<div class="wrap">
+<div id="home">
+  <span class="badge">灵 魂 之 光 测 试</span>
+  <h1>你是哪种<br><span class="glow">光？</span></h1>
+  <p class="sub">有人是日落后的蓝调时刻，清冷又温柔；有人是烧红云层的鎏金黄昏，热烈夺目；有人是深海里的一线微光，越深处越亮。走完这 24 幕光影抉择，你的灵魂之光自会显形。</p>
+  <div class="feats">
+    <div class="feat"><b>24 幕</b>光影抉择</div>
+    <div class="feat"><b>约 2 分钟</b>凭直觉选</div>
+    <div class="feat"><b>拍照手册</b>照着拍出片</div>
+  </div>
+  <button class="btn" onclick="start(1)">开始追光 →</button>
+  <p class="note" style="color:#7ea8cc">没有对错，选第一眼让你心动的那束光</p>
+</div>
+<div id="quiz" class="hidden">
+  <button class="backbtn" id="backbtn" onclick="back()">← 上一幕</button>
+  <div class="chap" id="chap"></div>
+  <div class="progress"><i id="pbar"></i></div>
+  <div class="scene" id="scene"></div>
+  <div class="choices" id="choices"></div>
+</div>
+<div id="report" class="hidden"></div>
+</div>
+<script>
+// 维度:0清冷 1温暖 2辽阔 3静谧 4热烈 5朦胧 6明亮 7深邃
+const DIMS=["清冷","温暖","辽阔","静谧","热烈","朦胧","明亮","深邃"];
+// 光型: [名称, 别称, 称号, 解读, 色卡[4], 穿搭色, 拍照光线, 稀有度%, 渐变[起,中,止], 主色]
+const LIGHTS=[
+["蓝调时刻","日落后的二十分钟","清冷守夜人","你的光是太阳落山后、天还没黑透的那二十分钟：清冷、克制，却藏着一天里最温柔的底色。你不爱喧哗，越是安静下来，头脑越清醒；别人觉得你疏离，其实你只是把热留给了对的人。","#1e3a5f|#35507a|#7d9bbd|#e8b4a0","藏青、雾蓝、银灰是你的主场，偶尔点缀一点暖橘，整个人立刻有了故事感。","日落后 20 分钟的蓝调天光最衬你：面朝余晖方向站，皮肤会透出冷白的光泽，随手一拍就是电影截图。",9,"#0b2242|#1e3a5f|#7d9bbd","#7d9bbd"],
+["篝火暖光","人间烟火气","暖光守护者","你的光是冬夜里的一堆篝火：不刺眼，却让靠近的人都暖和起来。你天生会照顾人，朋友低谷时第一个想到的就是你。这份暖不是讨好，是你心里真的有火，越分享越旺。","#7c2d12|#c2571b|#f59e0b|#fde68a","焦糖、奶油白、砖红最显你的气色，毛衣和围巾这类有温度感的单品是你的本命。","室内暖光和黄昏逆光最适合你：让光从侧后方打过来，发丝边缘会有一圈金边，氛围感直接拉满。",14,"#4a1a08|#9a3d12|#f59e0b","#fbbf24"],
+["雪原极光","天地辽阔处","追光的旅人","你的光是雪原上空舞动的极光：辽阔、自由，不属于任何一间屋子。你受不了被框住，心里一直有个远方。别人追逐安稳，你追逐的是地平线——而你的光，恰恰在路上最亮。","#0b2e3d|#14635d|#3ddc97|#c084fc","深绿、墨黑打底，用一抹亮色点睛，像极光划破夜空，低调里藏着野心。","星空、雪地、海边大场景最出片：人站小一点，让天地做背景，你的辽阔感就出来了。",7,"#06202e|#0e4a4a|#3ddc97","#3ddc97"],
+["雨后天青","水洗过的天空","静谧治愈者","你的光是雨刚停时那片天青：干净、安静，带着草木的清香。你情绪稳定得像一面湖，和你待在一起，人会不自觉地慢下来。你不争不抢，但你的存在本身就是一种治愈。","#2f5d62|#6aa8a0|#bfe3dd|#f4f1de","天青、米白、浅灰绿最衬你，棉麻质地比亮面材质更能显出你的清透感。","阴天和雨后的漫射光是你的主场：光线柔和均匀，皮肤通透，素颜也扛得住镜头。",13,"#1d3f42|#2f5d62|#6aa8a0","#6aa8a0"],
+["鎏金黄昏","云被烧成金色","热烈发光体","你的光是把整片云烧成金红色的黄昏：热烈、夺目，从不隐藏自己的存在感。你爱得投入、活得用力，人生信条是宁可燃烧也不要熄灭。你在的地方，气氛永远不会冷。","#7c2d4e|#c2410c|#f97316|#fbbf24","酒红、橘金、暖棕能接住你的能量，别人穿显夸张的颜色，你穿是刚刚好。","黄金时刻的逆光为你而生：太阳压到地平线时背对它站，整个人会被镀上一层金边。",16,"#4a1230|#9a3412|#f97316","#fb923c"],
+["雾气森林","林深时见雾","朦胧诗人","你的光是清晨林间漫起的雾：朦胧、诗意，让人看不真切却忍不住靠近。你靠直觉行走世界，想象力比逻辑先到一步。你的魅力不在说清，而在留白——越品越有味道。","#22392e|#3f5d4c|#8fae94|#e5e0d0","墨绿、燕麦、雾灰最有你的气质，叠穿和垂坠感面料能放大你的朦胧美。","清晨雾气、林间光斑、窗边的柔光最适合你：让光透过介质洒下来，画面立刻有了呼吸感。",11,"#16261e|#2e4a3a|#8fae94","#8fae94"],
+["清冽晨光","第一缕天光","清晨发光体","你的光是清晨第一缕天光：干净、明亮，带着风的清冽。你做事利落、心思透明，像一阵吹散雾气的风。你的能量感很强，低迷的人和你待一会儿，就会被带得振作起来。","#7fb3d9|#bfe3f5|#fef9c3|#ffffff","白、浅蓝、鹅黄是你的本命色，干净利落的剪裁比繁复装饰更显你的少年气。","清晨的侧光最衬你：太阳刚升起时光线斜斜打过来，轮廓清晰、眼神透亮，元气感溢出屏幕。",15,"#2a5a86|#5b9bd5|#bfe3f5","#7dd3fc"],
+["深海微光","深处自有光","深邃探寻者","你的光是深海里透上来的一线微光：表面平静，深处却藏着一整个世界。你想得比说得多，看得比表现得远。越是没人懂你的时候，你越能沉下去，找到属于自己的答案。","#062a3a|#0b4f5c|#1b9aaa|#a8dadc","深海蓝、黑、墨绿打底，配一点珍珠白或银饰点缀，像深海里闪烁的微光。","夜色、蓝调时刻、水边的倒影最适合你：暗背景加一束侧光，你的深邃感会被放大到极致。",8,"#041e2a|#0b4f5c|#1b9aaa","#2dd4bf"]];
+
+// 拍照手册: 与 LIGHTS 同序 [最佳时段, 站位与光线, 构图动作, 手机设置, 最容易翻车的一点]
+const PHOTO=[
+["日落后 10–25 分钟，天是深蓝、还没黑透的那一小段。提前到场，蓝调不等人。","让脸朝向余晖或侧 45°，环境越冷蓝，越要给脸留一束暖光——路灯、店招、手机暖光都行，这叫冷环境、暖人脸。","人物占画面三分之一，站在画面下三分之一处；回眸、撩发、望向远方都比直视镜头更像电影截图。","点按脸部测光后曝光拉低约 0.7 档，锁定白平衡别让手机自动把蓝调修没；后期只压高光，不加饱和。","脸被环境染成蓝灰色。只要脸发蓝，就往暖光源挪一步，宁可背景暗一点。"],
+["黄昏或入夜后，找有暖光源的地方：篝火、路灯、橱窗、家里台灯。","光源放在脸的侧前方 45°，不要正对头顶。侧光能打出鼻梁和下颌的立体感，发丝边缘还会有一圈金边。","半身近景最出片，手里捧杯子、围巾裹到下巴，动作慢一点，连拍里挑最松弛的那张。","曝光略加 0.3 档保住暖意，白平衡往暖偏；后期加一点褪色和颗粒，立刻有胶片感。","顶光打得眼窝发黑。抬头找光源在正上方就换个位置站。"],
+["雪地蓝调、星空或海边大风天，越辽阔越好；夜里拍极光用手机夜景模式。","人不要抢光，让天地做主角。你只需要一个清晰的剪影或一小束侧光勾出轮廓。","人物只占画面十分之一到五分之一，放在下三分之一，前景留脚印、礁石或草浪做引导线。","固定手机别抖，夜景模式自动长曝光；白天曝光拉低 0.5 档，天空层次更分明。","开闪光灯把前景打得惨白。关掉闪光，宁可人暗一点，辽阔感才是主角。"],
+["雨停后 30 分钟内，或阴天的上午。云层是最好的柔光箱。","面朝开阔天空站，光会均匀地铺在脸上；身后选深绿的树或灰墙，脸立刻被衬亮。","留白多一点，人物偏一侧，视线看向画面外。撑透明伞、抱一束花都是现成的道具。","曝光加 0.3 档提亮肤色，后期降饱和、往青绿偏一点，保持水洗过的干净感。","正午硬光下硬拍。等云来，或者挪到树荫边缘，脸一半明一半暗最难看。"],
+["日落前 20 分钟到日落后 5 分钟，太阳贴着地平线时最金。","背对太阳拍轮廓和发丝光，或侧逆光让半张脸被镀金。想看清脸，就点按脸部测光。","低机位仰拍，人物和晚霞各占一半；甩头发、张开手臂、转圈，动态比摆拍更热烈。","曝光拉低 1 档保住晚霞颜色，宁可人成剪影也别让天空过曝成白。","脸全黑还硬撑。转 45° 让一侧脸吃到光，故事感和清晰度都有了。"],
+["清晨有雾时，或林间、窗边有光斑的时候。雾越薄越好，太浓只剩灰。","让光从侧后方透过树叶或窗纱洒下来，脸留在柔光里，背景的光斑负责诗意。","用前景虚化做画框：叶子、栏杆、玻璃上的水汽。人物看向雾深处，不看镜头。","降低对比度、往青绿偏，后期加一点柔光；曝光别太亮，朦胧感靠的是暗部有层次。","雾太浓脸发灰。等雾散一点再拍，或往光斑处挪，让一束光落在脸上。"],
+["日出后 30 分钟内，太阳刚升起、光线斜斜的时候。","侧光 45° 打过来，轮廓最干净；别正对太阳眯眼，侧脸或闭眼迎光都更自然。","背景越干净越好：白墙、海面、天空。人物居中也没关系，明亮型就该坦坦荡荡。","曝光正常或略加，后期提亮阴影、保持白色干净；别加厚滤镜，清冽感一加就没。","滤镜加太重，晨光变成假白。记住：你的光靠的是干净，不是白。"],
+["蓝调入夜后、水边或只有一束光的暗处。越暗，你的光越显形。","只留一个侧光源：路灯、手机屏、窗光。暗背景加一束侧光，深邃感直接拉满。","人物靠近水面或玻璃，拍倒影和虚实两层；眼神看向光源反方向，留一点没说完的故事。","曝光拉低 1 档，锁定对焦在眼睛上；后期压暗四周，只让脸和光亮着。","开闪光或站在杂乱霓虹前。光越杂，你的深邃越被稀释，先找一面干净的暗墙。"]];
+// 24幕抉择: [章节, 场景, [[选项,维度,权重],...]]
+const SCENES=[
+["第一章 · 天光","一天里，你最舍不得错过的时刻是？",[["日落后天还没黑透的那二十分钟",0,2],["太阳刚跃出地平线的清晨",6,2],["夕阳把云烧成金红色的傍晚",4,2]]],
+["第一章 · 天光","推开窗，你希望看见什么？",[["薄雾正漫过山林",5,2],["海面一望无际，风很大",2,2],["雨刚停，天青得像水洗过",3,2]]],
+["第一章 · 天光","一个人独处时，你会打开哪种光？",[["一盏暖黄的台灯，窝在沙发里",1,2],["什么都不开，借窗外的月光发呆",7,2],["落地窗全开，让天光涌进来",6,2]]],
+["第一章 · 天光","你的手机相册里，存得最多的是？",[["黄昏和晚霞，每次都忍不住拍",4,2],["海和天空，辽阔的那种",2,2],["夜色与灯火，有故事感的",7,2]]],
+["第二章 · 山海","去海边，你选什么时候散步？",[["清晨人最少，空气最干净",6,2],["黄昏，看太阳一点点沉进海里",4,2],["夜里听潮，看月亮在水面碎开",7,2]]],
+["第二章 · 山海","山里起雾了，你会？",[["往雾深处走，越朦胧越美",5,2],["找个亭子坐下，听雨打叶子",3,2],["爬到高处，等雾散开看全景",2,2]]],
+["第二章 · 山海","冬天去北方，你最想看什么？",[["雪原上空舞动的极光",2,2],["冰湖下透出的幽蓝微光",0,2],["小木屋里烧着的壁炉",1,2]]],
+["第二章 · 山海","下雨天，你的状态通常是？",[["窗边发呆，听雨声就很治愈",3,2],["撑伞出门，踩水也开心",6,2],["雨夜的城市霓虹，最有故事",7,2]]],
+["第三章 · 人间","朋友聚会，你喜欢哪种氛围？",[["围着火锅或篝火，热热闹闹",1,2],["天台看晚霞，慢慢聊天",4,2],["安静的小酒馆，灯光昏黄",5,2]]],
+["第三章 · 人间","你理想的家，窗外应该是？",[["一整片海或草原，没有遮挡",2,2],["雾气缭绕的山林",5,2],["雨后清新的街道和树",3,2]]],
+["第三章 · 人间","难过的时候，你最想去哪里？",[["去看海，让风把情绪吹散",2,2],["回到有暖光和热汤的地方",1,2],["一个人走夜路，越走越清醒",0,2]]],
+["第三章 · 人间","拍照时，你最爱哪种光？",[["清晨干净利落的侧光",6,2],["黄昏金色的逆光",4,2],["阴天柔和的漫射光",3,2]]],
+["第四章 · 心绪","你的性格更像什么？",[["深海，表面平静，底下有光",7,2],["晨光，干净利落有朝气",6,2],["篝火，靠近你的人都暖和",1,2]]],
+["第四章 · 心绪","做重要决定时，你靠什么？",[["冷静分析，像蓝调时刻一样清醒",0,2],["直觉，雾里也能摸到方向",5,2],["热情，先燃起来再说",4,2]]],
+["第四章 · 心绪","你向往的生活节奏是？",[["辽阔自由，风往哪吹往哪走",2,2],["安稳温暖，三餐四季",1,2],["安静专注，守着自己的小世界",3,2]]],
+["第四章 · 心绪","深夜睡不着，你通常会？",[["看星星和月亮，想很多事",7,2],["听雨声或白噪音，慢慢静下来",3,2],["干脆起来看日出，反正天快亮了",6,2]]],
+["第五章 · 远方","选一趟旅行，你最想去？",[["冰岛，追一场极光",2,2],["雾气缭绕的山城，慢慢逛",5,2],["海岛，看绝美日落",4,2]]],
+["第五章 · 远方","你最想拥有的超能力是？",[["让时间停在最美的那一刻",0,2],["照亮别人低谷期的路",1,2],["看穿一切表象，直抵深处",7,2]]],
+["第五章 · 远方","你的能量主要来自哪里？",[["阳光和运动，越动越有劲",6,2],["独处和自然，静能生慧",3,2],["热闹和人群，越嗨越来电",4,2]]],
+["第五章 · 远方","如果人生是一部电影，你希望色调是？",[["冷蓝调，克制又高级",0,2],["暖黄调，烟火人间",1,2],["青绿调，朦胧又诗意",5,2]]],
+["第六章 · 归途","忙完一整天，你的治愈时刻是？",[["阳台上看晚霞发呆",4,2],["洗个热水澡，把灯光调暖",1,2],["夜跑或散步，吹吹晚风",0,2]]],
+["第六章 · 归途","你希望别人想起你时，想到什么？",[["一阵清冽的风",6,2],["一片辽阔的海",2,2],["一轮安静的月亮",7,2]]],
+["第六章 · 归途","哪句话最戳中你？",[["心静下来，世界就亮了",3,2],["雾里看花，花更美",5,2],["清冷的人，心里最热",0,2]]],
+["第六章 · 归途","最后，闭上眼睛，你看见的光是？",[["天边最后一抹蓝",0,2],["林间漏下的光斑",5,2],["海底透上来的一线光",7,2]]]];
+let idx=0,scores=new Array(8).fill(0),player=1,P1=null,LAST=null,history=[];
+const $=id=>document.getElementById(id);
+function start(p){player=p;idx=0;scores=new Array(8).fill(0);history=[];$("home").classList.add("hidden");$("report").classList.add("hidden");$("quiz").classList.remove("hidden");render()}
+function render(){
+  const s=SCENES[idx];
+  $("chap").textContent=(player===2?"双人合盘 · ":"")+s[0]+" · "+(idx+1)+"/"+SCENES.length;
+  $("pbar").style.width=(idx/SCENES.length*100)+"%";
+  $("backbtn").style.visibility=idx===0?"hidden":"visible";
+  $("scene").textContent=s[1];
+  $("choices").innerHTML=s[2].map((c,i)=>'<button class="choice" onclick="pick('+i+')">'+c[0]+'</button>').join("");
+}
+function pick(i){const c=SCENES[idx][2][i];history.push(c);scores[c[1]]+=c[2];
+  if(idx<SCENES.length-1){idx++;render()}else{player===1?report():duoReport()}}
+function back(){if(idx===0||!history.length)return;const c=history.pop();scores[c[1]]-=c[2];idx--;render()}
+function norm(){const mx=Math.max(...scores,1);return scores.map(s=>Math.round(38+s/mx*60))}
+function rarity(score){const m=score.reduce((a,b)=>a+b)/8,sp=Math.max(...score)-Math.min(...score);return Math.min(99,Math.max(61,Math.round(58+(m-55)*.9+sp*.55)))}
+function report(){
+  $("quiz").classList.add("hidden");
+  const score=norm();
+  const order=score.map((s,i)=>[s,i]).sort((a,b)=>b[0]-a[0]);
+  const top3=order.slice(0,3).map(x=>x[1]);
+  const light=LIGHTS[top3[0]],grad=light[8].split("|"),colors=light[4].split("|");
+  LAST={score,top3};P1={score,top3};
+  let h='<div class="stage"><div class="tcard" id="tcard" style="background:linear-gradient(150deg,'+grad[0]+','+grad[1]+' 55%,'+grad[2]+')"><div class="layer stars"></div><div class="layer glow"></div><div class="inner">'
+    +'<div class="small">灵 魂 之 光</div>'
+    +'<div class="root">'+light[0]+'</div><div class="rootline">'+light[1]+' · 「'+light[2]+'」</div>'
+    +'<div class="match" style="--p:'+score[top3[0]]+'%;--mc:'+light[9]+'"><div><b>'+score[top3[0]]+'%</b><span>光感契合</span></div></div>'
+    +'<p style="color:#dbeafe;font-size:14px">这种光，约占人群的 <b style="color:#fff">'+light[7]+'%</b></p>'
+    +'<div class="swatches">'+colors.map(c=>'<span class="sw" style="background:'+c+'"></span>').join("")+'</div>'
+    +'<div class="tags" style="margin-top:14px">'+top3.map(i=>'<span class="tag">'+DIMS[i]+' '+score[i]+'</span>').join("")+'</div>'
+    +'<div class="hint">你的光感组合，超过了 '+rarity(score)+'% 的人 · 滑动手指卡片会动</div>'
+    +'</div><div class="layer shine"></div></div></div>'
+    +'<button class="btn" onclick="makePoster()">生成我的光影海报 ↓</button>'
+    +'<button class="btn duo" onclick="start(2)">邀请 TA 合盘 · 两种光相遇会怎样</button>'
+    +'<div class="card"><h2>光的解读</h2><p class="body">'+light[3]+'</p>'
+    +'<p class="body" style="margin-top:10px">你的光里还掺着一抹「'+DIMS[top3[1]]+'」，和一丝「'+DIMS[top3[2]]+'」。正是这几束光叠在一起，才有了别人复制不了的、只属于你的色温。</p>'
+    +'<h2>你的专属色卡</h2><div class="palette">'+colors.map(c=>'<div class="pal"><i style="background:'+c+'"></i>'+c+'</div>').join("")+'</div>'
+    +'<div class="tip"><p><span class="lab">适合你的穿搭色：</span>'+light[5]+'</p></div>'
+    +'<div class="tip"><p><span class="lab">最衬你的拍照光线：</span>'+light[6]+'</p></div>'
+    +'<h2>你的拍照手册 · 照着拍</h2><div class="manual">'
+    +["最佳时段","站位光线","构图动作","手机设置","避坑"].map((k,i)=>'<div class="mrow"><b>'+k+'</b><span>'+PHOTO[top3[0]][i]+'</span></div>').join("")
+    +'</div><p class="body">这套拍法和我们账号的蓝调视频同源：环境负责氛围，暖光负责把人托出来。下次出门，按你这束光的时间去拍，拍完和海报拼在一起发，就是一条现成的笔记。</p>'
+    +'<h2>八维光感图谱</h2><canvas id="radar" width="340" height="300"></canvas>'
+    +order.map(([s,i])=>'<div class="bar-row"><span class="nm">'+DIMS[i]+'</span><div class="tr"><div class="fl" style="width:'+s+'%"></div></div><span class="sc">'+s+'</span></div>').join("")
+    +'<p class="note">光的解读基于你的抉择倾向生成，仅供娱乐与自我探索参考——你是什么光，最终由你自己定义。</p>'
+    +'<button class="btn again" onclick="location.reload()">重新追光</button></div>';
+  $("report").innerHTML=h;$("report").classList.remove("hidden");window.scrollTo(0,0);
+  initTilt();let pr=0;const anim=setInterval(()=>{pr+=.06;drawRadar(score.map(s=>s*Math.min(1,pr)),top3);if(pr>=1)clearInterval(anim)},30);
+}
+function duoReport(){
+  $("quiz").classList.add("hidden");
+  const s2=norm(),s1=P1.score;
+  const top2=s2.map((s,i)=>[s,i]).sort((a,b)=>b[0]-a[0]).slice(0,3).map(x=>x[1]);
+  let sim=0;s1.forEach((v,i)=>sim+=100-Math.abs(v-s2[i]));sim=Math.round(sim/8);
+  let comp=0;s1.forEach((v,i)=>comp+=Math.max(v,s2[i]));comp=Math.round(comp/8);
+  const fit=Math.min(99,Math.round(sim*.45+comp*.55));
+  const verdict=fit>=88?"天光相逢":fit>=78?"交相辉映":fit>=68?"一明一暗":"各自闪耀";
+  const vtext=fit>=88?"你们的光彼此滋养，在一起时整个世界都亮了几分。无论是伴侣还是朋友，都是难得的同频之人。"
+    :fit>=78?"你们的光强强联手，你的亮处正好补上 TA 的暗处，合在一起的画面比单独任何一束都美。"
+    :fit>=68?"你们一明一暗、色温不同，但差异恰恰是层次感的来源。学会欣赏不同的光，你们会走得很远。"
+    :"你们的光各有方向，强行融合反而刺眼。保持各自的闪耀，偶尔交汇，就是最好的距离。";
+  const l1=LIGHTS[P1.top3[0]],l2=LIGHTS[top2[0]],g1=l1[8].split("|"),g2=l2[8].split("|");
+  let h='<div class="stage"><div class="tcard" style="background:linear-gradient(120deg,'+g1[1]+','+g2[1]+')"><div class="layer stars"></div><div class="layer glow"></div><div class="inner">'
+    +'<div class="small">双 人 合 盘</div>'
+    +'<div class="root" style="font-size:40px">'+l1[0]+' × '+l2[0]+'</div>'
+    +'<div class="rootline">「'+verdict+'」</div>'
+    +'<div class="match" style="--p:'+fit+'%"><div><b>'+fit+'%</b><span>契合度</span></div></div>'
+    +'<p style="color:#e0f2fe;font-size:14px;line-height:1.8">'+vtext+'</p>'
+    +'<div class="tags" style="margin-top:14px"><span class="tag">TA 是「'+l2[2]+'」</span><span class="tag">相似度 '+sim+'%</span><span class="tag">互补度 '+comp+'%</span></div>'
+    +'</div><div class="layer shine"></div></div></div>'
+    +'<button class="btn" onclick="location.reload()">我也测测我是什么光</button>'
+    +'<p class="note" style="color:#7ea8cc">截图发给 TA 炫耀一下——想测的朋友，把测试链接发过去就行</p>';
+  $("report").innerHTML=h;$("report").classList.remove("hidden");window.scrollTo(0,0);
+}
+function makePoster(){
+  const{score,top3}=LAST,light=LIGHTS[top3[0]],grad=light[8].split("|"),colors=light[4].split("|");
+  const c=document.createElement("canvas");c.width=900;c.height=1200;const x=c.getContext("2d");
+  const g=x.createLinearGradient(0,0,900,1200);g.addColorStop(0,grad[0]);g.addColorStop(.55,grad[1]);g.addColorStop(1,grad[2]);
+  x.fillStyle=g;x.fillRect(0,0,900,1200);
+  x.fillStyle="rgba(255,255,255,.75)";
+  [[90,140],[760,110],[640,300],[150,420],[820,520],[70,760],[700,900],[220,1020],[520,180],[380,90]].forEach(p=>{x.beginPath();x.arc(p[0],p[1],3,0,7);x.fill()});
+  x.textAlign="center";
+  x.fillStyle="#dbeafe";x.font="600 26px sans-serif";x.fillText("灵 魂 之 光",450,110);
+  x.fillStyle="#ffffff";x.font="800 118px sans-serif";x.fillText(light[0],450,300);
+  x.fillStyle="#e0f2fe";x.font="700 38px sans-serif";x.fillText(light[1]+" · 「"+light[2]+"」",450,368);
+  x.beginPath();x.arc(450,545,95,0,7);x.strokeStyle="rgba(255,255,255,.25)";x.lineWidth=16;x.stroke();
+  x.beginPath();x.arc(450,545,95,-Math.PI/2,-Math.PI/2+Math.PI*2*score[top3[0]]/100);x.strokeStyle=light[9];x.lineCap="round";x.stroke();
+  x.fillStyle="#fff";x.font="800 64px sans-serif";x.fillText(score[top3[0]]+"%",450,565);
+  x.fillStyle="#dbeafe";x.font="400 24px sans-serif";x.fillText("光感契合度",450,602);
+  colors.forEach((col,i)=>{const bx=270+i*95;x.fillStyle=col;x.beginPath();if(x.roundRect)x.roundRect(bx,690,80,80,16);else x.rect(bx,690,80,80);x.fill();
+    x.strokeStyle="rgba(255,255,255,.5)";x.lineWidth=2;x.stroke()});
+  x.fillStyle="#fff";x.font="700 34px sans-serif";x.fillText("我的专属色卡",450,830);
+  top3.forEach((d,i)=>{const bx=140+i*230;x.fillStyle="rgba(255,255,255,.14)";x.beginPath();if(x.roundRect)x.roundRect(bx,880,200,110,24);else x.rect(bx,880,200,110);x.fill();
+    x.fillStyle="#e0f2fe";x.font="700 30px sans-serif";x.fillText(DIMS[d],bx+100,930);
+    x.fillStyle="#fff";x.font="800 42px sans-serif";x.fillText(score[d]+" 分",bx+100,978)});
+  x.fillStyle="#ffffff";x.font="700 34px sans-serif";x.fillText("这种光约占人群 "+light[7]+"% · 超过了 "+rarity(score)+"% 的人",450,1068);
+  x.fillStyle="#bfdbfe";x.font="400 26px sans-serif";x.fillText("你是哪种光？",450,1130);
+  c.toBlob(function(blob){
+  const url=blob?URL.createObjectURL(blob):c.toDataURL("image/jpeg",.92);
+  const ov=document.createElement("div");
+  ov.style.cssText="position:fixed;inset:0;background:#040c1a;z-index:99;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px";
+  ov.innerHTML='<p style="color:#bae6fd;font-size:16px;font-weight:700;margin-bottom:14px">长按图片，保存到相册</p>'
+    +'<img src="'+url+'" style="max-width:92vw;max-height:72vh;border-radius:16px;box-shadow:0 20px 50px rgba(0,0,0,.6)">'
+    +'<a href="'+url+'" download="我的光影卡.png" style="color:#93c5fd;font-size:14px;margin-top:16px">电脑上点这里下载</a>'
+    +'<button style="margin-top:14px;background:linear-gradient(90deg,#0ea5e9,#2dd4bf);color:#fff;border:0;border-radius:999px;padding:12px 44px;font-size:16px;font-weight:700">关闭</button>';
+  ov.querySelector("button").onclick=()=>{ov.remove();if(blob)URL.revokeObjectURL(url)};
+  document.body.appendChild(ov);
+  },"image/jpeg",.92);
+}
+function initTilt(){
+  const card=document.getElementById("tcard");if(!card)return;
+  function move(cx,cy){const r=card.getBoundingClientRect();const px=(cx-r.left)/r.width-.5,py=(cy-r.top)/r.height-.5;
+    card.style.transform="rotateY("+(px*16)+"deg) rotateX("+(-py*14)+"deg)"}
+  function reset(){card.style.transform=""}
+  card.addEventListener("pointermove",e=>move(e.clientX,e.clientY));
+  card.addEventListener("pointerleave",reset);
+  card.addEventListener("touchmove",e=>move(e.touches[0].clientX,e.touches[0].clientY),{passive:true});
+  card.addEventListener("touchend",reset);
+  setTimeout(()=>{card.style.transform="rotateY(-7deg) rotateX(4deg)";setTimeout(()=>{card.style.transform="rotateY(6deg) rotateX(-3deg)";setTimeout(reset,380)},380)},350);
+}
+function drawRadar(score,top3){
+  const c=$("radar");if(!c)return;const x=c.getContext("2d"),cx=170,cy=150,R=105;
+  x.clearRect(0,0,340,300);
+  for(let ring=1;ring<=4;ring++){x.beginPath();for(let i=0;i<8;i++){const a=-Math.PI/2+i*Math.PI/4,r=R*ring/4;const px=cx+r*Math.cos(a),py=cy+r*Math.sin(a);i?x.lineTo(px,py):x.moveTo(px,py)}x.closePath();x.strokeStyle="#e5e7eb";x.stroke()}
+  x.beginPath();score.forEach((s,i)=>{const a=-Math.PI/2+i*Math.PI/4,r=R*s/100;const px=cx+r*Math.cos(a),py=cy+r*Math.sin(a);i?x.lineTo(px,py):x.moveTo(px,py)});
+  x.closePath();x.fillStyle="rgba(14,165,233,.22)";x.fill();x.strokeStyle="#0284c7";x.lineWidth=2;x.stroke();
+  x.textAlign="center";
+  DIMS.forEach((n,i)=>{const a=-Math.PI/2+i*Math.PI/4;const px=cx+(R+24)*Math.cos(a),py=cy+(R+18)*Math.sin(a)+4;
+    x.fillStyle=top3.includes(i)?"#0284c7":"#6b7280";x.font=top3.includes(i)?"bold 13px sans-serif":"13px sans-serif";x.fillText(n,px,py)});
+}
+</script></body></html>
