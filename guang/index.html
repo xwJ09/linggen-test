@@ -253,7 +253,7 @@ function reportReal(){
     +'<h2>你的拍照手册 · 照着拍</h2><div class="manual">'
     +["最佳时段","站位光线","构图动作","手机设置","避坑"].map((k,i)=>'<div class="mrow"><b>'+k+'</b><span>'+PHOTO[top3[0]][i]+'</span></div>').join("")
     +'</div><p class="body">这套拍法和我们账号的蓝调视频同源：环境负责氛围，暖光负责把人托出来。下次出门，按你这束光的时间去拍，拍完和海报拼在一起发，就是一条现成的笔记。</p>'
-    +'<h2>八维光感图谱</h2><canvas id="radar" width="340" height="300"></canvas>'
+    +'<h2>八维光感图谱</h2><canvas id="radar" width="1020" height="900" style="width:340px;height:300px"></canvas>'
     +order.map(([s,i])=>'<div class="bar-row"><span class="nm">'+DIMS[i]+'</span><div class="tr"><div class="fl" style="width:'+s+'%"></div></div><span class="sc">'+s+'</span></div>').join("")
     +'<p class="note">光的解读基于你的抉择倾向生成，仅供娱乐与自我探索参考——你是什么光，最终由你自己定义。</p>'
     +'<button class="btn again" onclick="location.reload()">重新追光</button></div>';
@@ -322,7 +322,7 @@ function makePoster(){
   },"image/jpeg",.92);
 }
 function drawRadar(score,top3){
-  const c=$("radar");if(!c)return;const x=c.getContext("2d"),cx=170,cy=150,R=105;
+  const c=$("radar");if(!c)return;const x=c.getContext("2d");x.setTransform(3,0,0,3,0,0);const cx=170,cy=150,R=105;
   x.clearRect(0,0,340,300);
   for(let ring=1;ring<=4;ring++){x.beginPath();for(let i=0;i<8;i++){const a=-Math.PI/2+i*Math.PI/4,r=R*ring/4;const px=cx+r*Math.cos(a),py=cy+r*Math.sin(a);i?x.lineTo(px,py):x.moveTo(px,py)}x.closePath();x.strokeStyle="#e5e7eb";x.stroke()}
   x.beginPath();score.forEach((s,i)=>{const a=-Math.PI/2+i*Math.PI/4,r=R*s/100;const px=cx+r*Math.cos(a),py=cy+r*Math.sin(a);i?x.lineTo(px,py):x.moveTo(px,py)});

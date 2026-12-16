@@ -244,7 +244,7 @@ function reportReal(){
     +'<button class="btn duo" onclick="start(2)">邀请道侣合盘 · 测你们的契合度</button>'
     +'<div class="card"><h2>灵根解读</h2><p class="body">'+root[3]+'</p>'
     +'<p class="body" style="margin-top:10px">你的副灵根是「'+DIMS[top3[1]]+'」，辅灵根是「'+DIMS[top3[2]]+'」。真正拉开差距的不是单项最高，而是这三者叠加出的、别人复制不了的组合。</p>'
-    +'<h2>八维天赋图谱</h2><canvas id="radar" width="340" height="300"></canvas>'
+    +'<h2>八维天赋图谱</h2><canvas id="radar" width="1020" height="900" style="width:340px;height:300px"></canvas>'
     +order.map(([s,i])=>'<div class="bar-row"><span class="nm">'+DIMS[i]+'</span><div class="tr"><div class="fl" style="width:'+s+'%"></div></div><span class="sc">'+s+'</span></div>').join("")
     +'<h2>修炼路线（职业方向）</h2>'
     +jobs.map(([j,s],k)=>'<div class="job"><div class="t"><b>'+(k+1)+'. '+j[0]+'</b><span class="stars">'+"★★★★★".slice(0,Math.max(3,Math.round(s/20)))+'</span></div><p><span class="lab">为什么：</span>'+j[2]+'</p><p><span class="lab">适合：</span>'+j[3]+' · <span class="lab">风险：</span>'+j[4]+'</p><p><span class="lab">第一步：</span>'+j[5]+'</p></div>').join("")
@@ -316,7 +316,7 @@ function makePoster(){
   },"image/jpeg",.92);
 }
 function drawRadar(score,top3){
-  const c=$("radar");if(!c)return;const x=c.getContext("2d"),cx=170,cy=150,R=105;
+  const c=$("radar");if(!c)return;const x=c.getContext("2d");x.setTransform(3,0,0,3,0,0);const cx=170,cy=150,R=105;
   x.clearRect(0,0,340,300);
   for(let ring=1;ring<=4;ring++){x.beginPath();for(let i=0;i<8;i++){const a=-Math.PI/2+i*Math.PI/4,r=R*ring/4;const px=cx+r*Math.cos(a),py=cy+r*Math.sin(a);i?x.lineTo(px,py):x.moveTo(px,py)}x.closePath();x.strokeStyle="#e5e7eb";x.stroke()}
   x.beginPath();score.forEach((s,i)=>{const a=-Math.PI/2+i*Math.PI/4,r=R*s/100;const px=cx+r*Math.cos(a),py=cy+r*Math.sin(a);i?x.lineTo(px,py):x.moveTo(px,py)});
