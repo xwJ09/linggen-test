@@ -75,7 +75,7 @@ PALETTES.coco=PALETTES.mard.map(([c,h],i)=>["C"+(i+1),h]);
 let img=null,lastCanvas=null,shape='square';
 const $=id=>document.getElementById(id);
 $('file').onchange=e=>{const f=e.target.files[0];if(!f)return;
- const im=new Image();im.onload=()=>{img=im;$('drop').textContent='已选：'+f.name+'（点生成图纸）'};im.src=URL.createObjectURL(f)};
+ const url=URL.createObjectURL(f);const im=new Image();im.onload=()=>{img=im;$('drop').innerHTML='<img src="'+url+'" style="max-width:100%;max-height:220px;display:block;margin:0 auto 8px">已选：'+f.name+'（点这里换图）';$('gen').click()};im.src=url};
 $('gw').oninput=e=>$('gwv').textContent=e.target.value;
 $('merge').oninput=e=>$('mgv').textContent=e.target.value;
 $('lowcolor').oninput=e=>$('lcv').textContent=e.target.value;
