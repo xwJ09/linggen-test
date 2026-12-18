@@ -59,6 +59,20 @@ h2{font-size:18px;letter-spacing:3px;margin:26px 0 12px;border-bottom:1px solid 
 .star .d{font-size:13px;color:var(--muted);margin-top:2px}
 .star .sim{color:var(--red);font-weight:700;font-size:18px;white-space:nowrap}
 .scene{font-size:14.5px;line-height:1.9;color:#4c3f2d}
+.mx-intro{font-size:14px;line-height:1.85;color:#4c3f2d}
+.mx-intro b{color:var(--red)}
+.santing{display:flex;gap:8px;margin:14px 0 4px}
+.santing .ting{flex:1;background:#fbf4e2;border:1px solid var(--line);border-radius:12px;padding:12px 10px;text-align:center}
+.santing .ting .tn{font-size:16px;font-weight:700;color:var(--red)}
+.santing .ting .tp{font-size:12px;color:var(--muted);letter-spacing:1px;margin:2px 0 6px}
+.santing .ting .bar2{height:6px;background:#eadfc6;border-radius:99px;overflow:hidden;margin:0 4px 8px}
+.santing .ting .bar2 i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--red));border-radius:99px}
+.santing .ting p{font-size:12.5px;line-height:1.7;color:#4c3f2d;text-align:left}
+.palaces{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.palace{background:#fbf4e2;border:1px solid var(--line);border-radius:12px;padding:11px 12px}
+.palace .pn{font-size:15px;font-weight:700}
+.palace .pn span{color:var(--red);font-size:12px;font-weight:400;margin-left:5px;letter-spacing:1px}
+.palace p{font-size:13px;line-height:1.75;color:#4c3f2d;margin-top:4px}
 .links{margin-top:34px;text-align:center;font-size:14px;line-height:2.1}
 .links a{color:var(--red);text-decoration:none;border-bottom:1px solid rgba(181,52,31,.4)}
 .disclaimer{margin-top:18px;text-align:center;color:var(--muted);font-size:12px;line-height:1.8}
@@ -97,6 +111,9 @@ h2{font-size:18px;letter-spacing:3px;margin:26px 0 12px;border-bottom:1px solid 
 <div class="tags" id="vibeTags"></div>
 <h2>五 官 详 评</h2>
 <div id="items"></div>
+<h2>面 相 小 参</h2>
+<div id="mianxiang"></div>
+<p class="disclaimer" style="text-align:left">传统文化娱乐参考，不作人生决策依据。面相讲的是气质与状态，日子还是靠自己过。</p>
 <h2>明 星 气 质 参 考</h2>
 <div id="stars"></div>
 <p class="disclaimer" style="text-align:left">相似度为气质风格的娱乐参考，不代表长相鉴定。</p>
@@ -149,6 +166,38 @@ var STARS={
     bright:[["杨洋","立体精致的镜头感"],["李现","硬朗大气的荷尔蒙"],["黄景瑜","英武明朗的存在感"]]}
 };
 
+var ELEMENTS={
+ "金":{line:"方脸属金，骨相立体、做事有棱角，朋友眼里你是那种说到做到的人，适合靠专业和口碑吃饭。"},
+ "木":{line:"长脸属木，身形气质都偏修长清秀，想法多、学习快，像春天的树一样越长越有型，后劲足。"},
+ "水":{line:"圆脸属水，亲和力是你的天赋，人缘和食禄都不错，走到哪儿都容易被照顾、被喜欢。"},
+ "火":{line:"尖脸属火，五官精致、反应快、表现欲强，天生适合站在人前，机会往往来得比别人早。"},
+ "土":{line:"鹅蛋脸属土，比例匀称、敦厚稳重，是长辈缘和贵人缘都很好的长相，越往后越吃香。"}
+};
+function buildMianxiang(m,faceShape){
+ var el=faceShape==="方脸"?"金":faceShape==="长脸"?"木":faceShape==="圆脸"?"水":faceShape==="瓜子脸"?"火":"土";
+ var st=m.santing||[0.33,0.34,0.33];
+ var tingNames=[["上停","额 · 少年运"],["中停","眉至鼻 · 壮年运"],["下停","鼻下至颏 · 晚年运"]];
+ var tingText=[
+  ["额头开阔饱满，年轻时脑子灵光、贵人缘好，读书和学新东西都占便宜。","额相匀称，早年打下的基础扎实，越长大越显出后劲来。","额头秀气内敛，少年时不张扬，属于默默攒实力、后来居上的类型。"],
+  ["中停丰隆，壮年正是你发力的阶段，事业心和执行力都在线，适合挑大梁。","中停匀称，壮年运势稳扎稳打，一步一个脚印，积累到一定程度自然开花。","中停秀气，壮年靠的是巧劲和人脉，不硬拼也能把日子过得风生水起。"],
+  ["下停饱满有肉，晚年福气厚，儿孙缘和口福都不错，是享清福的长相。","下停匀称，晚年生活安稳顺遂，年轻时攒下的人情到老都会回来。","下停精致，晚年心态年轻、爱热闹，退休生活大概率比上班时还精彩。"]
+ ];
+ var santing=st.map(function(r,i){
+  var idx=r>0.37?0:(r<0.30?2:1);
+  return{name:tingNames[i][0],period:tingNames[i][1],ratio:r,text:tingText[i][idx]};
+ });
+ var palaces=[
+  {name:"命宫",where:"眉心印堂",text:m.eyeGap>0.34?"印堂开阔，心胸豁达，不爱钻牛角尖，烦心事到你这儿自动打折。":m.eyeGap<0.26?"印堂紧凑专注，想事情深、认准了就坚持，是能成事的性子。":"印堂宽窄适中，心态稳、不内耗，遇事能沉住气，这点很招贵人。"},
+  {name:"财帛宫",where:"鼻",text:m.noseRatio>0.30?"鼻头饱满有肉，老话说这是聚财的长相，钱到你手里不容易漏。":m.noseRatio<0.22?"鼻梁秀气挺拔，财运走的是细水长流路线，靠眼光和品味赚钱。":"鼻相端正，财帛宫稳当，正财靠谱、偏财偶有小惊喜。"},
+  {name:"夫妻宫",where:"眼尾",text:m.eyeSize>0.16?"眼尾舒展带笑意，感情里温柔体贴，是让人想好好过日子的人。":m.eyeSize<0.125?"眼尾利落有神，感情里清醒独立，宁缺毋滥，眼光不错。":"眼尾平顺，感情运势平稳长久，细水长流型，越相处越舒服。"},
+  {name:"子女宫",where:"眼下卧蚕",text:m.eyeGap>0.34?"卧蚕位置饱满，亲和力强，小辈缘和晚辈缘都好，带团队也招人喜欢。":"眼下平整干净，和晚辈相处没架子，是孩子和后辈愿意亲近的类型。"},
+  {name:"疾厄宫",where:"山根",text:m.noseRatio>0.30?"山根有势，精气神足，恢复力不错，累了睡一觉又满血。":"山根平顺，状态稳定、作息规律的话，整个人常年在线不掉线。"},
+  {name:"福德宫",where:"眉上",text:m.browRatio>0.34?"眉上开阔，福德宫亮堂，心宽福自来，好运气多半是自己招来的。":m.browRatio<0.26?"眉上秀气，福气藏在细节里，日子越过越有滋味。":"福德宫匀称，不愁吃穿的安稳命，知足常乐就是你的福气。"}
+ ];
+ var spread=Math.max.apply(null,st)-Math.min.apply(null,st);
+ var summary="五行属"+el+" · "+(spread<0.07?"三停匀称":santing[st.indexOf(Math.max.apply(null,st))].name+"丰隆");
+ return{element:el,elementLine:ELEMENTS[el].line,santing:santing,palaces:palaces,summary:summary};
+}
 function buildReport(m,sample){
  var faceShape,shapeTag;
  if(m.faceRatio>0.92){faceShape="圆脸";shapeTag="圆润饱满"}
@@ -190,10 +239,10 @@ function buildReport(m,sample){
  var stars=STARS[gender][styleKey].map(function(s,i){
    return{name:s[0],desc:s[1],sim:Math.round(clamp(88-i*4-(seed%(i+3)),72,88))};
  });
- return{sample:!!sample,total:total,style:st,items:items,stars:stars,faceShape:faceShape};
+ return{sample:!!sample,total:total,style:st,items:items,stars:stars,faceShape:faceShape,mianxiang:buildMianxiang(m,faceShape)};
 }
 function demoData(){
- return buildReport({faceRatio:0.85,eyeSize:0.15,eyeGap:0.30,noseRatio:0.25,mouthRatio:1.45,browRatio:0.31,jawAngle:118},true);
+ return buildReport({faceRatio:0.85,eyeSize:0.15,eyeGap:0.30,noseRatio:0.25,mouthRatio:1.45,browRatio:0.31,jawAngle:118,santing:[0.34,0.34,0.32]},true);
 }
 function render(r){
  current=r;
@@ -208,6 +257,16 @@ function render(r){
   '<div class="tags" style="justify-content:flex-start;margin:2px 0 6px">'+it.tags.map(function(t){return '<span class="tag">'+t+"</span>"}).join("")+"</div>"+
   "<p><b>优势</b> "+it.good+"</p><p><b>建议</b> "+it.tip+"</p></div>";
  }).join("");
+ var mx=r.mianxiang;
+ $("mianxiang").innerHTML=
+  '<p class="mx-intro">你的脸型在五行里属<b>'+mx.element+'</b>。'+mx.elementLine+"</p>"+
+  '<div class="santing">'+mx.santing.map(function(t){
+   return '<div class="ting"><div class="tn">'+t.name+'</div><div class="tp">'+t.period+'</div>'+
+   '<div class="bar2"><i style="width:'+Math.round(t.ratio*220)+'%"></i></div><p>'+t.text+"</p></div>";
+  }).join("")+"</div>"+
+  '<div class="palaces">'+mx.palaces.map(function(p){
+   return '<div class="palace"><div class="pn">'+p.name+"<span>"+p.where+"</span></div><p>"+p.text+"</p></div>";
+  }).join("")+"</div>";
  $("stars").innerHTML=r.stars.map(function(s){
   return '<div class="star"><div><div class="n">'+s.name+'</div><div class="d">'+s.desc+'</div></div><div class="sim">'+s.sim+"%</div></div>";
  }).join("");
@@ -236,7 +295,11 @@ function metricsFromLandmarks(p){
  var mouthW=dist(p[48],p[54]);
  var v1={x:p[4].x-p[8].x,y:p[4].y-p[8].y},v2={x:p[12].x-p[8].x,y:p[12].y-p[8].y};
  var cos=(v1.x*v2.x+v1.y*v2.y)/(Math.sqrt(v1.x*v1.x+v1.y*v1.y)*Math.sqrt(v2.x*v2.x+v2.y*v2.y));
+ var browY=browMid.y,eyeY=(eyeL.y+eyeR.y)/2,noseY=p[33].y,chinY=p[8].y;
+ var topY=browY-Math.max(eyeY-browY,1)*2.4;
+ var up=browY-topY,mid=noseY-browY,low=chinY-noseY,tot=Math.max(up+mid+low,1);
  return{
+  santing:[up/tot,mid/tot,low/tot],
   faceRatio:faceW/faceL,
   eyeSize:eyeW/faceW,
   eyeGap:dist(eyeL,eyeR)/faceW,
@@ -301,6 +364,8 @@ $("posterBtn").onclick=function(){
  });
  x.textAlign="center";x.fillStyle="#5d4f3a";x.font="30px serif";
  x.fillText("明星气质参考："+current.stars.map(function(s){return s.name+" "+s.sim+"%"}).join(" / "),450,y+30);
+ x.fillStyle="#b5341f";x.font="bold 32px serif";
+ x.fillText("面相小参："+current.mianxiang.summary,450,y+92);
  x.fillStyle="#b5341f";x.save();x.translate(770,1160);x.rotate(0.07);
  x.fillRect(-52,-52,104,104);x.fillStyle="#fff8ec";x.font="bold 62px serif";
  x.fillText("颜",0,22);x.restore();
