@@ -253,15 +253,24 @@ $("file").addEventListener("change",function(e){
  setStatus("正在加载分析模型（首次稍慢）…");
  loadModels().then(function(){
   setStatus("正在看你的五官…");
-  return faceapi.detectSingleFace(img,new faceapi.TinyFaceDetectorOptions({inputSize:416,scoreThreshold:0.4})).withFaceLandmarks();
+  var sizes=[608,416,320];
+  function trySize(i){
+   if(i>=sizes.length)return Promise.resolve(null);
+   return faceapi.detectSingleFace(img,new faceapi.TinyFaceDetectorOptions({inputSize:sizes[i],scoreThreshold:0.3})).withFaceLandmarks()
+    .then(function(r){return r||trySize(i+1)});
+  }
+  return trySize(0);
  }).then(function(res){
+  if(!res){
+   $("report").classList.add("hidden");
+   setStatus("没找到清晰的正脸。请换一张：脸占画面一半以上、光线均匀、五官露全、不要多人合照。点上方区域重新上传。");
+   return;
+  }
   setStatus(null);
-  if(!res){alert("没找到清晰的正脸，换一张光线好、五官露全的照片试试。先给你看一份示例报告。");render(demoData());return}
   render(buildReport(metricsFromLandmarks(res.landmarks.positions),false));
  }).catch(function(){
-  setStatus(null);
-  alert("分析模型加载失败（网络问题），先给你看一份示例报告，稍后重试。");
-  render(demoData());
+  $("report").classList.add("hidden");
+  setStatus("分析模型加载失败（网络问题），请刷新页面后重新上传。");
  });
 });
 $("demoBtn").onclick=function(){render(demoData())};
