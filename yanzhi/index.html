@@ -167,11 +167,11 @@ var STARS={
 };
 
 var ELEMENTS={
- "金":{line:"方脸属金，骨相立体、做事有棱角，朋友眼里你是那种说到做到的人，适合靠专业和口碑吃饭。"},
- "木":{line:"长脸属木，身形气质都偏修长清秀，想法多、学习快，像春天的树一样越长越有型，后劲足。"},
- "水":{line:"圆脸属水，亲和力是你的天赋，人缘和食禄都不错，走到哪儿都容易被照顾、被喜欢。"},
- "火":{line:"尖脸属火，五官精致、反应快、表现欲强，天生适合站在人前，机会往往来得比别人早。"},
- "土":{line:"鹅蛋脸属土，比例匀称、敦厚稳重，是长辈缘和贵人缘都很好的长相，越往后越吃香。"}
+ "金":{keyword:"靠谱",line:"方脸属金，骨相立体、做事有棱角，朋友眼里你是那种说到做到的人，适合靠专业和口碑吃饭。",tip:"近期小提示：把答应过的事一件件收尾，你的信用分正在悄悄涨价。"},
+ "木":{keyword:"后劲",line:"长脸属木，身形气质都偏修长清秀，想法多、学习快，像春天的树一样越长越有型，后劲足。",tip:"近期小提示：新学的东西别贪多，扎根一门，春天自有回响。"},
+ "水":{keyword:"人缘",line:"圆脸属水，亲和力是你的天赋，人缘和食禄都不错，走到哪儿都容易被照顾、被喜欢。",tip:"近期小提示：多和老朋友吃顿饭，你的好运气常藏在饭桌上。"},
+ "火":{keyword:"抢眼",line:"尖脸属火，五官精致、反应快、表现欲强，天生适合站在人前，机会往往来得比别人早。",tip:"近期小提示：有想法就先亮出来，你的运气在「被看见」里。"},
+ "土":{keyword:"稳当",line:"鹅蛋脸属土，比例匀称、敦厚稳重，是长辈缘和贵人缘都很好的长相，越往后越吃香。",tip:"近期小提示：把家里收拾得亮堂些，稳当的人连好运都来得整齐。"}
 };
 function buildMianxiang(m,faceShape){
  var el=faceShape==="方脸"?"金":faceShape==="长脸"?"木":faceShape==="圆脸"?"水":faceShape==="瓜子脸"?"火":"土";
@@ -192,11 +192,14 @@ function buildMianxiang(m,faceShape){
   {name:"夫妻宫",where:"眼尾",text:m.eyeSize>0.16?"眼尾舒展带笑意，感情里温柔体贴，是让人想好好过日子的人。":m.eyeSize<0.125?"眼尾利落有神，感情里清醒独立，宁缺毋滥，眼光不错。":"眼尾平顺，感情运势平稳长久，细水长流型，越相处越舒服。"},
   {name:"子女宫",where:"眼下卧蚕",text:m.eyeGap>0.34?"卧蚕位置饱满，亲和力强，小辈缘和晚辈缘都好，带团队也招人喜欢。":"眼下平整干净，和晚辈相处没架子，是孩子和后辈愿意亲近的类型。"},
   {name:"疾厄宫",where:"山根",text:m.noseRatio>0.30?"山根有势，精气神足，恢复力不错，累了睡一觉又满血。":"山根平顺，状态稳定、作息规律的话，整个人常年在线不掉线。"},
-  {name:"福德宫",where:"眉上",text:m.browRatio>0.34?"眉上开阔，福德宫亮堂，心宽福自来，好运气多半是自己招来的。":m.browRatio<0.26?"眉上秀气，福气藏在细节里，日子越过越有滋味。":"福德宫匀称，不愁吃穿的安稳命，知足常乐就是你的福气。"}
+  {name:"福德宫",where:"眉上",text:m.browRatio>0.34?"眉上开阔，福德宫亮堂，心宽福自来，好运气多半是自己招来的。":m.browRatio<0.26?"眉上秀气，福气藏在细节里，日子越过越有滋味。":"福德宫匀称，不愁吃穿的安稳命，知足常乐就是你的福气。"},
+  {name:"兄弟宫",where:"眉毛",text:m.browRatio>0.34?"眉形舒展，朋友缘好，关键时刻总有人愿意搭把手。":m.browRatio<0.26?"眉形秀气，交友贵精不贵多，留下的都是能交心的。":"眉形端正，和朋友相处有分寸，越处越有默契。"},
+  {name:"田宅宫",where:"眉眼之间",text:m.eyeGap>0.34?"眉眼舒展，住处缘不错，家里容易被你收拾得有烟火气。":"眉眼距离匀称，对生活品质有自己的标准，小日子过得讲究。"},
+  {name:"官禄宫",where:"额头中部",text:st[0]>0.37?"额头开阔，事业心藏不住，适合在人前挑担子、拿主意。":st[0]<0.30?"额相秀气，事业走的是专业路线，靠手艺和耐心赢。":"官禄宫匀称，做事有章法，升职加薪靠的是日积月累的靠谱。"}
  ];
  var spread=Math.max.apply(null,st)-Math.min.apply(null,st);
  var summary="五行属"+el+" · "+(spread<0.07?"三停匀称":santing[st.indexOf(Math.max.apply(null,st))].name+"丰隆");
- return{element:el,elementLine:ELEMENTS[el].line,santing:santing,palaces:palaces,summary:summary};
+ return{element:el,keyword:ELEMENTS[el].keyword,elementLine:ELEMENTS[el].line,tip:ELEMENTS[el].tip,santing:santing,palaces:palaces,summary:summary+" · 关键词「"+ELEMENTS[el].keyword+"」"};
 }
 function buildReport(m,sample){
  var faceShape,shapeTag;
@@ -259,7 +262,7 @@ function render(r){
  }).join("");
  var mx=r.mianxiang;
  $("mianxiang").innerHTML=
-  '<p class="mx-intro">你的脸型在五行里属<b>'+mx.element+'</b>。'+mx.elementLine+"</p>"+
+  '<p class="mx-intro">你的脸型在五行里属<b>'+mx.element+'</b>，关键词是<b>「'+mx.keyword+'」</b>。'+mx.elementLine+"<br>"+mx.tip+"</p>"+
   '<div class="santing">'+mx.santing.map(function(t){
    return '<div class="ting"><div class="tn">'+t.name+'</div><div class="tp">'+t.period+'</div>'+
    '<div class="bar2"><i style="width:'+Math.round(t.ratio*220)+'%"></i></div><p>'+t.text+"</p></div>";
